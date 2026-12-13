@@ -1712,7 +1712,7 @@
     if (!raw) return '';
     const d = new Date(raw);
     if (Number.isNaN(d.getTime())) return '';
-    const local = new Date(d.getTime() - d.getTimeZoneOffset() * 60000);
+    const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
     return local.toISOString().slice(0, 16);
   }
 
@@ -1724,15 +1724,58 @@
       root.innerHTML = '<p class="form-hint">No products found.</p>';
       return;
     }
-    root.innerHTML = products
-      .map((p) => {
-        const checked = selected.has(Number(p.id)) ? ' checked' : '';
-        return `<label class="form-label" style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);">
+    // Selected products first, then the rest — so current picks are easy to see.
+    const sorted = [...products].sort((a, b) => {
+      const sa = selected.has(Number(a.id)) ? 0 : 1;
+      const sb = selected.has(Number(b.id)) ? 0 : 1;
+      return sa - sb;
+    });
+    root.innerHTML =
+      `<p class="form-hint" id="td-selected-count" style="margin:0 0 8px;"></p>` +
+      sorted
+        .map((p) => {
+          const checked = selected.has(Number(p.id)) ? ' checked' : '';
+          return `<label class="form-label" style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);">
           <input type="checkbox" class="td-product-check" value="${p.id}"${checked}>
           <span>${escHtml(p.name_bn)}${p.sku ? ` <small style="color:var(--text-muted);">(${escHtml(p.sku)})</small>` : ''}</span>
         </label>`;
-      })
-      .join('');
+        })
+        .join('');
+    updateTodayDealsSelectionState();
+  }
+
+  const TODAY_DEALS_MAX = 12;
+
+  function updateTodayDealsSelectionState() {
+    const checks = [...document.querySelectorAll('.td-product-check')];
+    const count = checks.filter((el) => el.checked).length;
+    const atMax = count >= TODAY_DEALS_MAX;
+    checks.forEach((el) => {
+      el.disabled = atMax && !el.checked;
+    });
+    const label = document.getElementById('td-selected-count');
+    if (label) label.textContent = `${count} / ${TODAY_DEALS_MAX} selected${atMax ? ' (max reached — untick one to pick another)' : ''}`;
+  }
+
+  document.getElementById('today-deals-products')?.addEventListener('change', (e) => {
+    if (e.target && e.target.classList && e.target.classList.contains('td-product-check')) {
+      updateTodayDealsSelectionState();
+    }
+  });
+
+  // Admin /products API caps each page at 48 — load every page.
+  async function fetchAllProductsForDeals() {
+    const all = [];
+    let page = 1;
+    let pages = 1;
+    do {
+      const data = await api(`/products?limit=48&page=${page}`);
+      if (!data.ok) break;
+      all.push(...(data.products || []));
+      pages = Number(data.pagination?.pages) || 1;
+      page += 1;
+    } while (page <= pages && page <= 50);
+    return all;
   }
 
   async function loadTodayDealsFromSettings(s) {
@@ -1743,8 +1786,14 @@
     const endsEl = document.getElementById('td-ends-at');
     if (endsEl) endsEl.value = toDatetimeLocalValue(s.today_deals_ends_at);
     const selectedIds = parseTodayDealsProductIds(s.today_deals_product_ids);
-    const prodData = await api('/products?limit=200&page=1');
-    renderTodayDealsProductChecks(prodData.ok ? prodData.products || [] : [], selectedIds);
+    try {
+      const products = await fetchAllProductsForDeals();
+      renderTodayDealsProductChecks(products, selectedIds);
+    } catch (err) {
+      console.error('Today Deals products load failed', err);
+      const root = document.getElementById('today-deals-products');
+      if (root) root.innerHTML = '<p class="form-hint">Could not load products. Refresh the page and try again.</p>';
+    }
   }
 
   function collectTodayDealsSettings() {

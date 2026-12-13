@@ -452,7 +452,9 @@ svg {
     flex-shrink: 0;
   }
 
-  #page-product .spec-table {
+  #page-product .spec-table,
+  #page-product .spec-table tbody,
+  #page-product .spec-table tr {
     display: block;
     width: 100%;
     max-width: 100%;
@@ -460,7 +462,7 @@ svg {
 
   #page-product .spec-table th {
     min-width: 0;
-    width: auto;
+    width: 100%;
   }
 
   #page-product .pv-title {

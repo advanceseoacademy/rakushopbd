@@ -2402,22 +2402,352 @@
     } catch (_) {}
   }
 
+  /* ===== RakuShopBD cart/checkout/thank-you v1 helpers (2026-12-14) ===== */
+  function rkCfg() {
+    const base = window.RAKU_CHECKOUT_CONFIG || {};
+    const s = window._rakuStoreSettings || {};
+    return {
+      merchantNumber: String(s.payment_merchant_number || base.merchantNumber || '').trim(),
+      merchantNumbers: base.merchantNumbers || {},
+      defaultPaymentMethod: base.defaultPaymentMethod || 'cod',
+      whatsappNumber: String(base.whatsappNumber || '8801339411587').replace(/\D/g, ''),
+      messengerUrl: base.messengerUrl || 'https://m.me/rakushopbd',
+      lowStockThreshold: Number(base.lowStockThreshold) || 2,
+      districts: Array.isArray(base.districts) && base.districts.length ? base.districts : [['Dhaka', 'ঢাকা']],
+    };
+  }
+
+  function rkBnDigits(v) {
+    return String(v).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+  }
+
+  function rkDeliveryText(totals) {
+    if (!totals) return '';
+    return totals.delivery === 0 ? 'ফ্রি' : formatPrice(totals.delivery);
+  }
+
+  function rkZoneLabel(totals) {
+    const days = rkBnDigits(totals?.deliveryDays || (totals?.deliveryZone === 'inside' ? '1–2' : '3–5'));
+    return totals?.deliveryZone === 'inside' ? `ঢাকার ভিতরে · ${days} দিন` : `ঢাকার বাইরে · ${days} দিন`;
+  }
+
+  function rkFreeLine(totals) {
+    const freeMin = Number(totals?.freeMin) || Number((window._rakuStoreSettings || {}).free_delivery_min) || 2500;
+    const sub = Number(totals?.subtotal) || 0;
+    const left = Math.max(0, freeMin - sub);
+    return {
+      freeMin,
+      sub,
+      pct: Math.min(100, Math.round((sub / freeMin) * 100)),
+      text: left > 0
+        ? `আর মাত্র ${formatPrice(left)}-এর পণ্য যোগ করলেই ডেলিভারি ফ্রি! 🚚`
+        : 'অভিনন্দন! আপনার ডেলিভারি ফ্রি ✅',
+    };
+  }
+
+  function rkApplyLinks() {
+    const cfg = rkCfg();
+    document.querySelectorAll('.js-rk-whatsapp').forEach((a) => {
+      a.href = `https://wa.me/${cfg.whatsappNumber}`;
+    });
+    document.querySelectorAll('.js-rk-messenger').forEach((a) => {
+      a.href = cfg.messengerUrl;
+    });
+    document.querySelectorAll('.js-rk-signup, .js-rk-login').forEach((btn) => {
+      if (btn._rkBound) return;
+      btn._rkBound = true;
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (window.RAKU_STANDALONE || !window.showPage) {
+          window.location.href = '/account';
+          return;
+        }
+        window.showPage('account');
+        if (typeof window.openAccount === 'function') window.openAccount();
+      });
+    });
+  }
+
+  function rkPaintCartTotals(totals) {
+    const root = document.getElementById('page-cart');
+    if (!root || !totals) return;
+    root.querySelectorAll('.rk-cart-delivery').forEach((el) => {
+      el.textContent = rkDeliveryText(totals);
+      el.classList.toggle('is-free', totals.delivery === 0);
+    });
+    const inFee = Number(totals.deliveryFeeInside) || 80;
+    const outFee = Number(totals.deliveryFeeOutside) || 150;
+    root.querySelectorAll('.js-rk-zone-in').forEach((el) => { el.textContent = `${formatPrice(inFee)} · 1–2 days`; });
+    root.querySelectorAll('.js-rk-zone-out').forEach((el) => { el.textContent = `${formatPrice(outFee)} · 3–5 days`; });
+    root.querySelectorAll('#rk-cart-zone .rk-zone-pill').forEach((pill) => {
+      const inside = pill.dataset.district === 'Dhaka';
+      pill.classList.toggle('is-on', inside === (totals.deliveryZone === 'inside'));
+    });
+    const note = document.getElementById('rk-cart-zone-note');
+    const fl = rkFreeLine(totals);
+    if (note) {
+      note.textContent = `ঢাকার ভিতরে ${formatPrice(inFee)} (১-২ দিন), ঢাকার বাইরে ${formatPrice(outFee)} (৩-৫ দিন)। ${formatPrice(fl.freeMin)}-এর উপরে ডেলিভারি ফ্রি।`;
+    }
+    const bar = document.getElementById('rk-cart-free-del');
+    if (bar) {
+      bar.hidden = !(fl.sub > 0);
+      const t = document.getElementById('rk-free-del-text');
+      const f = document.getElementById('rk-free-del-fill');
+      const a = document.getElementById('rk-free-del-amount');
+      const m = document.getElementById('rk-free-del-min');
+      if (t) t.textContent = fl.text;
+      if (f) f.style.width = `${fl.pct}%`;
+      if (a) a.textContent = `${formatPrice(fl.sub)} / ${formatPrice(fl.freeMin)}`;
+      if (m) m.textContent = `${formatPrice(fl.freeMin)}-এর উপরে ডেলিভারি ফ্রি`;
+    }
+    const pts = document.getElementById('rk-cart-points');
+    const n = Number(totals.pointsPending) || 0;
+    if (pts) {
+      pts.hidden = n <= 0;
+      pts.textContent = `ডেলিভারির পর ${rkBnDigits(n)} পয়েন্ট যোগ হবে (১ পয়েন্ট = ৳১ ছাড়)`;
+    }
+    const loggedIn = Boolean(totals.reward && totals.reward.loggedIn);
+    const bonus = document.getElementById('rk-cart-bonus');
+    if (bonus) bonus.hidden = loggedIn;
+    const sBonus = document.getElementById('rk-cart-sticky-bonus');
+    if (sBonus) sBonus.hidden = loggedIn;
+    const sTotal = document.getElementById('rk-cart-sticky-total');
+    if (sTotal) sTotal.textContent = totals.totalFormatted || formatPrice(totals.total);
+  }
+
+  function rkPaintCartExtras(data) {
+    const isEmpty = !data?.cart?.length;
+    const help = document.getElementById('rk-cart-help');
+    if (help) help.hidden = isEmpty;
+    const sticky = document.getElementById('rk-cart-sticky');
+    if (sticky) sticky.hidden = isEmpty;
+    const sBtn = document.getElementById('rk-cart-sticky-btn');
+    if (sBtn && !sBtn._rkBound) {
+      sBtn._rkBound = true;
+      sBtn.addEventListener('click', () => document.getElementById('btn-cart-checkout')?.click());
+    }
+    const zone = document.getElementById('rk-cart-zone');
+    if (zone && !zone._rkBound) {
+      zone._rkBound = true;
+      zone.querySelectorAll('.rk-zone-pill').forEach((pill) => {
+        pill.addEventListener('click', () => void selectDeliveryZone(pill.dataset.district, '#page-cart'));
+      });
+    }
+    rkApplyLinks();
+    if (typeof bindCouponApply === 'function') bindCouponApply();
+  }
+
+  /** Cart and checkout must show the same total: pick Inside Dhaka by default (same as checkout). */
+  async function rkEnsureDefaultDistrict(data) {
+    if (!data?.ok || !data.cart?.length || data.checkoutDistrict) return data;
+    try {
+      const res = await apiFetch('/cart/district', { method: 'POST', body: JSON.stringify({ district: 'Dhaka' }) });
+      if (res.ok && res.totals) return { ...data, checkoutDistrict: 'Dhaka', totals: res.totals };
+    } catch (_) {}
+    return data;
+  }
+
+  function rkPopulateDistricts() {
+    const sel = document.getElementById('checkout-page-district');
+    if (!sel || sel._rkFilled) return;
+    sel._rkFilled = true;
+    const cfg = rkCfg();
+    sel.innerHTML =
+      '<option value="">— জেলা বাছাই করুন —</option>' +
+      cfg.districts
+        .map(([v, label]) => `<option value="${escapeHtml(v)}">${escapeHtml(label)}</option>`)
+        .join('');
+  }
+
+  function rkSetPlaceLabels(totals) {
+    const txt = totals ? `অর্ডার কনফার্ম করুন — ${totals.totalFormatted || formatPrice(totals.total)}` : 'অর্ডার কনফার্ম করুন';
+    document.querySelectorAll('#page-checkout .js-rk-place-label').forEach((el) => { el.textContent = txt; });
+  }
+
+  function rkPaintCheckoutExtras(totals) {
+    if (!totals) return;
+    rkSetPlaceLabels(totals);
+    const sub = document.getElementById('rk-co-del-sub');
+    if (sub) sub.textContent = rkZoneLabel(totals);
+    const chip = document.getElementById('rk-co-coupon-chip');
+    if (chip) {
+      chip.textContent = totals.couponCode ? `${totals.couponCode} ✓` : '';
+      chip.hidden = !totals.couponCode;
+    }
+    const fl = rkFreeLine(totals);
+    const bar = document.getElementById('rk-co-freebar');
+    if (bar) {
+      bar.hidden = fl.sub <= 0;
+      const t = document.getElementById('rk-co-freebar-text');
+      const f = document.getElementById('rk-co-freebar-fill');
+      if (t) t.textContent = fl.text;
+      if (f) f.style.width = `${fl.pct}%`;
+    }
+    const fee = document.getElementById('rk-co-area-fee');
+    const days = document.getElementById('rk-co-area-days');
+    if (fee) fee.textContent = `ডেলিভারি ${rkDeliveryText(totals)}`;
+    if (days) days.textContent = `${rkBnDigits(totals.deliveryDays || '')} দিনে পৌঁছাবে`;
+    const pts = document.getElementById('checkout-reward-points');
+    const row = document.getElementById('checkout-reward-points-row');
+    const n = Number(totals.pointsPending) || 0;
+    if (pts) pts.textContent = rkBnDigits(n);
+    if (row) row.hidden = n <= 0;
+    const loggedIn = Boolean(totals.reward && totals.reward.loggedIn);
+    const hint = document.getElementById('rk-co-login-hint');
+    if (hint) hint.hidden = loggedIn;
+    const sticky = document.getElementById('rk-co-sticky');
+    if (sticky) sticky.hidden = false;
+  }
+
+  function rkFieldError(id, msg) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.hidden = !msg;
+    el.innerHTML = msg ? `<i class="ti ti-alert-triangle"></i> ${escapeHtml(msg)}` : '';
+    const input = el.closest('.cm-field')?.querySelector('.cm-input');
+    if (input) input.classList.toggle('rk-invalid', Boolean(msg));
+  }
+
+  function rkNormalizePhone(raw) {
+    let d = String(raw || '')
+      .replace(/[০-৯]/g, (c) => String('০১২৩৪৫৬৭৮৯'.indexOf(c)))
+      .replace(/\D/g, '');
+    if (d.startsWith('00880')) d = d.slice(5);
+    else if (d.startsWith('880')) d = d.slice(3);
+    else if (d.startsWith('88') && d.length === 13) d = d.slice(2);
+    if (d.length === 10 && d.startsWith('1')) d = `0${d}`;
+    return /^01[3-9]\d{8}$/.test(d) ? d : null;
+  }
+
+  const RK_PAY_LABEL = { cod: 'ক্যাশ অন ডেলিভারি', bkash: 'বিকাশ', nagad: 'নগদ', rocket: 'রকেট' };
+
+  function rkRenderSuccess(result) {
+    if (!result) return;
+    const box = document.getElementById('success-order-summary');
+    if (box) {
+      const lines = (result.items || [])
+        .map(
+          (item) => `<div class="rk-li"><span class="nm">${escapeHtml(item.name)} ×${item.qty}</span><span class="pr">${formatPrice(item.lineTotal)}</span></div>`
+        )
+        .join('');
+      const disc = Number(result.discount) > 0
+        ? `<div class="rk-row disc"><span>কুপন ছাড়${result.couponCode ? ` (${escapeHtml(result.couponCode)})` : ''}</span><span>−${result.discountFormatted || formatPrice(result.discount)}</span></div>`
+        : '';
+      const ptsN = Number(result.pointsPending) || 0;
+      const pts = ptsN > 0
+        ? `<p class="rk-points-line">ডেলিভারির পর ${rkBnDigits(ptsN)} পয়েন্ট যোগ হবে (১ পয়েন্ট = ৳১ ছাড়)</p>`
+        : '';
+      box.innerHTML = `${lines}
+        <div class="rk-row"><span>পণ্যের মোট</span><span>${result.subtotalFormatted || formatPrice(result.subtotal)}</span></div>
+        ${disc}
+        <div class="rk-row"><span>ডেলিভারি (${result.deliveryZone === 'inside' ? 'ঢাকার ভিতরে' : 'ঢাকার বাইরে'})</span><span>${result.delivery === 0 ? 'ফ্রি' : formatPrice(result.delivery)}</span></div>
+        <div class="rk-row total"><span>সর্বমোট</span><span>${result.totalFormatted || formatPrice(result.total)}</span></div>${pts}`;
+    }
+    const orderBox = document.querySelector('#page-success .order-id-box');
+    if (orderBox && result.orderNumber) {
+      orderBox.innerHTML = `<i class="ti ti-receipt"></i> অর্ডার নম্বর: #${escapeHtml(result.orderNumber)}`;
+    }
+    const days = rkBnDigits(result.deliveryDays || '');
+    const zoneTxt = result.deliveryZone === 'inside' ? 'ঢাকার ভিতরে' : 'ঢাকার বাইরে';
+    const dEl = document.getElementById('rk-ty-days');
+    if (dEl && days) dEl.textContent = `${zoneTxt} · ${days} দিন`;
+    const info = document.getElementById('rk-ty-info');
+    if (info) {
+      const pay = result.paymentMethod === 'cod'
+        ? 'ক্যাশ অন ডেলিভারি — পণ্য হাতে পেয়ে টাকা দিন'
+        : `${RK_PAY_LABEL[result.paymentMethod] || result.paymentMethod} — TrxID পেয়েছি, আমরা যাচাই করব`;
+      info.innerHTML = [
+        ['নাম', result.customerName],
+        ['মোবাইল', result.customerPhone],
+        ['ঠিকানা', [result.address, result.district].filter(Boolean).join(', ')],
+        ['পেমেন্ট', pay],
+        ['আনুমানিক ডেলিভারি', days ? `${days} দিনের মধ্যে (${zoneTxt})` : ''],
+      ]
+        .filter(([, v]) => v)
+        .map(([k, v]) => `<div><span>${k}</span><span>${escapeHtml(v)}</span></div>`)
+        .join('');
+    }
+    const reg = document.getElementById('rk-ty-signup');
+    if (reg) {
+      reg.hidden = !result.isGuest;
+      const email = document.getElementById('rk-ty-email');
+      if (email) email.hidden = Boolean(result.hasEmail);
+      const txt = document.getElementById('rk-ty-signup-text');
+      const op = Number(result.orderPoints) || 0;
+      if (txt) {
+        txt.textContent =
+          `আপনার মোবাইল নম্বর (${result.customerPhone || ''}) অ্যাকাউন্টে যুক্ত থাকবে। সাইন আপ করলেই অ্যাকাউন্টে ১০০ পয়েন্ট (৳১০০ সমমূল্যের) জমা হবে — পরের অর্ডারে ব্যবহার করতে পারবেন।` +
+          (op > 0 ? ` এই অর্ডারের ${rkBnDigits(op)} পয়েন্টও ডেলিভারির পর যোগ হবে।` : '') +
+          (result.hasEmail ? '' : ' লগইনের জন্য একটি ইমেইল দিন।');
+      }
+      const ok = document.getElementById('rk-ty-signup-ok');
+      const err = document.getElementById('rk-ty-signup-err');
+      const form = document.getElementById('rk-ty-signup-form');
+      if (ok) ok.hidden = true;
+      if (err) err.hidden = true;
+      if (form) form.hidden = false;
+      if (form && !form._rkBound) {
+        form._rkBound = true;
+        form.addEventListener('submit', async () => {
+          const btn = document.getElementById('rk-ty-signup-btn');
+          const password = document.getElementById('rk-ty-password')?.value || '';
+          const emailVal = document.getElementById('rk-ty-email')?.value?.trim() || '';
+          if (password.length < 6) {
+            err.hidden = false;
+            err.textContent = 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।';
+            return;
+          }
+          btn.disabled = true;
+          const res = await fetch((window.RAKU_API_BASE || '') + '/api/auth/register-after-order', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password, email: emailVal }),
+          })
+            .then((r) => r.json())
+            .catch(() => ({ ok: false, error: 'নেটওয়ার্ক সমস্যা, আবার চেষ্টা করুন।' }));
+          btn.disabled = false;
+          if (!res.ok) {
+            err.hidden = false;
+            err.textContent = res.error || 'অ্যাকাউন্ট খোলা যায়নি।';
+            return;
+          }
+          err.hidden = true;
+          form.hidden = true;
+          ok.hidden = false;
+          ok.textContent = `অ্যাকাউন্ট খোলা হয়েছে! ${rkBnDigits(res.welcomePoints || 100)} বোনাস পয়েন্ট জমা হয়েছে — পরের অর্ডারে ব্যবহার করতে পারবেন।`;
+          try {
+            if (res.user) localStorage.setItem('raku_user_session', JSON.stringify(res.user));
+          } catch (_) {}
+          if (typeof window._rakuRefreshAccountNav === 'function') window._rakuRefreshAccountNav();
+        });
+      }
+    }
+    rkApplyLinks();
+  }
+  window._rakuRenderSuccessOrderV1 = rkRenderSuccess;
+  /* ===== /v1 helpers ===== */
+
   function cartItemHtml(item) {
+    const cfg = rkCfg();
+    const stock = item.stock == null ? NaN : Number(item.stock);
+    const low = Number.isFinite(stock) && stock > 0 && stock <= cfg.lowStockThreshold;
     return `
-      <div class="c-item" data-price="${item.price}" data-product-id="${item.productId}">
-        <div class="c-item-thumb" style="background:${item.bgColor};">${cartThumbHtml(item)}</div>
+      <div class="c-item rk-item" data-price="${item.price}" data-product-id="${item.productId}">
+        <div class="c-item-thumb rk-thumb" style="background:${item.bgColor};">${cartThumbHtml(item)}</div>
         <div class="c-item-info">
-          <div class="c-item-cat">${item.category}</div>
-          <div class="c-item-name">${item.name}</div>
+          <div class="c-item-cat">${escapeHtml(item.category || '')}</div>
+          <div class="c-item-name">${escapeHtml(item.name)}</div>
           <div class="c-item-price">${formatPrice(item.price)}</div>
+          ${low ? `<span class="rk-stock-pill">মাত্র ${rkBnDigits(stock)}টি বাকি</span>` : ''}
         </div>
         <div class="c-item-right">
           <div class="c-qty">
-            <button class="c-qty-btn qty-btn" type="button" data-dir="down">−</button>
-            <input class="c-qty-input qty-input" type="number" value="${item.qty}" min="1" max="99" readonly>
-            <button class="c-qty-btn qty-btn" type="button" data-dir="up">+</button>
+            <button class="c-qty-btn qty-btn" type="button" data-dir="down" aria-label="Decrease">−</button>
+            <input class="c-qty-input qty-input" type="number" value="${item.qty}" min="1" max="99" readonly aria-label="Quantity">
+            <button class="c-qty-btn qty-btn" type="button" data-dir="up" aria-label="Increase">+</button>
           </div>
-          <button class="c-item-remove-btn cart-item-remove" type="button" data-id="${item.productId}" aria-label="Remove from cart"><i class="ti ti-trash" aria-hidden="true"></i></button>
+          <button class="c-item-remove-btn cart-item-remove rk-remove" type="button" data-id="${item.productId}" aria-label="Remove from cart"><i class="ti ti-trash" aria-hidden="true"></i> Remove</button>
         </div>
       </div>`;
   }
@@ -2457,6 +2787,7 @@
     }
 
     if (backBtn) backBtn.hidden = isEmpty;
+    rkPaintCartExtras(data);
 
     if (data.totals && !isEmpty) {
       applyCartPageTotals(data.totals);
@@ -2476,14 +2807,16 @@
 
   async function renderCart() {
     if (window._rakuPendingCartPaint?.ok) {
-      const pending = window._rakuPendingCartPaint;
+      let pending = window._rakuPendingCartPaint;
       delete window._rakuPendingCartPaint;
+      pending = await rkEnsureDefaultDistrict(pending);
       applyCartState(pending);
       paintCartPage(pending);
       return;
     }
-    const data = await loadCartState();
+    let data = await loadCartState();
     if (!data?.ok) return;
+    data = await rkEnsureDefaultDistrict(data);
     paintCartPage(data);
   }
 
@@ -2544,7 +2877,8 @@
     const badge = row.querySelector('.js-reward-applied-badge');
     const cfg = reward || {};
     window._rakuRewardSnapshot = cfg;
-    if (!cfg.enabled) {
+    if (!cfg.enabled || !cfg.loggedIn) {
+      // v1: guests see the small "login to use points" hint instead of a disabled box.
       row.hidden = true;
       note.hidden = true;
       return;
@@ -2615,7 +2949,9 @@
       syncCouponNote(data.totals.couponNote);
       syncRewardRedeemUi(data.totals.reward);
     }
-    updateCheckoutRewardPoints(data.cart);
+    rkPopulateDistricts();
+    rkApplyLinks();
+    if (data.totals) rkPaintCheckoutExtras(data.totals);
     bindDeliveryZone('#page-checkout');
     const district = data.checkoutDistrict || getSelectedDeliveryDistrict('#page-checkout') || 'Dhaka';
     setDeliveryZoneUI(district, '#page-checkout');
@@ -2644,50 +2980,26 @@
     return '<span class="c-summary-label">Discount</span><span class="c-summary-val summary-discount" style="color:var(--green);"></span>';
   }
 
-  /** Cart page: product prices only — no delivery fee in summary/total. */
-  function cartProductsOnlyTotal(totals) {
-    const subtotal = Number(totals.subtotal) || 0;
-    const discount = Number(totals.discount) || 0;
-    return Math.max(0, subtotal - discount);
-  }
-
+  /**
+   * Cart page totals. v1: the cart now shows delivery and the SAME total as checkout
+   * (before, cartProductsOnlyTotal() hid delivery, so ৳1,150 on cart became ৳1,230 on checkout).
+   */
   function applyCartPageTotals(totals) {
     const root = document.querySelector('#page-cart');
     if (!root || !totals) return;
     root.querySelectorAll('.summary-subtotal').forEach((el) => {
       el.textContent = totals.subtotalFormatted;
     });
-    root.querySelectorAll('.summary-delivery').forEach((el) => {
-      const row = el.closest('.c-summary-row, .summary-row, .cm-summary-row');
-      if (row) row.hidden = true;
-    });
-    let discRow = document.getElementById('cart-discount-row') || root.querySelector('.summary-discount-row');
-    if (totals.discount > 0) {
-      if (!discRow) {
-        const subRow = root.querySelector('.summary-subtotal')?.closest('.c-summary-row, .summary-row, .cm-summary-row');
-        const totalRow = root.querySelector('.c-total-row');
-        if (subRow || totalRow) {
-          discRow = document.createElement('div');
-          discRow.id = 'cart-discount-row';
-          discRow.className = 'c-summary-row summary-discount-row';
-          discRow.innerHTML =
-            '<span class="c-summary-label">Discount</span><span class="c-summary-val summary-discount" style="color:var(--green);"></span>';
-          if (subRow) subRow.insertAdjacentElement('afterend', discRow);
-          else totalRow.insertAdjacentElement('beforebegin', discRow);
-        }
-      }
-      if (discRow) {
-        discRow.hidden = false;
-        const discEl = discRow.querySelector('.summary-discount');
-        if (discEl) discEl.textContent = '-' + (totals.discountFormatted || formatPrice(totals.discount));
-      }
-    } else if (discRow) {
-      discRow.hidden = true;
+    const discRow = document.getElementById('cart-discount-row');
+    if (discRow) {
+      discRow.hidden = !(totals.discount > 0);
+      const discEl = discRow.querySelector('.summary-discount');
+      if (discEl) discEl.textContent = totals.discount > 0 ? '−' + (totals.discountFormatted || formatPrice(totals.discount)) : '';
     }
-    const productsTotal = formatPrice(cartProductsOnlyTotal(totals));
     root.querySelectorAll('.summary-total, .c-total-val').forEach((el) => {
-      el.textContent = productsTotal;
+      el.textContent = totals.totalFormatted;
     });
+    rkPaintCartTotals(totals);
   }
 
   function applyTotalsToSummary(totals, scope) {
@@ -2727,7 +3039,7 @@
       if (discRow) {
         discRow.hidden = false;
         const discEl = discRow.querySelector('.summary-discount');
-        if (discEl) discEl.textContent = '-' + totals.discountFormatted;
+        if (discEl) discEl.textContent = '−' + totals.discountFormatted;
       }
     } else if (discRow) {
       discRow.hidden = true;
@@ -2735,6 +3047,7 @@
     root.querySelectorAll('.summary-total, .c-total-val').forEach((el) => {
       el.textContent = totals.totalFormatted;
     });
+    if (scope === '#page-checkout') rkPaintCheckoutExtras(totals);
     if (totals.couponCode !== undefined) syncCouponInputs(totals.couponCode);
     if (totals.couponNote !== undefined || totals.couponCode !== undefined) {
       syncCouponNote(totals.couponNote || null);
@@ -2809,74 +3122,66 @@
     }
   }
 
-  function deliveryZoneHint(district) {
+  function deliveryZoneHint() {
     const s = window._rakuStoreSettings || {};
     const freeMin = Number(s.free_delivery_min) || 2500;
-    const dhakaFee = Number(s.delivery_fee) || 60;
-    const outsideFee = Number(s.delivery_fee_outside) || 120;
-    const fee = String(district).toLowerCase() === 'dhaka' ? dhakaFee : outsideFee;
-    return `Free delivery on orders over ৳${freeMin.toLocaleString('en-BD')}. Otherwise ৳${fee} delivery charge applies.`;
+    const dhakaFee = Number(s.delivery_fee) || 80;
+    const outsideFee = Number(s.delivery_fee_outside) || 150;
+    return `ঢাকার বাইরের জেলা বাছাই করলে ডেলিভারি চার্জ নিজে থেকে ৳${outsideFee} (৩–৫ দিন) হবে; ঢাকায় ৳${dhakaFee} (১–২ দিন)। ৳${freeMin.toLocaleString('en-US')} বা তার বেশি অর্ডারে ডেলিভারি ফ্রি।`;
   }
 
-  function getSelectedDeliveryDistrict(scope) {
-    if (scope === '#page-checkout') {
-      return document.getElementById('checkout-page-district')?.value || '';
-    }
+  function getSelectedDeliveryDistrict() {
     return document.getElementById('checkout-page-district')?.value || '';
   }
 
-  function setDeliveryZoneUI(district, scope) {
+  function setDeliveryZoneUI(district) {
     const value = district || 'Dhaka';
-    const hidden = document.getElementById('checkout-page-district');
-    const grid = document.getElementById('checkout-page-zone-grid');
+    const sel = document.getElementById('checkout-page-district');
     const hint = document.getElementById('checkout-page-zone-hint');
-    if (hidden) hidden.value = value;
-    if (grid) {
-      grid.querySelectorAll('.checkout-zone-tile').forEach((tile) => {
-        tile.classList.toggle('selected', tile.dataset.district === value);
-      });
+    if (sel) {
+      rkPopulateDistricts();
+      const has = Array.from(sel.options).some((o) => o.value === value);
+      sel.value = has ? value : '';
     }
     if (hint) hint.textContent = deliveryZoneHint(value);
   }
 
-  async function selectDeliveryZone(district, scope) {
+  async function selectDeliveryZone(district) {
     if (!district) return;
-    setDeliveryZoneUI(district, scope);
+    setDeliveryZoneUI(district);
     await updateCheckoutDistrict(district);
   }
 
-  function bindDeliveryZone(scope) {
-    const grid = document.getElementById('checkout-page-zone-grid');
-    if (!grid || grid._rakuBound) return;
-    grid._rakuBound = true;
-    grid.querySelectorAll('.checkout-zone-tile').forEach((tile) => {
-      tile.addEventListener('click', () => {
-        void selectDeliveryZone(tile.dataset.district, scope);
-      });
+  function bindDeliveryZone() {
+    const sel = document.getElementById('checkout-page-district');
+    if (!sel || sel._rakuBound) return;
+    sel._rakuBound = true;
+    rkPopulateDistricts();
+    sel.addEventListener('change', () => {
+      rkFieldError('cm-district-err', '');
+      if (sel.value) void updateCheckoutDistrict(sel.value);
     });
-    setDeliveryZoneUI(getSelectedDeliveryDistrict(scope) || 'Dhaka', scope);
   }
 
   const PAYMENT_UI = {
     bkash: {
-      instruct: (num) =>
-        `Pay via bKash (Send Money / Payment) to the number below:`,
-      hint: 'After payment, enter your Transaction ID (TrxID) below.',
+      instruct: () => 'বিকাশ (Send Money / Payment) দিয়ে নিচের নম্বরে টাকা পাঠান:',
+      hint: 'টাকা পাঠানোর পর নিচে ট্রানজেকশন আইডি (TrxID) লিখুন।',
       needsTrx: true,
     },
     nagad: {
-      instruct: (num) => `Pay via Nagad to the number below:`,
-      hint: 'After payment, enter your Transaction ID (TrxID) below.',
+      instruct: () => 'নগদ (Send Money) দিয়ে নিচের নম্বরে টাকা পাঠান:',
+      hint: 'টাকা পাঠানোর পর নিচে ট্রানজেকশন আইডি (TrxID) লিখুন।',
       needsTrx: true,
     },
     rocket: {
-      instruct: (num) => `Pay via Rocket (DBBL) to the number below:`,
-      hint: 'After payment, enter your Transaction ID (TrxID) below.',
+      instruct: () => 'রকেট (DBBL, Send Money) দিয়ে নিচের নম্বরে টাকা পাঠান:',
+      hint: 'টাকা পাঠানোর পর নিচে ট্রানজেকশন আইডি (TrxID) লিখুন।',
       needsTrx: true,
     },
     cod: {
-      instruct: () => 'Pay in cash when your order is delivered.',
-      hint: 'No advance payment required for Cash on Delivery.',
+      instruct: () => 'ডেলিভারির সময় টাকা দিন — অগ্রিম কিছু লাগবে না।',
+      hint: 'পণ্য হাতে পেয়ে ডেলিভারিম্যানকে টাকা দেবেন।',
       needsTrx: false,
     },
   };
@@ -2885,30 +3190,29 @@
     const d = String(raw || '').replace(/\D/g, '');
     const n = d.length >= 11 ? d.slice(-11) : d;
     if (n.length === 11) return `${n.slice(0, 5)}-${n.slice(5)}`;
-    return raw || '01533-802804';
+    return String(raw || '').trim();
   }
 
+  /** Merchant number: config placeholder (public/js/checkout-config.js) or site_settings.payment_merchant_number. */
   function getMerchantNumbers() {
-    const unified = formatMerchantPhone('01533802804');
-    return {
-      bkash: unified,
-      nagad: unified,
-      rocket: unified,
-    };
+    const cfg = rkCfg();
+    const pick = (m) => formatMerchantPhone((cfg.merchantNumbers && cfg.merchantNumbers[m]) || cfg.merchantNumber);
+    return { bkash: pick('bkash'), nagad: pick('nagad'), rocket: pick('rocket') };
   }
 
   function getSelectedPaymentMethod() {
-    return document.getElementById('cm-paymethod-value')?.value || 'bkash';
+    return document.getElementById('cm-paymethod-value')?.value || rkCfg().defaultPaymentMethod || 'cod';
   }
 
   function updatePaymentMethodUI(method) {
-    const cfg = PAYMENT_UI[method] || PAYMENT_UI.bkash;
+    const cfg = PAYMENT_UI[method] || PAYMENT_UI.cod;
     const numbers = getMerchantNumbers();
     const hidden = document.getElementById('cm-paymethod-value');
     if (hidden) hidden.value = method;
 
     document.querySelectorAll('#cm-pay-grid .cm-pay-tile').forEach((t) => {
       t.classList.toggle('selected', t.dataset.method === method);
+      t.setAttribute('aria-checked', t.dataset.method === method ? 'true' : 'false');
     });
 
     const textEl = document.getElementById('cm-pay-instruct-text');
@@ -2922,7 +3226,9 @@
 
     if (cfg.needsTrx && numEl) {
       numEl.hidden = false;
-      numEl.textContent = numbers[method] || numbers.bkash;
+      const num = numbers[method] || numbers.bkash;
+      numEl.classList.toggle('rk-num-missing', !num);
+      numEl.textContent = num || 'নম্বর শিগগির যোগ হবে';
     } else if (numEl) {
       numEl.hidden = true;
     }
@@ -2941,48 +3247,72 @@
     if (!root) return null;
     const method = getSelectedPaymentMethod();
     const trxId = document.getElementById('cm-trxid')?.value?.trim() || '';
-    let notes = root.querySelector('[name="notes"]')?.value?.trim() || '';
-    if (trxId && method && method !== 'cod') {
-      notes = [notes, `TrxID (${method}): ${trxId}`].filter(Boolean).join(' | ');
-    }
     return {
       name: root.querySelector('[name="name"]')?.value?.trim(),
       phone: root.querySelector('[name="phone"]')?.value?.trim(),
+      email: root.querySelector('[name="email"]')?.value?.trim() || '',
       address: root.querySelector('[name="address"]')?.value?.trim(),
       district: getSelectedDeliveryDistrict(scope),
       paymentMethod: method,
-      trxId,
-      notes,
+      trxId: method === 'cod' ? '' : trxId,
+      // TrxID is appended to the order notes by the server (routes/api.js POST /orders).
+      notes: root.querySelector('[name="notes"]')?.value?.trim() || '',
     };
+  }
+
+  function rkFocus(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    try { el.focus({ preventScroll: true }); } catch (_) {}
   }
 
   async function placeOrder(btn, scope) {
     const form = collectCheckoutFormData(scope);
-    if (!form?.paymentMethod) {
-      alert('Please select a payment method!');
-      return;
+    if (!form) return;
+    ['cm-phone-err', 'cm-email-err', 'cm-district-err', 'cm-trx-err'].forEach((id) => rkFieldError(id, ''));
+    if (!form.name) { alert('আপনার নাম লিখুন।'); return rkFocus('cm-name'); }
+    const phone = rkNormalizePhone(form.phone);
+    if (!phone) {
+      rkFieldError('cm-phone-err', 'নম্বরটি ১১ সংখ্যার হতে হবে এবং 01 দিয়ে শুরু হবে। যেমন: 01712345678');
+      return rkFocus('cm-phone');
     }
-    if (!form.name || !form.phone || !form.address) {
-      alert('Please enter name, mobile number and address!');
-      return;
-    }
+    form.phone = phone;
     if (!form.district) {
-      alert('Please select delivery area (Inside Dhaka or Outside Dhaka)!');
-      return;
+      rkFieldError('cm-district-err', 'জেলা / এলাকা বাছাই করুন।');
+      return rkFocus('checkout-page-district');
     }
+    if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+      rkFieldError('cm-email-err', 'ইমেইল ঠিকানাটি সঠিক নয় (অথবা ফাঁকা রাখুন)।');
+      return rkFocus('cm-email');
+    }
+    if (!form.address) { alert('পুরো ঠিকানা লিখুন।'); return rkFocus('cm-address'); }
+    if (!form.paymentMethod) { alert('পেমেন্ট পদ্ধতি বাছাই করুন।'); return; }
     const payCfg = PAYMENT_UI[form.paymentMethod];
     if (payCfg?.needsTrx && !form.trxId) {
-      alert('Please enter your payment Transaction ID (TrxID)!');
-      return;
+      rkFieldError('cm-trx-err', 'টাকা পাঠানোর পর ট্রানজেকশন আইডি (TrxID) লিখুন।');
+      return rkFocus('cm-trxid');
     }
-    btn.disabled = true;
-    const result = await apiFetch('/orders', { method: 'POST', body: JSON.stringify(form) });
-    btn.disabled = false;
+    const buttons = [btn, document.getElementById('rk-co-sticky-btn'), document.getElementById('btn-place-order')].filter(Boolean);
+    const labels = document.querySelectorAll('#page-checkout .js-rk-place-label');
+    const oldLabels = Array.from(labels).map((l) => l.textContent);
+    buttons.forEach((b) => { b.disabled = true; b.classList.add('is-loading'); });
+    labels.forEach((l) => { l.textContent = 'অর্ডার হচ্ছে...'; });
+    let result;
+    try {
+      result = await apiFetch('/orders', { method: 'POST', body: JSON.stringify(form) });
+    } catch (_) {
+      result = { ok: false, error: 'নেটওয়ার্ক সমস্যা — আবার চেষ্টা করুন।' };
+    }
+    buttons.forEach((b) => { b.disabled = false; b.classList.remove('is-loading'); });
+    labels.forEach((l, i) => { l.textContent = oldLabels[i]; });
     if (!result.ok) {
-      alert(result.error || 'Order failed');
+      const map = { phone: 'cm-phone-err', email: 'cm-email-err', trxId: 'cm-trx-err' };
+      if (result.field && map[result.field]) rkFieldError(map[result.field], result.error);
+      else alert(result.error || 'অর্ডার করা যায়নি, আবার চেষ্টা করুন।');
       return;
     }
-    if (window._rakuRenderSuccessOrder) window._rakuRenderSuccessOrder(result);
+    rkRenderSuccess(result);
     if (window._rakuSetCartCount) window._rakuSetCartCount(0);
     trackFacebookConversion('Purchase', {
       value: Number(result.total) || 0,
@@ -3046,6 +3376,30 @@
       btn._rakuBound = true;
       btn.onclick = () => placeOrder(btn, '#page-checkout');
     }
+    const stickyBtn = document.getElementById('rk-co-sticky-btn');
+    if (stickyBtn && !stickyBtn._rakuBound) {
+      stickyBtn._rakuBound = true;
+      stickyBtn.onclick = () => placeOrder(stickyBtn, '#page-checkout');
+    }
+    const phoneInput = document.getElementById('cm-phone');
+    if (phoneInput && !phoneInput._rkBound) {
+      phoneInput._rkBound = true;
+      phoneInput.addEventListener('blur', () => {
+        const v = phoneInput.value.trim();
+        if (!v) return rkFieldError('cm-phone-err', '');
+        const n = rkNormalizePhone(v);
+        if (n) { phoneInput.value = n; rkFieldError('cm-phone-err', ''); }
+        else rkFieldError('cm-phone-err', 'নম্বরটি ১১ সংখ্যার হতে হবে এবং 01 দিয়ে শুরু হবে। যেমন: 01712345678');
+      });
+    }
+    const details = document.getElementById('rk-co-details');
+    if (details && !details._rkBound) {
+      details._rkBound = true;
+      const mq = window.matchMedia('(min-width: 901px)');
+      const keepOpen = () => { if (mq.matches) details.open = true; };
+      details.addEventListener('toggle', keepOpen);
+      if (mq.addEventListener) mq.addEventListener('change', keepOpen);
+    }
     const backBtn = document.getElementById('checkout-back-cart');
     if (backBtn && !backBtn._rakuBound) {
       backBtn._rakuBound = true;
@@ -3060,6 +3414,7 @@
     const checkout = document.getElementById('page-checkout');
     if (!checkout) return;
 
+    // v1 markup already has name= attributes; legacy .section-card renaming kept for old templates.
     const cards = checkout.querySelectorAll('.section-card');
     cards.forEach((card) => {
       const title = card.querySelector('.section-card-title');

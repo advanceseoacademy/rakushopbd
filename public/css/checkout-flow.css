@@ -1,0 +1,230 @@
+/* ===== RakuShopBD — Cart / Checkout / Thank-you v1 (2026-12-14) =====
+   Loaded after cart.css / checkout-modal.css (lazy-route-assets.js). Bengali text uses Hind Siliguri. */
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+
+.rk-flow { --rk-green: #2D6B32; --rk-green-dark: #1E4620; --rk-pink: #E91E8C; --rk-pink-dark: #C21872; --rk-pale: #E8F3EA; --rk-pink-pale: #FDE8EF; --rk-sticky-h: 78px; }
+.rk-flow, .rk-flow button, .rk-flow input, .rk-flow select, .rk-flow textarea { font-family: Inter, "Hind Siliguri", system-ui, sans-serif; }
+.rk-bn, .rk-flow .rk-hint, .rk-flow .rk-err, .rk-flow .cm-label, .rk-flow .step-label,
+.rk-flow .c-summary-val, .rk-flow .c-total-val, .rk-flow .summary-total, .rk-flow .summary-subtotal,
+.rk-flow .summary-delivery, .rk-flow .summary-discount, .rk-flow .c-item-price { font-family: "Hind Siliguri", Inter, sans-serif; }
+.rk-flow [hidden] { display: none !important; }
+
+/* ---------- shared ---------- */
+.rk-tic { width: 18px; height: 18px; border-radius: 50%; background: var(--rk-pale); color: var(--rk-green); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; font-size: 11px; }
+.rk-flow .rk-cta, #page-cart .c-checkout-btn.rk-cta, #page-checkout .btn-place-order-modal.rk-cta {
+  width: 100%; border: none; border-radius: 12px; padding: 14px 16px; background: linear-gradient(180deg, #2f7a35 0%, #1E4620 100%);
+  color: #fff; font-family: "Hind Siliguri", Inter, sans-serif; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: 0 6px 16px rgba(30,70,32,.25); cursor: pointer; }
+.rk-flow .rk-cta:disabled { opacity: .6; cursor: not-allowed; }
+.rk-flow .is-loading { opacity: .75; }
+.rk-points-line { font-family: "Hind Siliguri", Inter, sans-serif; font-size: 13px; color: #8a6914; background: #faf3e0; border-radius: 8px; padding: 8px 10px; line-height: 1.45; margin: 6px 0; }
+.rk-help-card { background: #f0faf6; border: 1px solid #b7e0d0; border-radius: 16px; padding: 14px 16px; margin-top: 4px; }
+.rk-help-card h3 { font-family: "Hind Siliguri", Inter, sans-serif; font-size: 15px; font-weight: 700; color: #075E54; line-height: 1.45; margin: 0 0 4px; }
+.rk-help-card p { font-family: "Hind Siliguri", Inter, sans-serif; font-size: 13px; color: #3a4a44; margin: 0; }
+.rk-help-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.rk-help-btn { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 8px; border-radius: 10px; font-family: "Hind Siliguri", Inter, sans-serif; font-size: 13px; font-weight: 700; color: #fff !important; text-decoration: none; text-align: center; line-height: 1.3; }
+.rk-help-btn i { font-size: 18px; }
+.rk-help-btn--wa { background: #25D366; }
+.rk-help-btn--ms { background: linear-gradient(135deg, #00C6FF 0%, #006AFF 100%); }
+.rk-flow .rk-steps .step-label { font-size: 14px; font-weight: 600; }
+.rk-flow .rk-steps .step-done .step-circle { background: var(--rk-green); color: #fff; }
+.rk-flow .rk-steps .step-line-done { background: var(--rk-green); }
+
+/* ---------- CART ---------- */
+#page-cart .rk-cart { grid-template-columns: 1fr 380px; }
+#page-cart .cart-page-header { margin-bottom: 14px; overflow: visible; }
+.rk-free-del { background: #fff; border: 1px solid #cde8d0; border-radius: 16px; padding: 14px 16px 16px; margin-top: 14px; box-shadow: 0 2px 12px rgba(0,0,0,.05); }
+.rk-free-del-text { font-family: "Hind Siliguri", Inter, sans-serif; font-size: 15px; font-weight: 600; color: #165A12; line-height: 1.55; margin: 0 0 10px; }
+.rk-free-del-track { height: 10px; background: #e8f3ea; border-radius: 999px; overflow: hidden; }
+.rk-free-del-fill { height: 100%; width: 0; background: linear-gradient(90deg, #2D6B32, #3fa046); border-radius: 999px; transition: width .3s; }
+.rk-free-del-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 11px; color: var(--text-muted); font-weight: 500; font-family: "Hind Siliguri", Inter, sans-serif; }
+#page-cart .rk-item { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; display: grid; grid-template-columns: 96px 1fr auto; gap: 16px; align-items: center; box-shadow: 0 2px 12px rgba(0,0,0,.05); margin-bottom: 14px; }
+#page-cart .rk-thumb { width: 96px; height: 96px; border-radius: 14px; border: 1px solid var(--border); overflow: hidden; display: flex; align-items: center; justify-content: center; background: #f7faf7 !important; }
+#page-cart .rk-thumb img { width: 100%; height: 100%; object-fit: contain; }
+#page-cart .rk-item .c-item-cat { font-size: 11px; font-weight: 700; color: var(--rk-pink-dark); letter-spacing: .04em; text-transform: uppercase; }
+#page-cart .rk-item .c-item-name { font-size: 15px; font-weight: 600; line-height: 1.35; margin: 2px 0 6px; }
+#page-cart .rk-item .c-item-price { font-size: 17px; font-weight: 700; color: var(--rk-green); }
+#page-cart .rk-item .c-item-right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.rk-stock-pill { display: inline-block; margin-top: 6px; background: #FFF4E5; color: #9A5B00; border: 1px solid #F5D9A8; border-radius: 999px; padding: 2px 10px; font-family: "Hind Siliguri", Inter, sans-serif; font-size: 13px; font-weight: 600; }
+#page-cart .rk-remove { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #f0d0d0; background: #fff5f5; color: #b42318; border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 600; width: auto; height: auto; cursor: pointer; }
+#page-cart .rk-continue { display: inline-flex; align-items: center; gap: 6px; color: var(--rk-pink); font-size: 14px; font-weight: 600; background: none; border: none; padding: 4px 0; margin: 4px 0 16px; cursor: pointer; box-shadow: none; width: auto; }
+#page-cart .rk-summary { border-radius: 18px; overflow: hidden; box-shadow: 0 8px 28px rgba(0,0,0,.06); border: 1px solid var(--border); padding: 0; position: sticky; top: 88px; background: #fff; }
+#page-cart .rk-summary-head { background: linear-gradient(135deg, #E91E8C 0%, #F062A8 100%); padding: 14px 20px; margin: 0; }
+#page-cart .rk-summary-head .c-summary-title { color: #fff; font-size: 17px; font-weight: 700; margin: 0; }
+#page-cart .rk-summary-body { padding: 16px 20px 20px; }
+#page-cart .rk-summary .c-summary-row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 7px 0; }
+#page-cart .rk-discount-row .c-summary-val { color: var(--rk-pink-dark); font-weight: 600; }
+#page-cart .rk-cart-delivery.is-free { color: var(--rk-green); }
+.rk-coupon { background: #F6FBF6 !important; border: 1px solid #d7ead9 !important; border-radius: 12px !important; padding: 12px !important; margin: 8px 0 10px !important; box-shadow: none !important; }
+.rk-coupon-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 13px; }
+.rk-coupon-hint { font-family: "Hind Siliguri", Inter, sans-serif; font-size: 12.5px; color: #3a5a3c; line-height: 1.45; margin: 0 0 8px; }
+.rk-coupon-row { display: flex; gap: 8px; }
+.rk-coupon-row .savings-input { flex: 1; min-width: 0; border: 1.5px solid #b7d7bb; border-radius: 8px; padding: 8px 10px; font-weight: 700; color: #1E4620; background: #fff; }
+.rk-coupon-row .savings-btn { background: var(--rk-pink); color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 600; }
+.rk-zone-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 6px; }
+.rk-zone-pill { border: 1.5px solid var(--border); background: #fff; border-radius: 10px; padding: 8px 6px; text-align: center; font-size: 12px; font-weight: 600; line-height: 1.3; cursor: pointer; color: var(--text); }
+.rk-zone-pill small { display: block; font-weight: 500; color: var(--text-muted); font-size: 11px; margin-top: 2px; }
+.rk-zone-pill.is-on { border-color: var(--rk-pink); background: var(--rk-pink-pale); color: var(--rk-pink-dark); }
+.rk-zone-note { font-family: "Hind Siliguri", Inter, sans-serif; font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin: 0 0 8px; }
+.rk-bonus-card { background: linear-gradient(135deg, #FDE8EF 0%, #FFF8FA 58%, #E8F3EA 100%); border: 1.5px solid #F5B8D6; border-radius: 14px; padding: 12px 14px; margin: 8px 0 10px; display: flex; gap: 10px; align-items: flex-start; }
+.rk-bonus-gift { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #E91E8C, #F062A8); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.rk-bonus-text { flex: 1; min-width: 0; font-family: "Hind Siliguri", Inter, sans-serif; }
+.rk-bonus-title { font-size: 14px; font-weight: 700; color: #A3105F; line-height: 1.45; }
+.rk-bonus-note { font-size: 12px; color: #5b5b5b; margin-top: 3px; }
+.rk-bonus-btn { background: #E91E8C; color: #fff; border: none; border-radius: 10px; padding: 7px 14px; font-size: 13px; font-weight: 700; margin-top: 8px; cursor: pointer; }
+#page-cart .rk-summary .c-total-row { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 12px; display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; }
+#page-cart .rk-summary .c-total-val { color: var(--rk-green); font-size: 20px; font-weight: 700; }
+.rk-trust { list-style: none; margin: 14px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rk-trust li { font-family: "Hind Siliguri", Inter, sans-serif; font-size: 13.5px; line-height: 1.45; color: #244226; display: flex; gap: 8px; align-items: flex-start; }
+.rk-guest-note { font-family: "Hind Siliguri", Inter, sans-serif; font-size: 12px; color: var(--text-muted); text-align: center; margin: 8px 0 0; }
+.rk-sticky { display: none; }
+
+/* ---------- CHECKOUT ---------- */
+#page-checkout .rk-co .checkout-page-title { font-family: "Hind Siliguri", Inter, sans-serif; font-size: 26px; }
+#page-checkout .rk-co .checkout-page-back { font-family: "Hind Siliguri", Inter, sans-serif; font-size: 14px; }
+#page-checkout .rk-co-form { background: transparent; border: none; padding: 0; }
+.rk-login-hint { display: flex; gap: 12px; align-items: center; background: #F2FAF3; border: 1px solid #cfe7d2; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-family: "Hind Siliguri", Inter, sans-serif; font-size: 13.5px; line-height: 1.5; color: #244226; }
+.rk-login-hint > i { font-size: 22px; color: var(--rk-green); }
+.rk-login-hint .t { flex: 1; min-width: 0; }
+.rk-btn-s { border: 1.5px solid var(--rk-green); color: var(--rk-green); background: #fff; border-radius: 10px; padding: 7px 14px; font-weight: 700; font-family: "Hind Siliguri", Inter, sans-serif; cursor: pointer; white-space: nowrap; }
+#page-checkout .rk-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 18px 18px 16px; margin-bottom: 14px; box-shadow: 0 2px 12px rgba(0,0,0,.04); }
+.rk-card-title { display: flex; align-items: center; gap: 10px; font-family: "Hind Siliguri", Inter, sans-serif; font-size: 18px; font-weight: 700; margin: 0 0 14px; color: var(--text); }
+.rk-card-title .n { width: 26px; height: 26px; border-radius: 50%; background: var(--rk-pale); color: var(--rk-green); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; }
+#page-checkout .cm-label { display: flex; align-items: baseline; gap: 4px; font-size: 14px; font-weight: 600; color: #2a2a2a; }
+#page-checkout .cm-label small { margin-left: auto; font-weight: 500; color: var(--text-muted); font-size: 12px; }
+.rk-req { color: #d32f2f; }
+#page-checkout .cm-input { font-size: 15px; border-radius: 10px; }
+#page-checkout .cm-input.rk-invalid { border-color: #e53935; background: #fff7f7; }
+.rk-hint { display: block; font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin-top: 4px; }
+.rk-err { display: block; font-size: 12.5px; color: #c62828; line-height: 1.5; margin-top: 4px; font-weight: 600; }
+.rk-zone-hint { margin: -4px 0 12px; }
+.rk-select { appearance: auto; width: 100%; background: #fff; }
+.rk-area-pill { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; font-family: "Hind Siliguri", Inter, sans-serif; font-size: 12.5px; font-weight: 600; }
+.rk-area-pill span { background: var(--rk-pink-pale); color: var(--rk-pink-dark); border-radius: 999px; padding: 2px 10px; }
+.rk-area-pill span.g { background: var(--rk-pale); color: var(--rk-green); }
+#page-checkout .rk-pay-grid { gap: 10px; }
+#page-checkout .rk-pay { display: flex; align-items: center; gap: 10px; text-align: left; padding: 11px 12px; border-radius: 12px; color: var(--text); background: #fff; border: 1.5px solid var(--border); position: relative; }
+#page-checkout .rk-pay.selected { border-color: var(--rk-pink); background: #FFF5F9; color: var(--text); box-shadow: 0 0 0 3px rgba(233,30,140,.08); }
+#page-checkout .rk-pay.selected::after { content: "✓"; position: absolute; top: -8px; right: -8px; width: 22px; height: 22px; border-radius: 50%; background: var(--rk-pink); color: #fff; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+#page-checkout .rk-pay b { display: block; font-family: "Hind Siliguri", Inter, sans-serif; font-size: 15px; line-height: 1.3; }
+#page-checkout .rk-pay small { display: block; font-size: 11.5px; color: var(--text-muted); font-weight: 500; font-family: "Hind Siliguri", Inter, sans-serif; }
+#page-checkout .rk-pay .chip { width: 48px; height: 38px; border-radius: 10px; color: #fff; font-weight: 800; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.rk-pay .chip.cod { background: #2D6B32; font-size: 18px; font-family: "Hind Siliguri", sans-serif; }
+.rk-pay .chip.bk { background: #E2136E; } .rk-pay .chip.ng { background: #F6921E; } .rk-pay .chip.rk { background: #8C3494; }
+#page-checkout .rk-pay-box { font-family: "Hind Siliguri", Inter, sans-serif; border-radius: 12px; }
+#page-checkout .cm-pay-number { font-size: 22px; font-weight: 800; letter-spacing: .04em; }
+#page-checkout .cm-pay-number.rk-num-missing { font-size: 15px; color: #8a5a00; letter-spacing: 0; }
+.rk-badges { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.rk-badges div { display: flex; gap: 7px; align-items: flex-start; font-family: "Hind Siliguri", Inter, sans-serif; font-size: 12.5px; line-height: 1.4; color: #244226; background: #F6FBF6; border-radius: 9px; padding: 7px 9px; }
+.rk-badges--mobile { display: none; }
+#page-checkout .rk-co-sum { background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 8px 28px rgba(0,0,0,.06); padding: 0; }
+.rk-co-details > summary { list-style: none; }
+.rk-co-details > summary::-webkit-details-marker { display: none; }
+.rk-co-sum-head { display: flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #E91E8C 0%, #F062A8 100%); color: #fff; padding: 14px 18px; font-family: "Hind Siliguri", Inter, sans-serif; font-size: 17px; font-weight: 700; cursor: default; }
+.rk-co-sum-head > span:first-child { flex: 1; }
+.rk-co-sum-head .rk-co-sum-total, .rk-co-sum-head .rk-caret { display: none; color: #fff; }
+.rk-co-sum-body { padding: 14px 18px 18px; }
+#page-checkout .cm-summary-item { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+#page-checkout .cm-summary-thumb { width: 60px; height: 60px; border-radius: 12px; border: 1px solid var(--border); overflow: hidden; background: #f7faf7 !important; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+#page-checkout .cm-summary-thumb img { width: 100%; height: 100%; object-fit: contain; }
+#page-checkout .cm-summary-name { flex: 1; font-size: 14px; font-weight: 600; line-height: 1.35; }
+#page-checkout .cm-summary-price { font-family: "Hind Siliguri", Inter, sans-serif; font-weight: 700; }
+#page-checkout .cm-summary-row { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; font-size: 14px; font-family: "Hind Siliguri", Inter, sans-serif; }
+#page-checkout .cm-summary-row small.rk-sub { display: block; font-size: 12px; color: var(--text-muted); }
+#page-checkout .rk-discount-row .summary-discount { color: var(--rk-pink-dark) !important; font-weight: 700; }
+.rk-chip-coupon { display: inline-block; background: var(--rk-pale); color: var(--rk-green); border-radius: 999px; padding: 0 8px; font-size: 12px; font-weight: 700; font-family: Inter, sans-serif; }
+.rk-mini-bar { margin: 4px 0 6px; }
+.rk-mini-bar .t { font-family: "Hind Siliguri", Inter, sans-serif; font-size: 12.5px; font-weight: 600; color: #165A12; margin-bottom: 5px; }
+.rk-mini-bar .tr { height: 7px; background: #e8f3ea; border-radius: 999px; overflow: hidden; }
+.rk-mini-bar .tr i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #2D6B32, #3fa046); }
+.rk-savings-more { margin: 6px 0; font-family: "Hind Siliguri", Inter, sans-serif; font-size: 13px; }
+.rk-savings-more > summary { cursor: pointer; color: var(--rk-pink-dark); font-weight: 600; padding: 4px 0; }
+#page-checkout .cm-total { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 12px; font-size: 17px; font-weight: 700; }
+#page-checkout .cm-total .summary-total { color: var(--rk-green); font-size: 22px; }
+#page-checkout .btn-place-order-modal.rk-cta { margin-top: 12px; }
+.rk-secure { font-family: "Hind Siliguri", Inter, sans-serif; font-size: 12px !important; color: var(--text-muted); text-align: center; line-height: 1.5; margin-top: 8px; }
+
+/* ---------- THANK-YOU ---------- */
+.rk-ty { max-width: 900px; margin: 0 auto; padding: 20px 16px 56px; font-family: "Hind Siliguri", Inter, sans-serif; }
+.rk-ty-hero { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 26px 20px; text-align: center; box-shadow: 0 6px 22px rgba(0,0,0,.05); }
+.rk-ty-check { width: 96px; height: 96px; margin: 0 auto 14px; border-radius: 50%; background: var(--rk-pale); border: 4px solid var(--rk-green); display: flex; align-items: center; justify-content: center; font-size: 52px; color: var(--rk-green); animation: rkPop .45s cubic-bezier(.17,.89,.32,1.4); }
+@keyframes rkPop { from { transform: scale(0); } to { transform: scale(1); } }
+.rk-ty-title { font-size: 28px; font-weight: 700; color: var(--rk-green-dark); margin: 0 0 4px; }
+.rk-ty-sub { color: var(--text-muted); margin: 0 0 14px; }
+#page-success .rk-ordno { display: inline-flex; align-items: center; gap: 8px; background: var(--rk-pink-pale); border: 1.5px solid var(--rk-pink); border-radius: 12px; padding: 9px 18px; font-weight: 700; color: var(--rk-pink-dark); margin-bottom: 14px; font-family: "Hind Siliguri", Inter, sans-serif; }
+.rk-call-note { display: flex; gap: 10px; align-items: center; justify-content: center; border: 1px solid #cfe7d2; background: #F6FBF6; border-radius: 12px; padding: 10px 14px; color: #1E4620; font-weight: 600; max-width: 560px; margin: 0 auto; text-align: left; }
+.rk-call-note i { font-size: 22px; }
+.rk-timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+.rk-tl { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px 8px; text-align: center; }
+.rk-tl .c { width: 28px; height: 28px; margin: 0 auto 6px; border-radius: 50%; background: #eee; color: #555; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
+.rk-tl.done .c { background: var(--rk-green); color: #fff; }
+.rk-tl b { display: block; font-size: 14px; }
+.rk-tl small { display: block; font-size: 12px; color: var(--text-muted); }
+.rk-ty-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.rk-ty .rk-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; }
+.rk-li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 600; }
+.rk-row { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; font-size: 14px; }
+.rk-row.disc span:last-child { color: var(--rk-pink-dark); font-weight: 700; }
+.rk-row.total { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 10px; font-weight: 700; font-size: 16px; }
+.rk-row.total span:last-child { color: var(--rk-green); font-size: 20px; }
+.rk-kv > div { display: grid; grid-template-columns: 120px 1fr; gap: 10px; padding: 6px 0; border-bottom: 1px dashed #e6e6e6; font-size: 14px; }
+.rk-kv > div span:first-child { color: var(--text-muted); }
+.rk-kv > div span:last-child { font-weight: 600; }
+.rk-ty-actions { display: grid !important; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+#page-success .rk-ty-actions .btn-track.rk-cta { justify-content: center; }
+#page-success .rk-ghost { justify-content: center; border: 1.5px solid var(--rk-green); color: var(--rk-green); background: #fff; border-radius: 12px; font-family: "Hind Siliguri", Inter, sans-serif; font-size: 16px; font-weight: 700; padding: 13px; cursor: pointer; }
+.rk-help-card--ty { margin-bottom: 14px; }
+.rk-reg-box { display: flex; gap: 14px; background: linear-gradient(135deg, #FDE8EF 0%, #FFF8FA 60%, #E8F3EA 100%); border: 1.5px solid #F5B8D6; border-radius: 16px; padding: 16px; }
+.rk-reg-gift { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, #E91E8C, #F062A8); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.rk-reg-main { flex: 1; min-width: 0; }
+.rk-reg-main h3 { margin: 0 0 4px; font-size: 17px; color: #A3105F; line-height: 1.45; }
+.rk-reg-main p { margin: 0 0 8px; font-size: 13.5px; color: #444; line-height: 1.5; }
+.rk-reg-form { display: flex; gap: 8px; flex-wrap: wrap; }
+.rk-reg-form .cm-input { flex: 1 1 220px; min-width: 0; border: 1.5px solid #e5c3d4; border-radius: 10px; padding: 10px 12px; background: #fff; }
+.rk-btn-pink { background: var(--rk-pink); color: #fff; border: none; border-radius: 10px; padding: 10px 18px; font-weight: 700; font-family: "Hind Siliguri", Inter, sans-serif; cursor: pointer; }
+.rk-reg-note { font-size: 12px !important; color: var(--text-muted) !important; margin: 6px 0 0 !important; }
+.rk-reg-ok { color: var(--rk-green) !important; font-weight: 700; }
+
+/* ---------- PHONE ---------- */
+@media (max-width: 900px) {
+  #page-cart .rk-cart { grid-template-columns: 1fr; padding-bottom: calc(var(--rk-sticky-h) + 40px); }
+  #page-cart .rk-item { grid-template-columns: 80px 1fr; padding: 14px; gap: 12px; }
+  #page-cart .rk-thumb { width: 80px; height: 80px; }
+  #page-cart .rk-item .c-item-right { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; }
+  #page-cart .rk-summary { position: static; }
+  #page-cart .rk-sticky:not([hidden]), #page-checkout .rk-sticky:not([hidden]) {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000; background: #fff; border-top: 1px solid var(--border);
+    box-shadow: 0 -8px 24px rgba(0,0,0,.08); padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+  .rk-sticky-bonus { flex-basis: 100%; font-family: "Hind Siliguri", Inter, sans-serif; font-size: 12px; font-weight: 600; color: #A3105F; background: #FDE8EF; border-radius: 8px; padding: 4px 8px; text-align: center; }
+  .rk-sticky-total .k { font-family: "Hind Siliguri", Inter, sans-serif; font-size: 11px; color: var(--text-muted); }
+  .rk-sticky-total .v { font-family: "Hind Siliguri", Inter, sans-serif; font-size: 18px; font-weight: 800; color: var(--rk-green); line-height: 1.2; }
+  .rk-sticky-cta { flex: 1; border: none; border-radius: 12px; padding: 12px 10px; background: linear-gradient(180deg, #2f7a35 0%, #1E4620 100%); color: #fff; font-family: "Hind Siliguri", Inter, sans-serif; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; }
+  .rk-sticky-cta:disabled { opacity: .75; }
+  body:has(#page-cart[style*="block"] .rk-sticky:not([hidden])) footer,
+  body:has(#page-checkout[style*="block"] .rk-sticky:not([hidden])) footer { padding-bottom: calc(var(--rk-sticky-h, 78px) + 40px); }
+  body:has(#page-cart[style*="block"] .rk-sticky:not([hidden])) #raku-messenger-chat { bottom: 132px; width: 50px; height: 50px; }
+  body:has(#page-checkout[style*="block"] .rk-sticky:not([hidden])) #raku-messenger-chat { bottom: 92px; width: 50px; height: 50px; }
+  #page-checkout .rk-co { padding-bottom: calc(var(--rk-sticky-h) + 30px); }
+  #page-checkout .rk-co-grid { display: flex; flex-direction: column; gap: 14px; }
+  #page-checkout .rk-co-sum { order: -1; position: static; }
+  .rk-co-sum-head { cursor: pointer; }
+  .rk-co-sum-head .rk-co-sum-total, .rk-co-sum-head .rk-caret { display: inline-block; }
+  .rk-co-details[open] .rk-caret { transform: rotate(180deg); }
+  #page-checkout .rk-co-sum .btn-place-order-modal.rk-cta, #page-checkout .rk-co-sum .rk-secure, .rk-badges--desktop { display: none !important; }
+  .rk-badges--mobile { display: grid; margin: 0 0 6px; }
+  #page-checkout .rk-card { padding: 16px 14px 14px; }
+  #page-checkout .cm-row { grid-template-columns: 1fr; }
+  #page-checkout .rk-pay { padding: 9px 10px; gap: 8px; }
+  #page-checkout .rk-pay .chip { width: 44px; height: 34px; font-size: 10px; }
+  #page-checkout .rk-pay b { font-size: 14px; }
+  .rk-ty-title { font-size: 23px; }
+  .rk-timeline { grid-template-columns: 1fr 1fr; }
+  .rk-ty-grid, .rk-ty-actions { grid-template-columns: 1fr !important; }
+  .rk-reg-box { flex-direction: column; }
+}
+@media (min-width: 901px) {
+  .rk-sticky { display: none !important; }
+}
+#page-checkout .rk-secure { display: block !important; }
+#page-checkout .rk-secure a { color: var(--rk-pink-dark); }
+#page-checkout .checkout-page-head { align-items: center; }

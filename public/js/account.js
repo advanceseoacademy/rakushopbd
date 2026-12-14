@@ -439,7 +439,7 @@
   }
 
   function updateNavAccountLabel() {
-    setNavAccountLabels(currentUser ? 'My Account' : 'SingUp');
+    setNavAccountLabels(currentUser ? 'My Account' : 'Sign Up');
   }
 
   function setLoggedInUI(user) {

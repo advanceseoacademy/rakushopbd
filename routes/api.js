@@ -2,6 +2,7 @@ const express = require('express');
 const { query, getPool } = require('../config/db');
 const { formatPrice } = require('../lib/format');
 const { getSiteSettings, deliveryConfig } = require('../lib/siteSettings');
+const { normalizeBdPhone } = require('../lib/phoneBd');
 const { sanitizePublicSettings } = require('../lib/smtpSettings');
 const { requireAdminOrLocal } = require('../lib/requestGuards');
 const { createRateLimiter } = require('../lib/simpleRateLimit');
@@ -263,7 +264,7 @@ async function refreshCartFromProducts(cart) {
   if (!ids.length) return cart;
   const placeholders = ids.map(() => '?').join(',');
   const rows = await query(
-    `SELECT id, name_bn, image_url, price, old_price, discount_percent FROM products WHERE id IN (${placeholders})`,
+    `SELECT id, name_bn, image_url, price, old_price, discount_percent, stock FROM products WHERE id IN (${placeholders})`,
     ids
   );
   const byId = new Map(rows.map((row) => [Number(row.id), row]));
@@ -277,6 +278,8 @@ async function refreshCartFromProducts(cart) {
       item.couponEligible = !isProductDiscounted(product);
       item.discountPercent = Number(product.discount_percent) || 0;
       item.oldPrice = product.old_price != null ? Number(product.old_price) : null;
+      // Real stock (used only to show a low-stock line on the cart; never invented).
+      item.stock = product.stock != null ? Number(product.stock) : null;
     } else if (typeof item.couponEligible !== 'boolean') {
       item.couponEligible = true;
     }
@@ -363,11 +366,21 @@ function productToWishlistItem(p) {
 function calcTotalsWithSettings(cart, settings, district, discount = 0, opts = {}) {
   const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
   if (!cart.length) return { subtotal: 0, delivery: 0, discount: 0, total: 0 };
-  const { freeMin, fee } = deliveryConfig(settings, district);
+  const { freeMin, fee, isDhaka, days, dhakaFee, outsideFee } = deliveryConfig(settings, district);
   let delivery = subtotal >= freeMin ? 0 : fee;
   if (opts.freeDelivery) delivery = 0;
   const disc = Math.min(Number(discount) || 0, subtotal + delivery);
-  return { subtotal, delivery, discount: disc, total: Math.max(0, subtotal + delivery - disc), freeMin };
+  return {
+    subtotal,
+    delivery,
+    discount: disc,
+    total: Math.max(0, subtotal + delivery - disc),
+    freeMin,
+    deliveryZone: isDhaka ? 'inside' : 'outside',
+    deliveryDays: days,
+    deliveryFeeInside: dhakaFee,
+    deliveryFeeOutside: outsideFee,
+  };
 }
 
 async function calcTotalsForRequest(req, cart, discount = 0) {
@@ -401,8 +414,12 @@ async function cartTotalsResponse(cart, req) {
   if (couponCode && freeDelivery && couponDiscount > 0) couponNote = 'Discount + free delivery applied';
   else if (couponCode && freeDelivery) couponNote = 'Free delivery applied';
   else if (couponCode && ineligible) couponNote = 'Applied only to non-discounted items';
+  const pointCfg = await getRewardPointConfig(query).catch(() => null);
+  const pointsPending = pointCfg?.enabled && cart.length ? pointsFromCartItems(cart, pointCfg) : 0;
   return {
     ...totals,
+    district,
+    pointsPending,
     couponCode,
     couponFreeDelivery: freeDelivery,
     couponEligibleSubtotal: eligible,
@@ -968,7 +985,7 @@ router.get('/cart', async (req, res) => {
 });
 
 router.post('/cart/district', async (req, res) => {
-  const district = (req.body.district || '').trim();
+  const district = String(req.body.district || '').trim().slice(0, 60);
   req.session.checkoutDistrict = district || null;
   const cart = getCart(req);
   res.json({ ok: true, totals: await cartTotalsResponse(cart, req) });
@@ -1183,10 +1200,39 @@ router.post('/orders', async (req, res) => {
     await refreshCartFromProducts(cart);
     persistCart(req, cart);
 
-    const { name, phone, address, paymentMethod, notes, email, district, postalCode } = req.body;
+    const { name, address, notes: rawNotes, district, postalCode } = req.body;
+    const paymentMethod = String(req.body.paymentMethod || '').trim().toLowerCase();
+    const email = String(req.body.email || '').trim().toLowerCase() || null;
+    const trxId = String(req.body.trxId || '').trim().slice(0, 60);
 
-    if (!name || !phone || !address || !paymentMethod) {
-      return res.status(400).json({ ok: false, error: 'Please enter name, phone and address' });
+    if (!name || !req.body.phone || !address || !paymentMethod) {
+      return res.status(400).json({ ok: false, error: 'নাম, মোবাইল নম্বর ও ঠিকানা দিন। (Please enter name, phone and address)' });
+    }
+    // Phone rule: 11 digits starting 01; +880/880 accepted and normalized (lib/phoneBd.js).
+    const phone = normalizeBdPhone(req.body.phone);
+    if (!phone) {
+      return res.status(400).json({
+        ok: false,
+        field: 'phone',
+        error: 'মোবাইল নম্বরটি ১১ সংখ্যার হতে হবে এবং 01 দিয়ে শুরু হবে। যেমন: 01712345678',
+      });
+    }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ ok: false, field: 'email', error: 'ইমেইল ঠিকানাটি সঠিক নয়।' });
+    }
+    if (!['cod', 'bkash', 'nagad', 'rocket'].includes(paymentMethod)) {
+      return res.status(400).json({ ok: false, error: 'পেমেন্ট পদ্ধতি বাছাই করুন।' });
+    }
+    if (paymentMethod !== 'cod' && !trxId) {
+      return res.status(400).json({
+        ok: false,
+        field: 'trxId',
+        error: 'টাকা পাঠানোর পর ট্রানজেকশন আইডি (TrxID) লিখুন।',
+      });
+    }
+    let notes = String(rawNotes || '').trim();
+    if (trxId && paymentMethod !== 'cod' && !notes.includes('TrxID (')) {
+      notes = [notes, `TrxID (${paymentMethod}): ${trxId}`].filter(Boolean).join(' | ');
     }
 
     const productIds = [...new Set(cart.map((item) => Number(item.productId)).filter(Boolean))];
@@ -1241,9 +1287,14 @@ router.post('/orders', async (req, res) => {
     }
     const discount = couponDiscount + rewardDiscount;
     const freeDelivery = Boolean(req.session.couponFreeDelivery);
-    const { subtotal, delivery, total } = calcTotalsWithSettings(cart, settings, orderDistrict, discount, {
-      freeDelivery,
-    });
+    const { subtotal, delivery, total, deliveryZone, deliveryDays } = calcTotalsWithSettings(
+      cart,
+      settings,
+      orderDistrict,
+      discount,
+      { freeDelivery }
+    );
+    const appliedCouponCode = req.session.couponCode || null;
     const orderNumber = `RKS-${new Date().getFullYear()}-${String(Date.now()).slice(-8)}`;
     const couponNote = req.session.couponCode
       ? freeDelivery && couponDiscount > 0
@@ -1324,8 +1375,14 @@ router.post('/orders', async (req, res) => {
     req.session.cart = [];
     if (userId) saveUserCart(userId, []);
     req.session.checkoutDistrict = null;
+    // Guest → thank-you page "create account with just a password" (routes/auth.js /register-after-order).
+    req.session.lastGuestOrder = userId
+      ? null
+      : { orderId, orderNumber, name: String(name).trim(), phone, email, at: Date.now() };
     clearSessionRewardRedemption(req);
-    const pointCfg = userId ? await getRewardPointConfig(query) : null;
+    const pointCfgAll = await getRewardPointConfig(query).catch(() => null);
+    const pointCfg = userId ? pointCfgAll : null;
+    const orderPoints = pointCfgAll?.enabled ? pointsFromCartItems(cart, pointCfgAll) : 0;
     logVisitorEvent(req, 'order_placed', {
       label: orderNumber,
       meta: {
@@ -1368,6 +1425,19 @@ router.post('/orders', async (req, res) => {
       rewardPointsUsed: rewardDiscount,
       pointsPending:
         userId && pointCfg?.enabled ? pointsFromCartItems(cart, pointCfg) : 0,
+      discount,
+      discountFormatted: discount ? formatPrice(discount) : null,
+      couponCode: appliedCouponCode,
+      district: orderDistrict,
+      deliveryZone,
+      deliveryDays,
+      paymentMethod,
+      customerName: name,
+      customerPhone: phone,
+      address,
+      isGuest: !userId,
+      orderPoints,
+      hasEmail: Boolean(email),
     });
   } catch (err) {
     if (stockTaken.length && !orderSaved) {

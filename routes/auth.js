@@ -135,6 +135,73 @@ router.post('/register', rateLimitAuthRegister, async (req, res) => {
   }
 });
 
+/**
+ * Thank-you page: guest creates an account with just a password (email is reused from the
+ * order; asked only if the order had no email). Links the just-placed guest order to the new
+ * account so its purchase points are credited after delivery. Signup bonus (100 points by
+ * default, `reward_points_registration`) is credited now and — because rewardRedemptionSnapshot
+ * locks redemption until the customer has a prior order — it is usable on the NEXT order only.
+ * One signup bonus per phone: refuses if an account already uses this phone.
+ */
+router.post('/register-after-order', rateLimitAuthRegister, async (req, res) => {
+  try {
+    if (req.session.userId) {
+      return res.status(400).json({ ok: false, error: 'আপনি আগে থেকেই লগইন করা আছেন।' });
+    }
+    const last = req.session.lastGuestOrder;
+    const maxAgeMs = 6 * 60 * 60 * 1000;
+    if (!last || !last.orderId || Date.now() - Number(last.at || 0) > maxAgeMs) {
+      return res.status(400).json({ ok: false, error: 'অর্ডারের তথ্য পাওয়া যায়নি। Sign Up পেজ থেকে অ্যাকাউন্ট খুলুন।' });
+    }
+    const password = String(req.body.password || '');
+    const email = String(last.email || req.body.email || '').trim().toLowerCase();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ ok: false, field: 'email', error: 'লগইনের জন্য একটি সঠিক ইমেইল দিন।' });
+    }
+    if (password.length < 6) {
+      return res.status(400).json({ ok: false, field: 'password', error: 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।' });
+    }
+    const existing = await query('SELECT id FROM users WHERE email = ?', [email]);
+    if (existing.length) {
+      return res.status(400).json({ ok: false, error: 'এই ইমেইলে আগে থেকেই অ্যাকাউন্ট আছে — লগইন করুন।' });
+    }
+    if (last.phone) {
+      const phoneUsed = await query('SELECT id FROM users WHERE phone = ? LIMIT 1', [last.phone]);
+      if (phoneUsed.length) {
+        return res.status(400).json({ ok: false, error: 'এই মোবাইল নম্বরে আগে থেকেই অ্যাকাউন্ট আছে — লগইন করুন।' });
+      }
+    }
+    const hash = await bcrypt.hash(password, 10);
+    const fullName = String(last.name || 'Customer').trim().slice(0, 120);
+    const result = await query(
+      `INSERT INTO users (full_name, email, phone, password_hash) VALUES (?, ?, ?, ?)${returningId()}`,
+      [fullName, email, last.phone || '', hash]
+    );
+    const userId = firstInsertId(result) ?? (await query('SELECT id FROM users WHERE email = ?', [email]))[0]?.id;
+    await query('UPDATE orders SET user_id = ? WHERE id = ? AND user_id IS NULL', [userId, last.orderId]);
+    req.session.userId = userId;
+    req.session.lastGuestOrder = null;
+    logVisitorEvent(req, 'register', { label: fullName, meta: { email, via: 'thank-you' } });
+    await syncCartOnLogin(req);
+    const rewards = await processNewUserRewards(query, userId, {});
+    const rows = await loadUserById(userId);
+    saveSession(req, (saveErr) => {
+      if (saveErr) {
+        console.error(saveErr);
+        return res.status(500).json({ ok: false, error: 'Session save failed' });
+      }
+      res.json({
+        ok: true,
+        user: sanitizeUser(rows),
+        welcomePoints: rewards.welcomePoints || rewards.registrationAwarded || 0,
+      });
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ ok: false, error: 'অ্যাকাউন্ট খোলা যায়নি, আবার চেষ্টা করুন।' });
+  }
+});
+
 router.post('/login', rateLimitAuthLogin, async (req, res) => {
   try {
     const { email, password } = req.body;

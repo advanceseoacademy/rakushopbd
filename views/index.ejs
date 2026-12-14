@@ -69,7 +69,7 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
 <% } %>
 <% if (_initialPage === 'account') { %>
 <link rel="stylesheet" href="/css/account.css?v=27">
-<script src="/js/account.js?v=37" defer></script>
+<script src="/js/account.js?v=38" defer></script>
 <% } %>
 <%- include('partials/tracking-head', { trackingScripts: typeof trackingScripts !== 'undefined' ? trackingScripts : null }) %>
 </head>
@@ -942,8 +942,8 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
 <!-- ===================================================
  CART PAGE
 =================================================== -->
-<div id="page-cart" class="cart-is-empty" style="display:none;">
-<div class="cart-page-wrap">
+<div id="page-cart" class="cart-is-empty rk-flow" style="display:none;">
+<div class="cart-page-wrap rk-cart">
 
  <!-- Left: Items -->
  <div class="cart-items-col">
@@ -953,6 +953,11 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
  Your Cart
  <span class="cart-page-count" id="cart-item-count">0 items</span>
  </h1>
+ <div class="rk-free-del" id="rk-cart-free-del" hidden>
+  <p class="rk-free-del-text" id="rk-free-del-text"></p>
+  <div class="rk-free-del-track" role="progressbar" aria-valuemin="0" aria-label="Free delivery progress"><div class="rk-free-del-fill" id="rk-free-del-fill"></div></div>
+  <div class="rk-free-del-meta"><span id="rk-free-del-amount"></span><span class="rk-bn" id="rk-free-del-min"></span></div>
+ </div>
  </header>
 
  <div class="cart-empty-state" id="cart-empty-state">
@@ -979,21 +984,66 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
  </div>
  </div>
 
- <button type="button" id="btn-back-home" hidden>
- <i class="ti ti-arrow-left"></i> Continue Shopping
+ <button type="button" id="btn-back-home" class="rk-continue" hidden>
+ <i class="ti ti-arrow-left"></i> Continue shopping
  </button>
+
+ <aside class="rk-help-card" id="rk-cart-help" hidden>
+  <h3>অর্ডার করতে সমস্যা? মেসেজ দিন, আমরা অর্ডার করে দেব</h3>
+  <p>ফর্ম পূরণ করতে অসুবিধা হলে সরাসরি মেসেজ করুন।</p>
+  <div class="rk-help-btns">
+   <a class="rk-help-btn rk-help-btn--wa js-rk-whatsapp" href="https://wa.me/8801339411587" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-whatsapp"></i> WhatsApp-এ মেসেজ দিন</a>
+   <a class="rk-help-btn rk-help-btn--ms js-rk-messenger" href="https://m.me/rakushopbd" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-messenger"></i> Messenger-এ মেসেজ দিন</a>
+  </div>
+ </aside>
  </div>
 
  <!-- Right: Summary -->
  <div id="cart-summary-col" hidden>
- <div class="c-summary-box">
- <div class="c-summary-head">
+ <div class="c-summary-box rk-summary">
+ <div class="c-summary-head rk-summary-head">
  <h2 class="c-summary-title">Order Summary</h2>
  </div>
- <div class="c-summary-body">
+ <div class="c-summary-body rk-summary-body">
  <div class="c-summary-row">
  <span class="c-summary-label">Items total</span>
  <span class="c-summary-val summary-subtotal">৳0</span>
+ </div>
+
+ <div class="savings-card savings-card--coupon rk-coupon" id="cart-coupon-card">
+  <div class="rk-coupon-head"><strong>Coupon</strong><span class="savings-applied-badge js-coupon-applied-badge" hidden><i class="ti ti-check"></i> Applied</span></div>
+  <p class="rk-coupon-hint">৳1,000-এর উপরে অর্ডারে ১০% ছাড় — কোড <strong>RakuShopBD10</strong></p>
+  <div class="savings-input-row rk-coupon-row">
+   <input class="savings-input js-coupon-input" type="text" placeholder="কুপন কোড লিখুন" autocomplete="off" aria-label="Coupon code">
+   <button type="button" class="savings-btn js-coupon-apply">Apply</button>
+  </div>
+  <button type="button" class="savings-remove js-coupon-remove" hidden><i class="ti ti-x"></i> Remove coupon</button>
+  <p class="savings-note js-coupon-note" hidden></p>
+ </div>
+
+ <div class="c-summary-row summary-discount-row rk-discount-row" id="cart-discount-row" hidden>
+  <span class="c-summary-label rk-bn">কুপন ছাড়</span><span class="c-summary-val summary-discount"></span>
+ </div>
+
+ <div class="c-summary-row rk-delivery-row">
+  <span class="c-summary-label">Delivery</span>
+  <span class="c-summary-val rk-cart-delivery">৳0</span>
+ </div>
+ <div class="rk-zone-pills" id="rk-cart-zone" role="group" aria-label="Delivery area">
+  <button type="button" class="rk-zone-pill" data-district="Dhaka">Inside Dhaka<small class="js-rk-zone-in"></small></button>
+  <button type="button" class="rk-zone-pill" data-district="Outside Dhaka">Outside Dhaka<small class="js-rk-zone-out"></small></button>
+ </div>
+ <p class="rk-zone-note" id="rk-cart-zone-note"></p>
+
+ <p class="rk-points-line" id="rk-cart-points" hidden></p>
+
+ <div class="rk-bonus-card" id="rk-cart-bonus" hidden>
+  <div class="rk-bonus-gift" aria-hidden="true">🎁</div>
+  <div class="rk-bonus-text">
+   <div class="rk-bonus-title">সাইন আপ করলেই অ্যাকাউন্টে জমা হবে ১০০ বোনাস পয়েন্ট (৳১০০ সমমূল্যের) — পরের অর্ডারে ব্যবহার করতে পারবেন!</div>
+   <div class="rk-bonus-note">এই অর্ডারে এই বোনাস কাটা হবে না</div>
+   <button type="button" class="rk-bonus-btn js-rk-signup">Sign Up</button>
+  </div>
  </div>
 
  <div class="c-total-row">
@@ -1001,23 +1051,33 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
  <span class="c-total-val summary-total">৳0</span>
  </div>
 
- <button type="button" class="c-checkout-btn" id="btn-cart-checkout" disabled>
- <i class="ti ti-lock"></i> Proceed to Checkout
- </button>
+ <ul class="rk-trust">
+  <li><span class="rk-tic"><i class="ti ti-check"></i></span>১০০% অরিজিনাল, সরাসরি জাপান থেকে আনা</li>
+  <li><span class="rk-tic"><i class="ti ti-check"></i></span>পণ্য হাতে পেয়ে টাকা দিন (ক্যাশ অন ডেলিভারি)</li>
+  <li><span class="rk-tic"><i class="ti ti-check"></i></span>৭ দিনের রিটার্ন পলিসি</li>
+  <li><span class="rk-tic"><i class="ti ti-check"></i></span>সারা বাংলাদেশে হোম ডেলিভারি — ঢাকায় ১-২ দিন, বাইরে ৩-৫ দিন</li>
+ </ul>
 
- <button type="button" id="btn-cart-continue">Continue Shopping</button>
+ <button type="button" class="c-checkout-btn rk-cta" id="btn-cart-checkout" disabled>
+ <i class="ti ti-lock"></i> অর্ডার কনফার্ম করুন
+ </button>
+ <p class="rk-guest-note">সাইন আপ ছাড়াও (গেস্ট হিসেবে) অর্ডার করতে পারবেন</p>
 
  <div class="c-pay-pills">
  <span class="c-pay-pill">bKash</span>
  <span class="c-pay-pill">Nagad</span>
  <span class="c-pay-pill">Rocket</span>
- <span class="c-pay-pill">VISA</span>
  <span class="c-pay-pill">COD</span>
  </div>
  </div>
  </div>
  </div>
 
+</div>
+<div class="rk-sticky" id="rk-cart-sticky" hidden>
+ <div class="rk-sticky-bonus" id="rk-cart-sticky-bonus" hidden>🎁 সাইন আপ করলেই +১০০ বোনাস পয়েন্ট (৳১০০) — পরের অর্ডারে ব্যবহারযোগ্য</div>
+ <div class="rk-sticky-total"><div class="k">মোট</div><div class="v" id="rk-cart-sticky-total">৳0</div></div>
+ <button type="button" class="rk-sticky-cta" id="rk-cart-sticky-btn">অর্ডার কনফার্ম করুন</button>
 </div>
 </div><!-- /page-cart -->
 
@@ -1053,142 +1113,168 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
 <!-- ===================================================
  CHECKOUT / PAYMENT PAGE
 =================================================== -->
-<div id="page-checkout" style="display:none;">
-<div class="checkout-page">
+<div id="page-checkout" class="rk-flow" style="display:none;">
+<div class="checkout-page rk-co">
   <div class="checkout-page-head">
     <button type="button" class="checkout-page-back" id="checkout-back-cart" aria-label="Back to cart">
       <i class="ti ti-arrow-left" aria-hidden="true"></i>
-      <span>Back to cart</span>
+      <span>কার্টে ফিরে যান</span>
     </button>
-    <h1 class="checkout-page-title"><i class="ti ti-shopping-cart-check"></i> Checkout</h1>
+    <h1 class="checkout-page-title"><i class="ti ti-lock"></i> চেকআউট</h1>
   </div>
 
-  <div class="checkout-steps checkout-page-steps">
-    <div class="step-item step-done"><div class="step-circle"><i class="ti ti-check" style="font-size:14px;"></i></div><span class="step-label">Cart</span></div>
+  <div class="checkout-steps checkout-page-steps rk-steps">
+    <div class="step-item step-done"><div class="step-circle"><i class="ti ti-check" style="font-size:14px;"></i></div><span class="step-label">কার্ট</span></div>
     <div class="step-line step-line-done"></div>
-    <div class="step-item step-active"><div class="step-circle">2</div><span class="step-label">Checkout</span></div>
+    <div class="step-item step-active"><div class="step-circle">2</div><span class="step-label">তথ্য দিন</span></div>
     <div class="step-line"></div>
-    <div class="step-item step-inactive"><div class="step-circle">3</div><span class="step-label">Confirmation</span></div>
+    <div class="step-item step-inactive"><div class="step-circle">3</div><span class="step-label">কনফার্ম</span></div>
   </div>
 
-  <div class="checkout-page-grid">
-    <form class="checkout-page-form checkout-modal-form" id="checkout-page-form" onsubmit="return false;">
-      <div class="cm-section">
-        <div class="cm-section-title"><i class="ti ti-user"></i> Contact &amp; delivery</div>
+  <div class="checkout-page-grid rk-co-grid">
+    <form class="checkout-page-form checkout-modal-form rk-co-form" id="checkout-page-form" onsubmit="return false;" novalidate>
+      <div class="rk-login-hint" id="rk-co-login-hint" hidden>
+        <i class="ti ti-user" aria-hidden="true"></i>
+        <div class="t"><b>আগে অ্যাকাউন্ট আছে?</b> লগইন করে পয়েন্ট ব্যবহার করুন।<br>অ্যাকাউন্ট ছাড়াও (গেস্ট হিসেবে) অর্ডার করতে পারবেন — নিচের তথ্য দিলেই হবে।</div>
+        <button type="button" class="rk-btn-s js-rk-login">লগইন</button>
+      </div>
+
+      <div class="cm-section rk-card">
+        <h2 class="rk-card-title"><span class="n">1</span>আপনার তথ্য ও ঠিকানা</h2>
         <div class="cm-row">
           <div class="cm-field">
-            <label class="cm-label" for="cm-name">Full name *</label>
-            <input class="cm-input" id="cm-name" name="name" type="text" placeholder="e.g. Rafi Ahmed" required>
+            <label class="cm-label" for="cm-name">আপনার নাম <span class="rk-req">*</span></label>
+            <input class="cm-input" id="cm-name" name="name" type="text" placeholder="যেমন: রাফি আহমেদ" autocomplete="name" required>
           </div>
           <div class="cm-field">
-            <label class="cm-label" for="cm-phone">Mobile number *</label>
-            <input class="cm-input" id="cm-phone" name="phone" type="tel" placeholder="e.g. 01712345678" required>
+            <label class="cm-label" for="cm-phone">মোবাইল নম্বর <span class="rk-req">*</span> <small>১১ সংখ্যা</small></label>
+            <input class="cm-input" id="cm-phone" name="phone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="tel" required>
+            <small class="rk-hint">যেমন: 01712345678 — এই নম্বরে আমরা ফোন করে অর্ডার নিশ্চিত করব।</small>
+            <small class="rk-err" id="cm-phone-err" hidden></small>
+          </div>
+        </div>
+        <div class="cm-row">
+          <div class="cm-field">
+            <label class="cm-label" for="checkout-page-district">জেলা / এলাকা <span class="rk-req">*</span></label>
+            <select class="cm-input rk-select" id="checkout-page-district" name="district" required>
+              <option value="Dhaka">ঢাকা (ঢাকা সিটি ও ঢাকা জেলা)</option>
+            </select>
+            <div class="rk-area-pill"><span id="rk-co-area-fee"></span><span class="g" id="rk-co-area-days"></span></div>
+            <small class="rk-err" id="cm-district-err" hidden></small>
+          </div>
+          <div class="cm-field">
+            <label class="cm-label" for="cm-email">ইমেইল <small>ঐচ্ছিক</small></label>
+            <input class="cm-input" id="cm-email" name="email" type="email" placeholder="name@example.com" autocomplete="email">
+            <small class="rk-hint">অর্ডারের কপি পেতে চাইলে দিন।</small>
+            <small class="rk-err" id="cm-email-err" hidden></small>
+          </div>
+        </div>
+        <small class="rk-hint rk-zone-hint" id="checkout-page-zone-hint"></small>
+        <div class="cm-row cm-row-1">
+          <div class="cm-field">
+            <label class="cm-label" for="cm-address">পুরো ঠিকানা <span class="rk-req">*</span></label>
+            <textarea class="cm-input" id="cm-address" name="address" rows="2" placeholder="বাসা/ফ্ল্যাট নম্বর, রোড, এলাকা, থানা — যেমন: বাসা ১২, রোড ৫, ধানমন্ডি" autocomplete="street-address" required style="resize:none;"></textarea>
           </div>
         </div>
         <div class="cm-row cm-row-1">
           <div class="cm-field">
-            <label class="cm-label" for="cm-address">Full address *</label>
-            <textarea class="cm-input" id="cm-address" name="address" rows="2" placeholder="e.g. House 12, Road 5, Dhanmondi, Dhaka" required style="resize:none;"></textarea>
-          </div>
-        </div>
-        <div class="cm-row cm-row-1">
-          <div class="cm-field">
-            <span class="cm-label">Delivery area *</span>
-            <div class="checkout-zone-grid" id="checkout-page-zone-grid" role="group" aria-label="Delivery area">
-              <input type="hidden" name="district" id="checkout-page-district" value="Dhaka">
-              <button type="button" class="checkout-zone-tile selected" data-district="Dhaka">Inside Dhaka</button>
-              <button type="button" class="checkout-zone-tile" data-district="Outside Dhaka">Outside Dhaka</button>
-            </div>
-            <small class="checkout-zone-hint" id="checkout-page-zone-hint"></small>
+            <label class="cm-label" for="cm-notes">অর্ডারের নোট <small>ঐচ্ছিক</small></label>
+            <textarea class="cm-input" id="cm-notes" name="notes" rows="2" placeholder="যেমন: ডেলিভারির আগে ফোন করবেন, সন্ধ্যায় সুবিধা" style="width:100%;resize:none;"></textarea>
           </div>
         </div>
       </div>
 
-      <div class="cm-section cm-payment-block">
-        <h3 class="cm-pay-heading">Choose payment method</h3>
-        <p class="cm-pay-subtitle">Pay manually — use any method below</p>
-        <div class="cm-pay-grid-2" id="cm-pay-grid" role="group" aria-label="Payment method">
-          <input type="hidden" name="paymethod" id="cm-paymethod-value" value="bkash">
-          <button type="button" class="cm-pay-tile selected" data-method="bkash">bKash</button>
-          <button type="button" class="cm-pay-tile" data-method="nagad">Nagad</button>
-          <button type="button" class="cm-pay-tile" data-method="rocket">Rocket</button>
-          <button type="button" class="cm-pay-tile" data-method="cod">COD</button>
+      <div class="cm-section cm-payment-block rk-card">
+        <h2 class="rk-card-title"><span class="n">2</span>পেমেন্ট পদ্ধতি</h2>
+        <div class="cm-pay-grid-2 rk-pay-grid" id="cm-pay-grid" role="radiogroup" aria-label="Payment method">
+          <input type="hidden" name="paymethod" id="cm-paymethod-value" value="cod">
+          <button type="button" class="cm-pay-tile rk-pay selected" data-method="cod" role="radio"><span class="chip cod">৳</span><span><b>ক্যাশ অন ডেলিভারি</b><small>পণ্য হাতে পেয়ে টাকা দিন</small></span></button>
+          <button type="button" class="cm-pay-tile rk-pay" data-method="bkash" role="radio"><span class="chip bk">bKash</span><span><b>বিকাশ</b><small>Send Money / Payment</small></span></button>
+          <button type="button" class="cm-pay-tile rk-pay" data-method="nagad" role="radio"><span class="chip ng">Nagad</span><span><b>নগদ</b><small>Send Money</small></span></button>
+          <button type="button" class="cm-pay-tile rk-pay" data-method="rocket" role="radio"><span class="chip rk">Rocket</span><span><b>রকেট</b><small>Send Money</small></span></button>
         </div>
-        <div class="cm-pay-instruct-box" id="cm-pay-instruct-box">
-          <div class="cm-pay-instruct-label">Instructions</div>
+        <div class="cm-pay-instruct-box rk-pay-box" id="cm-pay-instruct-box">
+          <div class="cm-pay-instruct-label">নির্দেশনা</div>
           <p class="cm-pay-instruct-text" id="cm-pay-instruct-text"></p>
           <div class="cm-pay-number" id="cm-pay-number" hidden></div>
           <p class="cm-pay-instruct-hint" id="cm-pay-instruct-hint"></p>
         </div>
-        <div class="cm-field cm-trx-field" id="cm-trx-wrap">
-          <label class="cm-label" for="cm-trxid">Transaction ID (TrxID) *</label>
-          <input class="cm-input" id="cm-trxid" name="trxid" type="text" placeholder="e.g. 8A7K9X2M" autocomplete="off">
+        <div class="cm-field cm-trx-field hidden" id="cm-trx-wrap">
+          <label class="cm-label" for="cm-trxid">ট্রানজেকশন আইডি (TrxID) <span class="rk-req">*</span></label>
+          <input class="cm-input" id="cm-trxid" name="trxid" type="text" placeholder="যেমন: 8A7K9X2M" autocomplete="off">
+          <small class="rk-err" id="cm-trx-err" hidden></small>
         </div>
       </div>
 
-      <div class="cm-section">
-        <div class="cm-section-title"><i class="ti ti-notes"></i> Order notes (optional)</div>
-        <textarea class="cm-input" id="cm-notes" name="notes" rows="2" placeholder="e.g. Call before delivery, evening preferred" style="width:100%;resize:none;"></textarea>
+      <div class="rk-badges rk-badges--mobile">
+        <div><span class="rk-tic"><i class="ti ti-check"></i></span>১০০% অরিজিনাল, সরাসরি জাপান থেকে আনা</div>
+        <div><span class="rk-tic"><i class="ti ti-check"></i></span>পণ্য হাতে পেয়ে টাকা দিন (COD)</div>
+        <div><span class="rk-tic"><i class="ti ti-check"></i></span>৭ দিনের রিটার্ন পলিসি</div>
+        <div><span class="rk-tic"><i class="ti ti-check"></i></span>সারা বাংলাদেশে ডেলিভারি</div>
       </div>
     </form>
 
-    <aside class="checkout-page-summary checkout-modal-summary">
-      <h3>Order summary</h3>
-      <div id="checkout-page-items"></div>
-      <div class="cm-summary-rows">
-        <div class="cm-summary-row"><span>Subtotal</span><span class="summary-subtotal">৳0</span></div>
-        <div class="cm-summary-row"><span>Delivery</span><span class="summary-delivery">Free</span></div>
-        <div class="cm-summary-row cm-reward-points-row" id="checkout-reward-points-row" hidden>
-          <span><i class="ti ti-award"></i> Reward points <small style="font-weight:500;opacity:.85;">(after delivery)</small></span>
-          <span class="summary-reward-points" id="checkout-reward-points">0</span>
-        </div>
-        <div class="checkout-savings">
-          <div class="savings-card savings-card--coupon" id="checkout-coupon-card">
-            <div class="savings-card-head">
-              <span class="savings-card-icon savings-card-icon--coupon"><i class="ti ti-ticket"></i></span>
-              <div class="savings-card-titles">
-                <strong>Coupon code</strong>
-                <span>Get extra discount</span>
+    <aside class="checkout-page-summary checkout-modal-summary rk-co-sum">
+      <details class="rk-co-details" id="rk-co-details" open>
+        <summary class="rk-co-sum-head"><span>অর্ডার সামারি</span><span class="rk-co-sum-total summary-total">৳0</span><i class="ti ti-chevron-down rk-caret" aria-hidden="true"></i></summary>
+        <div class="rk-co-sum-body">
+          <div id="checkout-page-items"></div>
+          <div class="cm-summary-rows">
+            <div class="cm-summary-row"><span>পণ্যের মোট</span><span class="summary-subtotal">৳0</span></div>
+            <div class="cm-summary-row summary-discount-row rk-discount-row" hidden><span>কুপন ছাড় <span class="rk-chip-coupon" id="rk-co-coupon-chip"></span></span><span class="summary-discount"></span></div>
+            <div class="cm-summary-row"><span>ডেলিভারি<small class="rk-sub" id="rk-co-del-sub"></small></span><span class="summary-delivery">৳0</span></div>
+            <div class="rk-mini-bar" id="rk-co-freebar" hidden><div class="t" id="rk-co-freebar-text"></div><div class="tr"><i id="rk-co-freebar-fill"></i></div></div>
+            <p class="rk-points-line" id="checkout-reward-points-row" hidden>ডেলিভারির পর <span id="checkout-reward-points">0</span> পয়েন্ট যোগ হবে (১ পয়েন্ট = ৳১ ছাড়)</p>
+            <details class="rk-savings-more" id="rk-co-savings">
+              <summary>কুপন কোড আছে?</summary>
+              <div class="checkout-savings">
+                <div class="savings-card savings-card--coupon" id="checkout-coupon-card">
+                  <div class="savings-card-body">
+                    <div class="savings-input-row">
+                      <input class="savings-input js-coupon-input" type="text" placeholder="কুপন কোড লিখুন" autocomplete="off" aria-label="Coupon code">
+                      <button type="button" class="savings-btn js-coupon-apply">Apply</button>
+                    </div>
+                    <span class="savings-applied-badge js-coupon-applied-badge" hidden><i class="ti ti-check"></i> Applied</span>
+                    <button type="button" class="savings-remove js-coupon-remove" hidden><i class="ti ti-x"></i> Remove coupon</button>
+                    <p class="savings-note js-coupon-note" id="checkout-coupon-note" hidden></p>
+                  </div>
+                </div>
               </div>
-              <span class="savings-applied-badge js-coupon-applied-badge" hidden><i class="ti ti-check"></i> Applied</span>
-            </div>
-            <div class="savings-card-body">
-              <div class="savings-input-row">
-                <input class="savings-input js-coupon-input" type="text" placeholder="Enter coupon code" autocomplete="off">
-                <button type="button" class="savings-btn js-coupon-apply">Apply</button>
+            </details>
+            <div class="savings-card savings-card--reward rk-reward" id="checkout-reward-redeem-row" hidden>
+              <div class="savings-card-head">
+                <span class="savings-card-icon savings-card-icon--reward"><i class="ti ti-award"></i></span>
+                <div class="savings-card-titles"><strong>রিওয়ার্ড পয়েন্ট</strong><span>১ পয়েন্ট = ৳১ ছাড়</span></div>
+                <span class="savings-applied-badge savings-applied-badge--reward js-reward-applied-badge" hidden><i class="ti ti-check"></i> Applied</span>
               </div>
-              <button type="button" class="savings-remove js-coupon-remove" hidden><i class="ti ti-x"></i> Remove coupon</button>
-              <p class="savings-note js-coupon-note" id="checkout-coupon-note" hidden></p>
+              <div class="savings-card-body">
+                <div class="savings-input-row">
+                  <input class="savings-input js-reward-input" type="number" min="1" step="1" placeholder="Points to use">
+                  <button type="button" class="savings-btn savings-btn--reward js-reward-apply">Apply</button>
+                </div>
+                <button type="button" class="savings-remove js-reward-remove" hidden><i class="ti ti-x"></i> Remove points</button>
+                <p class="savings-note" id="checkout-reward-redeem-note" hidden></p>
+              </div>
             </div>
+            <div class="cm-summary-row cm-total"><span>সর্বমোট</span><span class="summary-total">৳0</span></div>
           </div>
-          <div class="savings-card savings-card--reward" id="checkout-reward-redeem-row">
-            <div class="savings-card-head">
-              <span class="savings-card-icon savings-card-icon--reward"><i class="ti ti-award"></i></span>
-              <div class="savings-card-titles">
-                <strong>Reward points</strong>
-                <span>1 point = ৳1 off</span>
-              </div>
-              <span class="savings-applied-badge savings-applied-badge--reward js-reward-applied-badge" hidden><i class="ti ti-check"></i> Applied</span>
-            </div>
-            <div class="savings-card-body">
-              <div class="savings-input-row">
-                <input class="savings-input js-reward-input" type="number" min="1" step="1" placeholder="Points to use">
-                <button type="button" class="savings-btn savings-btn--reward js-reward-apply">Apply</button>
-              </div>
-              <button type="button" class="savings-remove js-reward-remove" hidden><i class="ti ti-x"></i> Remove points</button>
-              <p class="savings-note" id="checkout-reward-redeem-note" hidden></p>
-            </div>
+          <button type="button" class="btn-place-order-modal rk-cta" id="btn-place-order">
+            <i class="ti ti-lock"></i> <span class="js-rk-place-label">অর্ডার কনফার্ম করুন</span>
+          </button>
+          <p class="cm-secure rk-secure"><i class="ti ti-shield-check"></i> নিরাপদ চেকআউট · অর্ডার কনফার্ম করলে আপনি আমাদের <a href="/terms-and-conditions">শর্তাবলী</a> ও <a href="/privacy-policy">গোপনীয়তা নীতিতে</a> সম্মত হচ্ছেন।</p>
+          <div class="rk-badges rk-badges--desktop">
+            <div><span class="rk-tic"><i class="ti ti-check"></i></span>১০০% অরিজিনাল, সরাসরি জাপান থেকে আনা</div>
+            <div><span class="rk-tic"><i class="ti ti-check"></i></span>পণ্য হাতে পেয়ে টাকা দিন (COD)</div>
+            <div><span class="rk-tic"><i class="ti ti-check"></i></span>৭ দিনের রিটার্ন পলিসি</div>
+            <div><span class="rk-tic"><i class="ti ti-check"></i></span>সারা বাংলাদেশে ডেলিভারি</div>
           </div>
         </div>
-        <div class="cm-summary-row cm-total"><span>Total</span><span class="summary-total">৳0</span></div>
-      </div>
-      <button type="button" class="btn-place-order-modal" id="btn-place-order">
-        <i class="ti ti-lock"></i> Place order
-      </button>
-      <p class="cm-secure"><i class="ti ti-shield-check"></i> Secure checkout</p>
-      <p class="checkout-page-legal">By placing an order you agree to our <a href="/terms-and-conditions">Terms</a> and <a href="/privacy-policy">Privacy Policy</a>.</p>
+      </details>
     </aside>
   </div>
+</div>
+<div class="rk-sticky rk-sticky--co" id="rk-co-sticky" hidden>
+  <button type="button" class="rk-sticky-cta rk-sticky-cta--full" id="rk-co-sticky-btn"><i class="ti ti-lock"></i> <span class="js-rk-place-label">অর্ডার কনফার্ম করুন</span></button>
 </div>
 </div><!-- /page-checkout -->
 
@@ -1196,109 +1282,71 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
 <!-- ===================================================
  ORDER SUCCESS PAGE
 =================================================== -->
-<div id="page-success" style="display:none;">
-<style>
-.success-wrap { max-width:640px; margin:40px auto; padding:0 20px 60px; text-align:center; }
-.success-icon-ring { width:100px; height:100px; border-radius:50%; background:var(--green-pale); border:4px solid var(--green); display:flex; align-items:center; justify-content:center; margin:0 auto 24px; animation:popIn 0.5s cubic-bezier(.17,.89,.32,1.5); }
-@keyframes popIn { from{transform:scale(0)} to{transform:scale(1)} }
-.success-icon-ring i { font-size:52px; color:var(--green); }
-.success-title { font-size:28px; font-weight:700; color:var(--text); margin-bottom:8px; }
-.success-sub { font-size:15px; color:var(--text-muted); margin-bottom:24px; line-height:1.6; }
-.order-id-box { display:inline-flex; align-items:center; gap:8px; background:var(--primary-pale); border:1.5px solid var(--primary); border-radius:var(--radius-md); padding:10px 20px; font-size:14px; font-weight:700; color:var(--primary); margin-bottom:28px; }
-.success-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:28px; text-align:center; }
-@media(max-width:600px){ .success-steps { grid-template-columns:1fr; } .success-title { font-size:22px; } }
-.success-step-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:18px 12px; }
-.success-step-num { width:32px; height:32px; border-radius:50%; background:var(--primary); color:#fff; font-size:14px; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 8px; }
-.success-step-title { font-size:12px; font-weight:600; color:var(--text); margin-bottom:3px; }
-.success-step-sub { font-size:11px; color:var(--text-muted); }
-.success-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
-.btn-track { background:var(--primary); color:#fff; border:none; padding:13px 28px; border-radius:var(--radius-md); font-size:14px; font-weight:600; cursor:pointer; font-family:inherit; display:flex; align-items:center; gap:8px; transition:background 0.15s; }
-.btn-track:hover { background:var(--primary-light); }
-.btn-home-again { background:var(--surface); color:var(--primary); border:1.5px solid var(--primary); padding:13px 28px; border-radius:var(--radius-md); font-size:14px; font-weight:600; cursor:pointer; font-family:inherit; display:flex; align-items:center; gap:8px; transition:background 0.15s; }
-.btn-home-again:hover { background:var(--primary-pale); }
-.success-facebook-box {
-  background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
-  border: 1px solid #bfdbfe;
-  border-radius: var(--radius-lg);
-  padding: 18px 20px;
-  margin-bottom: 24px;
-  text-align: left;
-}
-.success-facebook-box h3 {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text);
-  margin: 0 0 8px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.success-facebook-box h3 i { color: #1877f2; font-size: 20px; }
-.success-facebook-box p {
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.6;
-  margin: 0 0 14px;
-}
-.success-facebook-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: #1877f2;
-  color: #fff;
-  text-decoration: none;
-  padding: 11px 18px;
-  border-radius: var(--radius-md);
-  font-size: 14px;
-  font-weight: 600;
-  transition: background 0.15s, transform 0.1s;
-}
-.success-facebook-btn:hover { background: #166fe5; transform: translateY(-1px); color: #fff; }
-</style>
+<div id="page-success" class="rk-flow" style="display:none;">
+<div class="rk-ty">
+  <div class="checkout-steps rk-steps">
+    <div class="step-item step-done"><div class="step-circle"><i class="ti ti-check" style="font-size:14px;"></i></div><span class="step-label">কার্ট</span></div>
+    <div class="step-line step-line-done"></div>
+    <div class="step-item step-done"><div class="step-circle"><i class="ti ti-check" style="font-size:14px;"></i></div><span class="step-label">তথ্য দিন</span></div>
+    <div class="step-line step-line-done"></div>
+    <div class="step-item step-done"><div class="step-circle"><i class="ti ti-check" style="font-size:14px;"></i></div><span class="step-label">কনফার্ম</span></div>
+  </div>
 
-<div class="success-wrap">
- <div class="success-icon-ring"><i class="ti ti-check"></i></div>
- <div class="success-title">Order placed successfully! 🎉</div>
- <div class="success-sub">Your order has been confirmed. We will deliver it as soon as possible.</div>
- <div class="order-id-box"><i class="ti ti-receipt"></i> Order ID: …</div>
+  <div class="rk-ty-hero">
+    <div class="rk-ty-check"><i class="ti ti-check"></i></div>
+    <h1 class="rk-ty-title">ধন্যবাদ! আপনার অর্ডার হয়েছে</h1>
+    <p class="rk-ty-sub">আপনার অর্ডারটি আমরা পেয়েছি।</p>
+    <div class="order-id-box rk-ordno"><i class="ti ti-receipt"></i> অর্ডার নম্বর: …</div>
+    <div class="rk-call-note"><i class="ti ti-phone"></i><span>আমরা শিগগির ফোন করে অর্ডার নিশ্চিত করব। অনুগ্রহ করে ফোনটি ধরবেন।</span></div>
+  </div>
 
- <div class="success-steps">
- <div class="success-step-card">
- <div class="success-step-num" style="background:var(--green);">✓</div>
- <div class="success-step-title">Order confirmed</div>
- <div class="success-step-sub">Just now</div>
- </div>
- <div class="success-step-card">
- <div class="success-step-num">2</div>
- <div class="success-step-title">Packaging</div>
- <div class="success-step-sub">1–2 days</div>
- </div>
- <div class="success-step-card">
- <div class="success-step-num">3</div>
- <div class="success-step-title">Delivery</div>
- <div class="success-step-sub">2–4 business days</div>
- </div>
- </div>
+  <div class="rk-timeline">
+    <div class="rk-tl done"><div class="c"><i class="ti ti-check"></i></div><b>অর্ডার হয়েছে</b><small>এইমাত্র</small></div>
+    <div class="rk-tl"><div class="c">2</div><b>ফোনে নিশ্চিতকরণ</b><small>আমরা ফোন করব</small></div>
+    <div class="rk-tl"><div class="c">3</div><b>প্যাকেজিং</b><small>সাবধানে প্যাক করা হবে</small></div>
+    <div class="rk-tl"><div class="c">4</div><b>ডেলিভারি</b><small id="rk-ty-days">ঢাকায় ১–২ দিন · বাইরে ৩–৫ দিন</small></div>
+  </div>
 
- <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:18px; margin-bottom:24px; text-align:left;">
- <div style="font-size:13px; font-weight:700; margin-bottom:10px; display:flex; align-items:center; gap:6px;"><i class="ti ti-package" style="color:var(--primary);"></i> Order Summary</div>
- <div id="success-order-summary" style="font-size:12px; color:var(--text-muted); line-height:2;">
- <p style="text-align:center;">Loading order summary…</p>
- </div>
- </div>
+  <div class="rk-ty-grid">
+    <div class="rk-card">
+      <h2 class="rk-card-title">অর্ডারের সারসংক্ষেপ</h2>
+      <div id="success-order-summary"><p class="rk-hint">Loading order summary…</p></div>
+    </div>
+    <div class="rk-card">
+      <h2 class="rk-card-title">ডেলিভারির তথ্য</h2>
+      <div class="rk-kv" id="rk-ty-info"></div>
+    </div>
+  </div>
 
- <div class="success-facebook-box" id="success-facebook-box">
-  <h3><i class="ti ti-brand-facebook"></i> Stay connected with Raku Shop BD</h3>
-  <p>Follow our official Facebook page for order updates, new Japanese skincare arrivals, pre-order news, and exclusive offers.</p>
-  <a class="success-facebook-btn" id="success-facebook-link" href="https://www.facebook.com/rakushopbd" target="_blank" rel="noopener noreferrer">
-   <i class="ti ti-brand-facebook"></i> Visit our Facebook Page
-  </a>
- </div>
+  <div class="success-actions rk-ty-actions">
+    <button class="btn-track rk-cta" id="btn-track-order"><i class="ti ti-truck-delivery"></i> অর্ডার ট্র্যাক করুন</button>
+    <button class="btn-home-again rk-ghost" id="btn-success-home">আরও কেনাকাটা করুন</button>
+  </div>
 
- <div class="success-actions">
- <button class="btn-track" id="btn-track-order"><i class="ti ti-truck-delivery"></i> Track Order</button>
- <button class="btn-home-again" id="btn-success-home"><i class="ti ti-home"></i> Back to Home</button>
- </div>
+  <div class="rk-help-card rk-help-card--ty">
+    <h3>অর্ডার নিয়ে কিছু জানার আছে? মেসেজ দিন</h3>
+    <p>আমরা সাহায্য করতে প্রস্তুত।</p>
+    <div class="rk-help-btns">
+      <a class="rk-help-btn rk-help-btn--wa js-rk-whatsapp" href="https://wa.me/8801339411587" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-whatsapp"></i> WhatsApp-এ মেসেজ দিন</a>
+      <a class="rk-help-btn rk-help-btn--ms js-rk-messenger" href="https://m.me/rakushopbd" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-messenger"></i> Messenger-এ মেসেজ দিন</a>
+    </div>
+  </div>
+
+  <div class="rk-reg-box" id="rk-ty-signup" hidden>
+    <div class="rk-reg-gift" aria-hidden="true">🎁</div>
+    <div class="rk-reg-main">
+      <h3>শুধু পাসওয়ার্ড দিয়ে অ্যাকাউন্ট খুলুন — পরের অর্ডারে ১০০ বোনাস পয়েন্ট</h3>
+      <p id="rk-ty-signup-text">সাইন আপ করলেই অ্যাকাউন্টে ১০০ পয়েন্ট (৳১০০ সমমূল্যের) জমা হবে — পরের অর্ডারে ব্যবহার করতে পারবেন।</p>
+      <form class="rk-reg-form" id="rk-ty-signup-form" onsubmit="return false;">
+        <input class="cm-input" id="rk-ty-email" type="email" placeholder="আপনার ইমেইল (লগইনের জন্য)" autocomplete="email" hidden>
+        <input class="cm-input" id="rk-ty-password" type="password" placeholder="একটি পাসওয়ার্ড দিন (কমপক্ষে ৬ অক্ষর)" autocomplete="new-password">
+        <button type="submit" class="rk-btn-pink" id="rk-ty-signup-btn">অ্যাকাউন্ট খুলুন</button>
+      </form>
+      <p class="rk-err" id="rk-ty-signup-err" hidden></p>
+      <p class="rk-reg-ok" id="rk-ty-signup-ok" hidden></p>
+      <p class="rk-reg-note">এটা ঐচ্ছিক — অ্যাকাউন্ট না খুললেও আপনার অর্ডার ঠিকই থাকবে।</p>
+    </div>
+  </div>
 </div>
 </div><!-- /page-success -->
 
@@ -2031,7 +2079,7 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
 <script>window.__RAKU_BLOG_SLUG=<%- JSON.stringify(blogSlug) %>;</script>
 <% } %>
 <script>window.RAKU_API_BASE = '';</script>
-<script src="/js/lazy-route-assets.js?v=14" defer></script>
+<script src="/js/lazy-route-assets.js?v=15" defer></script>
 <script src="/js/maintenance-view.js?v=4" defer></script>
 <script src="/js/seo.js?v=10" defer></script>
 <script src="/js/mobile-menu.js?v=2" defer></script>
@@ -2042,8 +2090,9 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
 <script src="/js/home-today-deals.js?v=7" defer></script>
 <script src="/js/image-delivery.js?v=3" defer></script>
 <script src="/js/storefront-dynamic.js?v=67" defer></script>
-<script src="/js/api.js?v=157" defer></script>
-<script src="/js/footer-settings.js?v=16" defer></script>
+<script src="/js/checkout-config.js?v=1" defer></script>
+<script src="/js/api.js?v=158" defer></script>
+<script src="/js/footer-settings.js?v=17" defer></script>
 <script src="/js/search.js?v=11" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {

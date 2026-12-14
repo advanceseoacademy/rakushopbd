@@ -42,7 +42,7 @@
 
   const ROUTE_ASSETS = {
     account: {
-      js: ['/js/account.js?v=37'],
+      js: ['/js/account.js?v=38'],
       css: ['/css/account.css?v=27'],
     },
     appointment: {
@@ -90,13 +90,16 @@
       css: ['/css/pages.css?v=10'],
     },
     cart: {
-      css: ['/css/cart.css?v=9'],
+      css: ['/css/cart.css?v=9', '/css/checkout-flow.css?v=1'],
     },
     wishlist: {
       css: ['/css/wishlist.css?v=4'],
     },
     checkout: {
-      css: ['/css/checkout-modal.css?v=18'],
+      css: ['/css/checkout-modal.css?v=18', '/css/checkout-flow.css?v=1'],
+    },
+    success: {
+      css: ['/css/checkout-modal.css?v=18', '/css/checkout-flow.css?v=1'],
     },
     product: {
       css: ['/css/reviews.css?v=8'],

@@ -283,6 +283,16 @@
     const copy = document.getElementById('footer-copyright');
     if (copy) copy.textContent = `© ${new Date().getFullYear()} ${name} — All rights reserved`;
 
+    /** v1: wa.me links saved without the 880 country code (e.g. wa.me/1339411587) are fixed to wa.me/8801339411587. */
+    function normalizeWhatsAppUrl(raw) {
+      const m = String(raw || '').match(/^(https?:\/\/)?(api\.)?wa\.me\/\+?(\d+)(.*)$/i);
+      if (!m) return raw;
+      let d = m[3];
+      if (d.startsWith('0') && d.length === 11) d = `88${d}`;
+      else if (d.length === 10 && d.startsWith('1')) d = `880${d}`;
+      return `https://wa.me/${d}${m[4] || ''}`;
+    }
+
     const socialWrap = document.getElementById('footer-social');
     if (socialWrap) {
       const items = [
@@ -293,7 +303,8 @@
       ];
       socialWrap.innerHTML = items
         .map(({ key, icon }) => {
-          const url = (settings[key] || '').trim() || '#';
+          let url = (settings[key] || '').trim() || '#';
+          if (key === 'social_whatsapp') url = normalizeWhatsAppUrl(url);
           const external = url !== '#';
           return `<a href="${escapeHtml(url)}" class="social-btn"${
             external ? ' target="_blank" rel="noopener noreferrer"' : ''

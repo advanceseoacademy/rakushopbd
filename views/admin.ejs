@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tabler-icons-subset.css?v=3">
 <link rel="stylesheet" href="/css/brand-tokens.css?v=3">
-<link rel="stylesheet" href="/css/admin.css?v=45">
+<link rel="stylesheet" href="/css/admin.css?v=47">
 <link rel="stylesheet" href="/css/popup-themes.css?v=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css">
 <style>body{font-family:'Inter',sans-serif;}.toast{position:fixed;bottom:24px;right:24px;background:#0f172a;color:#fff;padding:12px 20px;border-radius:10px;font-size:13px;z-index:9999;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility .2s;}.toast.show{opacity:1;visibility:visible;}.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;align-items:center;justify-content:center;padding:20px;}.modal-overlay.open{display:flex;}.modal-box{background:#fff;border-radius:16px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:24px;}.modal-box h3{margin-bottom:16px;font-size:18px;}</style>
@@ -246,6 +246,7 @@
             <div class="table-actions">
               <input class="tbl-search" id="products-search" type="text" placeholder="Search products...">
               <select class="tbl-select" id="products-cat-filter"><option value="all">All categories</option></select>
+              <select class="tbl-select" id="products-bn-filter" title="Bengali content status"><option value="all">Bengali: all</option><option value="complete">Bengali: complete</option><option value="incomplete">Bengali: incomplete</option></select>
               <button type="button" class="btn btn-danger btn-sm" id="products-bulk-delete-btn" hidden>
                 <i class="ti ti-trash"></i> Delete selected (<span id="products-selected-count">0</span>)
               </button>
@@ -287,6 +288,11 @@
           <div class="card product-form-card">
             <form id="product-form">
               <input type="hidden" id="pf-id" value="">
+              <div class="lang-tabs" id="pf-lang-tabs" role="tablist">
+                <button type="button" class="lang-tab is-active" data-pf-lang="en" role="tab">English</button>
+                <button type="button" class="lang-tab" data-pf-lang="bn" role="tab">বাংলা <span class="bn-badge bn-badge--no" id="pf-bn-badge">Incomplete</span></button>
+              </div>
+              <div id="pf-pane-en">
               <div class="form-section-title">Basic info</div>
               <div class="form-group"><label class="form-label">Product name *</label><input class="form-input" id="pf-name" required></div>
               <div class="form-group"><label class="form-label">URL slug</label><input class="form-input" id="pf-slug" placeholder="auto from name, e.g. smartwatch-pro"><small class="form-hint">Store link: /product/your-slug</small></div>
@@ -372,6 +378,14 @@
                   <div class="form-group"><label class="form-label">Social share image (OG)</label><input class="form-input" id="pf-og-image" placeholder="/uploads/... or full URL — optional, overrides product image"></div>
                 </div>
               </details>
+              </div>
+              <div id="pf-pane-bn" hidden>
+                <div class="form-section-title">বাংলা কনটেন্ট (Bengali)</div>
+                <small class="form-hint" style="display:block;margin-bottom:10px">Bengali field khali rakhle /bn/ page e English dekhabe. "Complete" hote Bengali name + Bengali description dui-i lagbe. Price, stock, image English tab theke-i.</small>
+                <div class="form-group"><label class="form-label">পণ্যের নাম (Bengali name)</label><input class="form-input" id="pf-bn-name" maxlength="255" lang="bn"></div>
+                <div class="form-group product-editor-group"><label class="form-label">পণ্যের স্পেসিফিকেশন (Bengali specifications)</label><textarea class="form-input form-textarea rich-editor-placeholder" id="pf-bn-short-desc" rows="3" placeholder="ব্র্যান্ড&#9;ব্র্যান্ডের নাম&#10;ওজন&#9;100g"></textarea><small class="form-hint">Tab-separated lines, English tab er moto.</small></div>
+                <div class="form-group product-editor-group"><label class="form-label">বিবরণ (Bengali description)</label><textarea class="form-input form-textarea rich-editor-placeholder" id="pf-bn-desc" rows="3"></textarea></div>
+              </div>
               <div class="product-form-actions">
                 <button type="submit" class="btn btn-primary"><i class="ti ti-device-floppy"></i> Save Product</button>
                 <button type="button" class="btn btn-outline" id="pf-reset">Clear form</button>
@@ -1365,6 +1379,7 @@
         <div class="category-parent-preview" id="cf-parent-preview" hidden></div>
       </div>
       <div class="form-group"><label class="form-label">Name *</label><input class="form-input" id="cf-name" required></div>
+      <div class="form-group"><label class="form-label">বাংলা নাম (Bengali name)</label><input class="form-input" id="cf-bn-name" maxlength="150" lang="bn" placeholder="Optional — khali thakle English dekhabe"></div>
       <div class="form-group"><label class="form-label">URL slug / external link</label><input class="form-input" id="cf-slug" placeholder="electronics or https://facebook.com/groups/..."><small class="form-hint">Normal category: short slug (e.g. electronics). External link: full https:// URL — opens in new tab.</small></div>
       <div class="form-group">
         <label class="form-label">Category icon / image</label>
@@ -1691,7 +1706,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
 <script src="/js/product-description-html.js?v=1"></script>
-<script src="/js/admin-rich-editor.js?v=14"></script>
-<script src="/js/admin.js?v=151"></script>
+<script src="/js/admin-rich-editor.js?v=15"></script>
+<script src="/js/admin.js?v=152"></script>
 </body>
 </html>

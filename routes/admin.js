@@ -808,6 +808,13 @@ router.get('/products', requireAdmin, async (req, res) => {
       const q = `%${search}%`;
       params.push(q, q);
     }
+    if (req.query.bn === 'complete' || req.query.bn === 'incomplete') {
+      // Bengali "complete" = bn_name AND bn_description filled (same rule as lib/i18nContent.bnComplete)
+      const done = "(COALESCE(TRIM(p.bn_name), '') <> '' AND COALESCE(TRIM(p.bn_description), '') <> '')";
+      const clause = req.query.bn === 'complete' ? ` AND ${done}` : ` AND NOT ${done}`;
+      sql += clause;
+      countSql += clause;
+    }
     const [{ total }] = await query(countSql, params);
     sql += ' ORDER BY p.id DESC';
     sql += ` LIMIT ${l} OFFSET ${offset}`;
@@ -1120,6 +1127,32 @@ router.put('/products/:id', requireAdmin, async (req, res) => {
   }
 });
 
+// Bengali content for a product (bn_* columns, see database/i18n-migration.sql). Kept separate from the main
+// product save so the English flow is untouched and works even before the migration has been run.
+router.put('/products/:id/bn', requireAdmin, async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    if (!id) return res.status(400).json({ ok: false, error: 'Invalid product' });
+    const clean = (v, max) => {
+      const t = String(v ?? '').trim();
+      return t ? (max ? t.slice(0, max) : t) : null;
+    };
+    await query(
+      'UPDATE products SET bn_name=?, bn_description=?, bn_short_description=? WHERE id=?',
+      [clean(req.body?.name, 255), clean(req.body?.description), clean(req.body?.shortDescription), id]
+    );
+    clearStoreBootstrapCache();
+    res.json({ ok: true });
+  } catch (err) {
+    console.error(err);
+    const missing = /bn_name|bn_description|column/i.test(String(err?.message || ''));
+    res.status(500).json({
+      ok: false,
+      error: missing ? 'Bengali columns missing — run database/i18n-migration.sql first' : 'Could not save Bengali content',
+    });
+  }
+});
+
 router.patch('/products/:id/stock', requireAdmin, async (req, res) => {
   try {
     const id = Number(req.params.id);
@@ -1412,6 +1445,10 @@ async function validateCategoryParent(parentId, selfId) {
 router.get('/categories', requireAdmin, async (req, res) => {
   try {
     const categories = await listCategoriesWithCounts(query);
+    try {
+      const bn = new Map((await query("SELECT id, bn_name FROM categories")).map((r) => [Number(r.id), r.bnName ?? r.bn_name]));
+      for (const c of categories) c.bn_name = bn.get(Number(c.id)) || '';
+    } catch (_) { /* migration not run yet */ }
     let subcategoryReady = true;
     try {
       await query('SELECT parent_id FROM categories LIMIT 1');
@@ -1472,6 +1509,18 @@ router.post('/categories', requireAdmin, async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ ok: false, error: 'Could not create category' });
+  }
+});
+
+router.put('/categories/:id/bn', requireAdmin, async (req, res) => {
+  try {
+    const name = String(req.body?.name ?? '').trim().slice(0, 150) || null;
+    await query('UPDATE categories SET bn_name=? WHERE id=?', [name, req.params.id]);
+    clearStoreBootstrapCache();
+    res.json({ ok: true });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ ok: false, error: 'Bengali column missing — run database/i18n-migration.sql first' });
   }
 });
 

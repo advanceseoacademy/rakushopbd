@@ -47,7 +47,7 @@
     return PLAIN_HTML_EDITOR_IDS.includes(textareaId);
   }
 
-  const PRODUCT_EDITOR_IDS = ['pf-short-desc', 'pf-desc'];
+  const PRODUCT_EDITOR_IDS = ['pf-short-desc', 'pf-desc', 'pf-bn-short-desc', 'pf-bn-desc'];
 
   function quillReady() {
     return typeof window.Quill === 'function';

@@ -563,6 +563,44 @@
     pageTitles['product-form'] = label;
   }
 
+  // ——— Bengali tab + completeness badge ———
+  function bnIsComplete(p) {
+    return !!(String(p?.bn_name || '').trim() && String(p?.bn_description || '').trim());
+  }
+  function setPfLangTab(lang) {
+    document.querySelectorAll('#pf-lang-tabs .lang-tab').forEach((b) => b.classList.toggle('is-active', b.dataset.pfLang === lang));
+    const en = document.getElementById('pf-pane-en');
+    const bn = document.getElementById('pf-pane-bn');
+    if (en) en.hidden = lang !== 'en';
+    if (bn) bn.hidden = lang !== 'bn';
+  }
+  function refreshPfBnBadge() {
+    const badge = document.getElementById('pf-bn-badge');
+    if (!badge) return;
+    const ok = bnIsComplete({
+      bn_name: document.getElementById('pf-bn-name')?.value,
+      bn_description: document.getElementById('pf-bn-desc')?.value,
+    });
+    badge.textContent = ok ? 'Complete' : 'Incomplete';
+    badge.className = 'bn-badge ' + (ok ? 'bn-badge--ok' : 'bn-badge--no');
+  }
+  function fillPfBn(p) {
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+    set('pf-bn-name', p?.bn_name);
+    set('pf-bn-short-desc', p?.bn_short_description);
+    set('pf-bn-desc', p?.bn_description);
+    setPfLangTab('en');
+    refreshPfBnBadge();
+  }
+  document.querySelectorAll('#pf-lang-tabs .lang-tab').forEach((b) =>
+    b.addEventListener('click', () => { window.RakuRichEditor?.syncProductEditors?.(); refreshPfBnBadge(); setPfLangTab(b.dataset.pfLang); })
+  );
+  document.getElementById('pf-bn-name')?.addEventListener('input', refreshPfBnBadge);
+  document.getElementById('pf-pane-bn')?.addEventListener('focusout', () => {
+    window.RakuRichEditor?.syncProductEditors?.();
+    refreshPfBnBadge();
+  });
+
   async function openProductForm(product) {
     if (product) {
       await loadCategoriesList();
@@ -611,14 +649,17 @@
       document.getElementById('pf-seo-keywords').value = product.seo_keywords || '';
       document.getElementById('pf-image-alt').value = product.image_alt || '';
       document.getElementById('pf-og-image').value = product.og_image || '';
+      fillPfBn(product);
     } else {
       resetProductForm();
+      fillPfBn(null);
       await loadCategoriesList();
       setProductFormTitle('Add Product');
     }
     switchPage('product-form');
     setTimeout(() => {
       window.RakuRichEditor?.initProductEditors();
+      refreshPfBnBadge();
       document.getElementById('pf-name')?.focus();
     }, 50);
   }
@@ -3397,6 +3438,8 @@
     const q = new URLSearchParams({ page: productsPage, limit: 6 });
     if (cat !== 'all') q.set('category', cat);
     if (search) q.set('search', search);
+    const bnFilter = document.getElementById('products-bn-filter')?.value;
+    if (bnFilter && bnFilter !== 'all') q.set('bn', bnFilter);
     const loadId = ++productsLoadSeq;
     const data = await api('/products?' + q.toString());
     if (loadId !== productsLoadSeq) return;
@@ -3425,7 +3468,7 @@
           ${allowDelete ? `<td class="tbl-check-col"><input type="checkbox" class="product-row-check" data-product-id="${p.id}" aria-label="Select ${escHtml(p.name_bn)}"${checked}></td>` : ''}
           <td><div style="display:flex;align-items:center;gap:10px;">
             ${productThumbHtml(p)}
-            <div><div style="font-weight:600;">${escHtml(p.name_bn)}</div><small style="color:#94a3b8">${escHtml(p.slug)}</small></div></div></td>
+            <div><div style="font-weight:600;">${escHtml(p.name_bn)}</div><small style="color:#94a3b8">${escHtml(p.slug)}</small> <span class="bn-badge ${bnIsComplete(p) ? 'bn-badge--ok' : 'bn-badge--no'}" title="Bengali content">বাংলা ${bnIsComplete(p) ? '✓' : '✗'}</span></div></div></td>
           <td>${formatProductCategoryLabel(p)}</td>
           <td><input type="number" class="stock-quick-edit mrp-quick-edit" min="0" step="1" data-product-id="${p.id}" data-prev-mrp="${productMrpValue(p)}" value="${productMrpValue(p)}" placeholder="—" aria-label="MRP for ${escHtml(p.name_bn)}"></td>
           <td><input type="number" class="stock-quick-edit price-quick-edit" min="0" step="1" data-product-id="${p.id}" data-prev-price="${p.price}" value="${Number(p.price)}" aria-label="Sale price for ${escHtml(p.name_bn)}"></td>
@@ -3996,6 +4039,8 @@
   }
 
   document.getElementById('products-cat-filter').onchange = () => loadProducts(1);
+  const bnFilterEl = document.getElementById('products-bn-filter');
+  if (bnFilterEl) bnFilterEl.onchange = () => loadProducts(1);
   document.getElementById('products-search').oninput = debounce(() => loadProducts(1), 400);
 
   const galleryCatFilter = document.getElementById('gallery-cat-filter');
@@ -4032,7 +4077,7 @@
     document.getElementById('pf-bg').value = '#E8F3EA';
     document.getElementById('pf-stock').value = 100;
     document.getElementById('pf-featured').checked = true;
-    ['pf-seo-title', 'pf-seo-desc', 'pf-seo-keywords', 'pf-image-alt', 'pf-og-image', 'pf-discount-percent', 'pf-buy-price'].forEach((id) => {
+    ['pf-seo-title', 'pf-seo-desc', 'pf-seo-keywords', 'pf-image-alt', 'pf-og-image', 'pf-discount-percent', 'pf-buy-price', 'pf-bn-name', 'pf-bn-short-desc', 'pf-bn-desc'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.value = '';
     });
@@ -4157,6 +4202,18 @@
       ? await api('/products/' + id, { method: 'PUT', body: JSON.stringify(body) })
       : await api('/products', { method: 'POST', body: JSON.stringify(body) });
     if (data.ok) {
+      const bnBody = {
+        name: document.getElementById('pf-bn-name')?.value?.trim() || '',
+        description: (window.RakuRichEditor?.getContent('pf-bn-desc') || '').trim(),
+        shortDescription: (window.RakuRichEditor?.getContent('pf-bn-short-desc') || '').trim(),
+      };
+      const savedId = id || data.id;
+      const hadBn = bnBody.name || bnBody.description || bnBody.shortDescription;
+      // Only touch bn_* when there is something to save, or when editing (so an emptied field is cleared).
+      if (savedId && (hadBn || id)) {
+        const bnRes = await api('/products/' + savedId + '/bn', { method: 'PUT', body: JSON.stringify(bnBody) });
+        if (!bnRes.ok && hadBn) toast(bnRes.error || 'Bengali content not saved', 'error');
+      }
       toast(id ? 'Product updated' : 'Product created');
       closeProductForm();
       resetProductForm();
@@ -4506,6 +4563,7 @@
     if (submitBtn) submitBtn.innerHTML = '<i class="ti ti-device-floppy"></i> Save Category';
     document.getElementById('cf-id').value = '';
     document.getElementById('cf-name').value = '';
+    { const b = document.getElementById('cf-bn-name'); if (b) b.value = ''; }
     document.getElementById('cf-slug').value = '';
     document.getElementById('cf-icon').value = 'ti-category';
     resetCfIconUpload();
@@ -4524,6 +4582,7 @@
     }
     document.getElementById('cf-id').value = '';
     document.getElementById('cf-name').value = '';
+    { const b = document.getElementById('cf-bn-name'); if (b) b.value = ''; }
     document.getElementById('cf-slug').value = '';
     document.getElementById('cf-icon').value = 'ti-category';
     resetCfIconUpload();
@@ -4635,6 +4694,8 @@
     if (submitBtn) submitBtn.innerHTML = '<i class="ti ti-device-floppy"></i> Save Category';
     document.getElementById('cf-id').value = c.id;
     document.getElementById('cf-name').value = c.name_bn;
+    const cfBn = document.getElementById('cf-bn-name');
+    if (cfBn) cfBn.value = c.bn_name || '';
     document.getElementById('cf-slug').value = c.slug;
     document.getElementById('cf-icon').value = c.icon || 'ti-category';
     document.getElementById('cf-icon-url').value = c.icon_url || c.iconUrl || '';
@@ -4730,6 +4791,16 @@
       ? await api('/categories/' + id, { method: 'PUT', body: JSON.stringify(body) })
       : await api('/categories', { method: 'POST', body: JSON.stringify(body) });
     if (data.ok) {
+      const bnName = document.getElementById('cf-bn-name')?.value?.trim() || '';
+      let catIdSaved = id;
+      if (!catIdSaved && bnName) {
+        const fresh = await api('/categories');
+        catIdSaved = (fresh.categories || []).find((c) => c.slug === (body.slug || '') || c.name_bn === name)?.id;
+      }
+      if (catIdSaved && (bnName || id)) {
+        const r = await api('/categories/' + catIdSaved + '/bn', { method: 'PUT', body: JSON.stringify({ name: bnName }) });
+        if (!r.ok && bnName) toast(r.error || 'Bengali name not saved', 'error');
+      }
       const parent =
         isSub && parentId ? categories.find((c) => catId(c) === Number(parentId)) : null;
       if (isSub && parent) {

@@ -92,7 +92,7 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
  </div>
 
  <!-- Trust Section (below banner) -->
- <section class="trust-section" aria-label="Why shop with us">
+ <section class="trust-section" aria-label="<%= t('home.why_shop_aria') %>">
   <div class="trust-section-grid">
    <article class="trust-section-card trust-section-card--green">
     <div class="trust-section-icon" aria-hidden="true"><i class="ti ti-world"></i></div>
@@ -127,8 +127,8 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
  <!-- Categories -->
  <div id="categories">
  <div class="section-header">
- <div class="section-title" id="categories-section-title">Shop by Category</div>
- <a href="#" class="see-all" id="see-all-categories">All Categories <i class="ti ti-arrow-right"></i></a>
+ <div class="section-title" id="categories-section-title"><%= t('home.shop_by_category') %></div>
+ <a href="#" class="see-all" id="see-all-categories"><%= t('home.all_categories') %> <i class="ti ti-arrow-right"></i></a>
  </div>
  <div class="home-scroll-wrap category-scroll-wrap category-scroll-wrap--home">
  <div class="home-scroll-track category-scroll-track" id="home-category-track"<% if (_homeSsr && _homeSsr.hasCategories) { %> data-ssr-ready="1"<% } %>>
@@ -149,10 +149,10 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
  <section class="home-today-deals raku-below-fold" id="section-today-deals" hidden>
   <div class="section-header today-deals-header">
    <div class="today-deals-header-left">
-    <h2 class="section-title" id="today-deals-title">Hot Deals</h2>
+    <h2 class="section-title" id="today-deals-title"><%= t('home.hot_deals') %></h2>
     <div class="today-deals-countdown" id="today-deals-countdown" hidden></div>
    </div>
-   <a href="#" class="today-deals-view-all" id="see-all-today-deals">View All</a>
+   <a href="#" class="today-deals-view-all" id="see-all-today-deals"><%= t('common.view_all') %></a>
   </div>
   <div class="today-deals-scroll-wrap">
    <div class="today-deals-scroll-track" id="today-deals-grid"></div>
@@ -162,8 +162,8 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
  <!-- Homepage YouTube videos (above Our Customer Say) -->
  <section class="home-videos" id="section-homepage-videos"<% if (!_homeSsr || !_homeSsr.homepageVideosEnabled || !_homeSsr.homepageVideosHasItems) { %> hidden<% } else { %> data-cls-placeholder="1"<% } %>>
  <div class="section-header">
- <h2 class="section-title" id="homepage-videos-title">Customer Videos</h2>
- <p class="home-reviews-sub" id="homepage-videos-sub">Watch real customer stories and product demos from RakuShopBD</p>
+ <h2 class="section-title" id="homepage-videos-title"><%= t('home.customer_videos') %></h2>
+ <p class="home-reviews-sub" id="homepage-videos-sub"><%= t('home.customer_videos_sub') %></p>
  </div>
  <div class="home-scroll-wrap home-videos-wrap">
  <div class="home-scroll-track home-videos-track" id="track-homepage-videos">
@@ -177,8 +177,8 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
  <!-- Our Customer Say (Messenger chats) -->
  <section class="home-messenger-reviews" id="section-messenger-reviews"<% if (!_homeSsr || !_homeSsr.messengerEnabled || !_homeSsr.messengerHasChats) { %> hidden<% } else { %> data-cls-placeholder="1"<% } %>>
  <div class="section-header">
- <h2 class="section-title" id="messenger-reviews-title">Our Customer Say</h2>
- <p class="home-reviews-sub" id="messenger-reviews-sub">Real Facebook Messenger conversations with our happy customers</p>
+ <h2 class="section-title" id="messenger-reviews-title"><%= t('home.customers_say') %></h2>
+ <p class="home-reviews-sub" id="messenger-reviews-sub"><%= t('home.customers_say_sub') %></p>
  </div>
  <div class="home-scroll-wrap">
  <div class="home-scroll-track home-messenger-track" id="track-messenger-reviews">
@@ -192,8 +192,8 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
  <!-- Best Selling Products -->
  <section class="home-product-section raku-below-fold" id="section-best-selling">
  <div class="section-header">
- <h2 class="section-title">Best Selling Products</h2>
- <a href="#" class="see-all" id="see-all-best-selling">View All <i class="ti ti-arrow-right"></i></a>
+ <h2 class="section-title"><%= t('home.best_selling') %></h2>
+ <a href="#" class="see-all" id="see-all-best-selling"><%= t('common.view_all') %> <i class="ti ti-arrow-right"></i></a>
  </div>
  <div class="home-scroll-wrap">
  <div class="home-scroll-track" id="track-best-selling"<% if (_homeSsr && _homeSsr.hasBestSelling) { %> data-ssr-ready="1"<% } %>>
@@ -215,22 +215,22 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
      <article class="home-marketing-card" id="marketing-card-1">
        <div class="home-marketing-img" id="marketing-img-1"><i class="ti ti-photo"></i></div>
        <div class="home-marketing-body">
-         <h3 class="home-marketing-title" id="marketing-title-1">Save More with Group Shopping!</h3>
+         <h3 class="home-marketing-title" id="marketing-title-1"><%= t('home.group_title') %></h3>
          <p class="home-marketing-desc" id="marketing-desc-1"></p>
          <div class="home-marketing-actions">
-           <a class="home-marketing-btn" id="marketing-btn-1" href="#products">Start Group Shopping</a>
+           <a class="home-marketing-btn" id="marketing-btn-1" href="#products"><%= t('home.group_cta') %></a>
          </div>
        </div>
      </article>
      <article class="home-marketing-card" id="marketing-card-2">
        <div class="home-marketing-img" id="marketing-img-2"><i class="ti ti-photo"></i></div>
        <div class="home-marketing-body">
-         <h3 class="home-marketing-title" id="marketing-title-2">Get Surprise gift</h3>
+         <h3 class="home-marketing-title" id="marketing-title-2"><%= t('home.gift_title') %></h3>
          <p class="home-marketing-desc" id="marketing-desc-2"></p>
          <div class="home-marketing-actions">
            <form class="home-marketing-form" id="marketing-subscribe-form">
-             <input type="tel" id="marketing-phone" name="phone" placeholder="Phone Number" inputmode="numeric" autocomplete="tel" maxlength="11" aria-label="Phone number" required>
-             <button type="submit" class="home-marketing-btn" id="marketing-btn-2">Submit</button>
+             <input type="tel" id="marketing-phone" name="phone" placeholder="<%= t('home.gift_phone_placeholder') %>" inputmode="numeric" autocomplete="tel" maxlength="11" aria-label="<%= t('home.gift_phone_aria') %>" required>
+             <button type="submit" class="home-marketing-btn" id="marketing-btn-2"><%= t('common.submit') %></button>
            </form>
            <p class="home-marketing-msg" id="marketing-subscribe-msg" hidden></p>
          </div>
@@ -242,8 +242,8 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
  <!-- New Arrivals -->
  <section class="home-product-section raku-below-fold" id="section-new-arrivals">
  <div class="section-header">
- <h2 class="section-title">New Arrivals</h2>
- <a href="#" class="see-all" id="see-all-new-arrivals">View All <i class="ti ti-arrow-right"></i></a>
+ <h2 class="section-title"><%= t('home.new_arrivals') %></h2>
+ <a href="#" class="see-all" id="see-all-new-arrivals"><%= t('common.view_all') %> <i class="ti ti-arrow-right"></i></a>
  </div>
  <div class="home-scroll-wrap">
  <div class="home-scroll-track" id="track-new-arrivals"<% if (_homeSsr && _homeSsr.hasNewArrivals) { %> data-ssr-ready="1"<% } %>>
@@ -262,8 +262,8 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
  <!-- Latest Blog -->
  <section class="home-blog-section raku-below-fold" id="section-home-blog">
  <div class="section-header">
- <h2 class="section-title"><i class="ti ti-article" style="color:var(--primary);font-size:20px;vertical-align:-2px;"></i> Latest from Our Blog</h2>
- <a href="/blog" class="see-all" id="see-all-home-blog">View All <i class="ti ti-arrow-right"></i></a>
+ <h2 class="section-title"><i class="ti ti-article" style="color:var(--primary);font-size:20px;vertical-align:-2px;"></i> <%= t('home.latest_blog') %></h2>
+ <a href="<%= locals.langPrefix || '' %>/blog" class="see-all" id="see-all-home-blog"><%= t('common.view_all') %> <i class="ti ti-arrow-right"></i></a>
  </div>
  <div class="home-scroll-wrap">
  <div class="home-scroll-track home-blog-track" id="track-home-blog">
@@ -278,8 +278,8 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
  <!-- Recommended For You (behavior-based) -->
  <section class="home-product-section home-recommendations raku-below-fold" id="section-recommended-for-you">
  <div class="section-header">
- <h2 class="section-title"><i class="ti ti-sparkles" style="color:var(--primary);font-size:20px;vertical-align:-2px;"></i> Recommended For You</h2>
- <p class="home-reviews-sub" id="recommended-subtitle">Picks based on your shopping activity</p>
+ <h2 class="section-title"><i class="ti ti-sparkles" style="color:var(--primary);font-size:20px;vertical-align:-2px;"></i> <%= t('home.recommended') %></h2>
+ <p class="home-reviews-sub" id="recommended-subtitle"><%= t('home.recommended_sub') %></p>
  </div>
  <div class="home-scroll-wrap">
  <div class="home-scroll-track" id="track-recommended-for-you">
@@ -294,8 +294,8 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
  <!-- Customer Reviews -->
  <section class="home-customer-reviews" id="section-customer-reviews">
  <div class="section-header">
- <h2 class="section-title">Customer Reviews</h2>
- <p class="home-reviews-sub">Real feedback from shoppers across Bangladesh</p>
+ <h2 class="section-title"><%= t('home.customer_reviews') %></h2>
+ <p class="home-reviews-sub"><%= t('home.customer_reviews_sub') %></p>
  </div>
  <div class="home-scroll-wrap">
  <div class="home-scroll-track home-reviews-track" id="track-customer-reviews">
@@ -332,7 +332,7 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
 <div id="page-category" style="display:<%= _initialPage === 'category' ? 'block' : 'none' %>;">
 <div class="cat-page-wrap">
   <nav class="cat-breadcrumb" id="cat-breadcrumb">
-    <span class="link" data-page="home"><i class="ti ti-home"></i> Home</span>
+    <span class="link" data-page="home"><i class="ti ti-home"></i> <%= t('account.default_address_label') %></span>
     <i class="ti ti-chevron-right" style="font-size:11px;"></i>
     <span class="current" id="cat-breadcrumb-current">Electronics</span>
   </nav>
@@ -340,45 +340,45 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
   <div class="cat-layout">
   <aside class="cat-sidebar">
     <div class="filter-block">
-      <div class="filter-title">Price Range</div>
-      <label class="filter-option"><input type="radio" name="cat-price" value="" checked> All prices</label>
-      <label class="filter-option"><input type="radio" name="cat-price" value="0-500"> Under ৳500</label>
+      <div class="filter-title"><%= t('category.price_range') %></div>
+      <label class="filter-option"><input type="radio" name="cat-price" value="" checked> <%= t('category.all_prices') %></label>
+      <label class="filter-option"><input type="radio" name="cat-price" value="0-500"> <%= t('category.under_500') %></label>
       <label class="filter-option"><input type="radio" name="cat-price" value="500-2000"> ৳500 – ৳2,000</label>
       <label class="filter-option"><input type="radio" name="cat-price" value="2000-5000"> ৳2,000 – ৳5,000</label>
       <label class="filter-option"><input type="radio" name="cat-price" value="5000-10000"> ৳5,000 – ৳10,000</label>
-      <label class="filter-option"><input type="radio" name="cat-price" value="10000+"> Above ৳10,000</label>
+      <label class="filter-option"><input type="radio" name="cat-price" value="10000+"> <%= t('category.above_10000') %></label>
     </div>
 
     <div class="filter-block">
-      <div class="filter-title">Rating</div>
+      <div class="filter-title"><%= t('acc_reviews.rating_aria') %></div>
       <label class="filter-option"><input type="checkbox" name="cat-rating" value="5"> <span class="filter-stars">★★★★★</span> <span class="count" data-rating-count="5"></span></label>
-      <label class="filter-option"><input type="checkbox" name="cat-rating" value="4"> <span class="filter-stars">★★★★☆</span> & up <span class="count" data-rating-count="4"></span></label>
-      <label class="filter-option"><input type="checkbox" name="cat-rating" value="3"> <span class="filter-stars">★★★☆☆</span> & up <span class="count" data-rating-count="3"></span></label>
+      <label class="filter-option"><input type="checkbox" name="cat-rating" value="4"> <span class="filter-stars">★★★★☆</span> <%= t('category.and_up') %> <span class="count" data-rating-count="4"></span></label>
+      <label class="filter-option"><input type="checkbox" name="cat-rating" value="3"> <span class="filter-stars">★★★☆☆</span> <%= t('category.and_up') %> <span class="count" data-rating-count="3"></span></label>
     </div>
 
     <div class="filter-block" id="cat-brand-filters">
-      <div class="filter-title">Brand</div>
+      <div class="filter-title"><%= t('product.spec_brand') %></div>
       <div id="cat-brand-list"></div>
     </div>
   </aside>
 
   <div class="cat-main">
     <div class="cat-toolbar">
-      <div class="cat-result-count" id="cat-result-count">Loading products...</div>
+      <div class="cat-result-count" id="cat-result-count"><%= t('common.loading_products') %></div>
       <div class="cat-sort">
-        <label for="cat-sort-select">Sort by:</label>
+        <label for="cat-sort-select"><%= t('category.sort_by') %></label>
         <select id="cat-sort-select">
-          <option value="popular">Most Popular</option>
-          <option value="best-selling">Best Selling</option>
-          <option value="price-asc">Price: Low to High</option>
-          <option value="price-desc">Price: High to Low</option>
-          <option value="rating">Top Rated</option>
-          <option value="newest">Newest</option>
+          <option value="popular"><%= t('category.sort_popular') %></option>
+          <option value="best-selling"><%= t('category.sort_best_selling') %></option>
+          <option value="price-asc"><%= t('category.sort_price_asc') %></option>
+          <option value="price-desc"><%= t('category.sort_price_desc') %></option>
+          <option value="rating"><%= t('category.sort_top_rated') %></option>
+          <option value="newest"><%= t('category.sort_newest') %></option>
         </select>
       </div>
     </div>
     <div class="product-grid" id="category-product-grid">
-      <p class="cat-loading">Loading products...</p>
+      <p class="cat-loading"><%= t('common.loading_products') %></p>
     </div>
   </div>
   </div>
@@ -614,7 +614,7 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
 
 <!-- Product Main -->
 <div class="pv-breadcrumb">
- <span onclick="showPage('home')" style="cursor:pointer; color:var(--primary);"><i class="ti ti-home"></i> Home</span>
+ <span onclick="showPage('home')" style="cursor:pointer; color:var(--primary);"><i class="ti ti-home"></i> <%= t('account.default_address_label') %></span>
  <i class="ti ti-chevron-right"></i>
  <span id="pv-breadcrumb-cat"><%= _pv ? _pv.categoryName : 'Category' %></span>
  <i class="ti ti-chevron-right"></i>
@@ -655,11 +655,11 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
 
  <!-- Qty -->
  <div class="pv-qty-row">
- <div class="variant-label" style="margin:0;">Quantity</div>
+ <div class="variant-label" style="margin:0;"><%= t('product.quantity') %></div>
  <div class="qty-control">
- <button type="button" class="qty-btn" data-dir="down" aria-label="Decrease quantity">−</button>
- <input class="qty-input" type="text" value="1" readonly aria-label="Quantity">
- <button type="button" class="qty-btn" data-dir="up" aria-label="Increase quantity">+</button>
+ <button type="button" class="qty-btn" data-dir="down" aria-label="<%= t('product.qty_decrease') %>">−</button>
+ <input class="qty-input" type="text" value="1" readonly aria-label="<%= t('product.quantity') %>">
+ <button type="button" class="qty-btn" data-dir="up" aria-label="<%= t('product.qty_increase') %>">+</button>
  </div>
  <span class="pv-stock"><i class="ti ti-circle-check-filled"></i> <%= _pv ? _pv.stockLabel : 'In stock' %></span>
  </div>
@@ -668,35 +668,35 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
 
  <!-- Meta -->
  <div class="pv-meta">
- <div class="pv-meta-row"><i class="ti ti-tag"></i><span class="pv-meta-label">SKU:</span><span class="pv-meta-val" id="pv-sku"><%= _pv ? _pv.sku : '—' %></span></div>
- <div class="pv-meta-row"><i class="ti ti-share"></i><span class="pv-meta-label">Share:</span>
- <a href="#" id="pv-share-fb" class="pv-share-link" style="color:#3b5998; font-size:18px;" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook"><i class="ti ti-brand-facebook" aria-hidden="true"></i></a>&nbsp;
- <a href="#" id="pv-share-ig" class="pv-share-link" style="color:#E1306C; font-size:18px;" aria-label="Copy link for Instagram"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a>&nbsp;
- <a href="#" id="pv-share-wa" class="pv-share-link" style="color:#25D366; font-size:18px;" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></a>
+ <div class="pv-meta-row"><i class="ti ti-tag"></i><span class="pv-meta-label"><%= t('common.sku') %></span><span class="pv-meta-val" id="pv-sku"><%= _pv ? _pv.sku : '—' %></span></div>
+ <div class="pv-meta-row"><i class="ti ti-share"></i><span class="pv-meta-label"><%= t('common.share') %></span>
+ <a href="#" id="pv-share-fb" class="pv-share-link" style="color:#3b5998; font-size:18px;" target="_blank" rel="noopener noreferrer" aria-label="<%= t('product.share_facebook') %>"><i class="ti ti-brand-facebook" aria-hidden="true"></i></a>&nbsp;
+ <a href="#" id="pv-share-ig" class="pv-share-link" style="color:#E1306C; font-size:18px;" aria-label="<%= t('product.share_instagram') %>"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a>&nbsp;
+ <a href="#" id="pv-share-wa" class="pv-share-link" style="color:#25D366; font-size:18px;" target="_blank" rel="noopener noreferrer" aria-label="<%= t('product.share_whatsapp') %>"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></a>
  </div>
  </div>
 
  <!-- Delivery info -->
  <div class="pv-delivery-box">
- <div class="pv-delivery-title"><i class="ti ti-truck-delivery"></i> Delivery information</div>
+ <div class="pv-delivery-title"><i class="ti ti-truck-delivery"></i> <%= t('product.delivery_info') %></div>
  <div id="pv-delivery-list"></div>
  </div>
 
  <!-- Actions -->
  <div class="pv-action-row">
- <button class="btn-add-cart" id="btn-add-to-cart-main"><i class="ti ti-shopping-cart-plus"></i> Add to Cart</button>
- <button class="btn-buy" id="btn-buy-now"><i class="ti ti-bolt"></i> Shop Now</button>
- <button class="btn-preorder" id="btn-pre-order" type="button" hidden><i class="ti ti-clock-hour-4"></i> Pre-order</button>
- <button type="button" class="btn-wish-lg" aria-label="Add to wishlist"><i class="ti ti-heart" aria-hidden="true"></i></button>
+ <button class="btn-add-cart" id="btn-add-to-cart-main"><i class="ti ti-shopping-cart-plus"></i> <%= t('product.add_to_cart') %></button>
+ <button class="btn-buy" id="btn-buy-now"><i class="ti ti-bolt"></i> <%= t('home.shop_now') %></button>
+ <button class="btn-preorder" id="btn-pre-order" type="button" hidden><i class="ti ti-clock-hour-4"></i> <%= t('product.preorder') %></button>
+ <button type="button" class="btn-wish-lg" aria-label="<%= t('product.add_wishlist') %>"><i class="ti ti-heart" aria-hidden="true"></i></button>
  </div>
  </div>
 </div>
 
 <!-- Tabs Section -->
 <div class="pv-tabs-wrap">
- <div class="tabs-nav" role="tablist" aria-label="Product information">
- <button type="button" class="tab-btn active" id="tab-btn-desc" role="tab" aria-selected="true" aria-controls="tab-desc" data-tab="tab-desc">Product details</button>
- <button type="button" class="tab-btn" id="tab-btn-spec" role="tab" aria-selected="false" aria-controls="tab-spec" data-tab="tab-spec">Specifications</button>
+ <div class="tabs-nav" role="tablist" aria-label="<%= t('product.info_aria') %>">
+ <button type="button" class="tab-btn active" id="tab-btn-desc" role="tab" aria-selected="true" aria-controls="tab-desc" data-tab="tab-desc"><%= t('product.tab_details') %></button>
+ <button type="button" class="tab-btn" id="tab-btn-spec" role="tab" aria-selected="false" aria-controls="tab-spec" data-tab="tab-spec"><%= t('product.tab_specs') %></button>
  <button type="button" class="tab-btn" id="tab-btn-reviews" role="tab" aria-selected="false" aria-controls="tab-reviews" data-tab="tab-reviews">Reviews<% if (_pv && _pv.reviewCount) { %> (<%= _pv.reviewCount %>)<% } else if (!_pv) { %> (897)<% } %></button>
  </div>
 
@@ -714,42 +714,42 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
  <div class="reviews-write-head">
  <div class="reviews-write-icon"><i class="ti ti-star"></i></div>
  <div>
- <h4>Write a review</h4>
- <p>Share your experience — it helps other shoppers</p>
+ <h4><%= t('product.write_review') %></h4>
+ <p><%= t('product.write_review_sub') %></p>
  </div>
  </div>
  <div class="reviews-star-picker" id="review-star-picker" data-rating="5">
- <span class="reviews-star-picker-label">Your rating</span>
- <button type="button" class="reviews-star-btn active" data-star="1" aria-label="1 star"><i class="ti ti-star-filled"></i></button>
- <button type="button" class="reviews-star-btn active" data-star="2" aria-label="2 stars"><i class="ti ti-star-filled"></i></button>
- <button type="button" class="reviews-star-btn active" data-star="3" aria-label="3 stars"><i class="ti ti-star-filled"></i></button>
- <button type="button" class="reviews-star-btn active" data-star="4" aria-label="4 stars"><i class="ti ti-star-filled"></i></button>
- <button type="button" class="reviews-star-btn active" data-star="5" aria-label="5 stars"><i class="ti ti-star-filled"></i></button>
+ <span class="reviews-star-picker-label"><%= t('product.your_rating') %></span>
+ <button type="button" class="reviews-star-btn active" data-star="1" aria-label="<%= t('product.star_1') %>"><i class="ti ti-star-filled"></i></button>
+ <button type="button" class="reviews-star-btn active" data-star="2" aria-label="<%= t('product.star_2') %>"><i class="ti ti-star-filled"></i></button>
+ <button type="button" class="reviews-star-btn active" data-star="3" aria-label="<%= t('product.star_3') %>"><i class="ti ti-star-filled"></i></button>
+ <button type="button" class="reviews-star-btn active" data-star="4" aria-label="<%= t('product.star_4') %>"><i class="ti ti-star-filled"></i></button>
+ <button type="button" class="reviews-star-btn active" data-star="5" aria-label="<%= t('product.star_5') %>"><i class="ti ti-star-filled"></i></button>
  <input type="hidden" id="review-rating" value="5">
  </div>
  <div class="reviews-write-field" id="review-name-field">
- <label for="review-name">Your name</label>
- <input type="text" id="review-name" placeholder="Enter your name" autocomplete="name">
+ <label for="review-name"><%= t('appt.name_placeholder') %></label>
+ <input type="text" id="review-name" placeholder="<%= t('product.your_name_placeholder') %>" autocomplete="name">
  </div>
  <div class="reviews-write-field">
- <label for="review-comment">Your review</label>
- <textarea id="review-comment" rows="4" placeholder="What did you like? How was delivery and quality?"></textarea>
+ <label for="review-comment"><%= t('product.your_review') %></label>
+ <textarea id="review-comment" rows="4" placeholder="<%= t('product.review_placeholder') %>"></textarea>
  </div>
  <div class="reviews-write-field" id="review-photo-field">
- <label for="review-photo">Photo <span class="reviews-optional-tag">(optional)</span></label>
+ <label for="review-photo"><%= t('product.photo') %> <span class="reviews-optional-tag"><%= t('common.optional') %></span></label>
  <label class="reviews-photo-drop" for="review-photo" id="review-photo-drop">
  <input type="file" id="review-photo" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
  <span class="reviews-photo-drop-icon" aria-hidden="true"><i class="ti ti-photo"></i></span>
- <span class="reviews-photo-drop-title" id="review-photo-label">Add a product photo</span>
- <span class="reviews-photo-drop-sub">JPG, PNG or WebP · optional</span>
+ <span class="reviews-photo-drop-title" id="review-photo-label"><%= t('product.add_photo') %></span>
+ <span class="reviews-photo-drop-sub"><%= t('product.photo_hint') %></span>
  </label>
  <div class="reviews-photo-preview" id="review-photo-preview" hidden>
- <img alt="Selected review photo preview">
- <button type="button" class="reviews-photo-clear" id="review-photo-clear" aria-label="Remove photo"><i class="ti ti-x"></i></button>
+ <img alt="<%= t('product.photo_preview_alt') %>">
+ <button type="button" class="reviews-photo-clear" id="review-photo-clear" aria-label="<%= t('product.remove_photo') %>"><i class="ti ti-x"></i></button>
  </div>
  </div>
  <button type="button" class="reviews-submit-btn" id="btn-submit-review">
- <i class="ti ti-send"></i> Submit Review
+ <i class="ti ti-send"></i> <%= t('product.submit_review') %>
  </button>
  <p class="reviews-submit-msg" id="review-submit-msg"></p>
  </div>
@@ -760,11 +760,11 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
 <!-- Related Products -->
 <div class="related-section">
  <div class="section-header">
- <div class="section-title">Related Products</div>
- <a href="#" class="see-all" id="related-see-all">View All <i class="ti ti-arrow-right"></i></a>
+ <div class="section-title"><%= t('product.related') %></div>
+ <a href="#" class="see-all" id="related-see-all"><%= t('common.view_all') %> <i class="ti ti-arrow-right"></i></a>
  </div>
  <div class="product-grid product-grid--related" id="related-product-grid">
- <p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:24px;">Loading related products…</p>
+ <p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:24px;"><%= t('product.related_loading') %></p>
  </div>
 </div>
 </div><!-- /page-product -->
@@ -778,7 +778,7 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
  <header class="wl-header">
  <h1 class="wl-title">
  <span class="wl-title-icon"><i class="ti ti-heart"></i></span>
- My Wishlist
+ <%= t('wishlist.title') %>
  <span class="wl-count" id="wishlist-item-count">0 items</span>
  </h1>
  </header>
@@ -787,10 +787,10 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
  <div class="wl-empty-visual">
  <div class="wl-empty-icon"><i class="ti ti-heart-off"></i></div>
  </div>
- <h3>No saved items yet</h3>
- <p>Tap the heart on any product to save it here for later.</p>
+ <h3><%= t('wishlist.empty_title') %></h3>
+ <p><%= t('wishlist.empty_sub') %></p>
  <button type="button" class="wl-empty-btn" id="btn-wishlist-shop">
- <i class="ti ti-shopping-bag"></i> Browse Products
+ <i class="ti ti-shopping-bag"></i> <%= t('404.browse') %>
  </button>
  </div>
 
@@ -807,81 +807,81 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
  <div class="appt-grid">
   <div class="appt-card">
    <div class="appt-head">
-    <h1 class="appt-title"><i class="ti ti-calendar-plus"></i> Book an appointment</h1>
-    <p class="appt-sub">Choose a date and time for product advice or support. We are open Saturday–Thursday (closed Friday).</p>
+    <h1 class="appt-title"><i class="ti ti-calendar-plus"></i> <%= t('appt.title') %></h1>
+    <p class="appt-sub"><%= t('appt.sub') %></p>
    </div>
    <div class="appt-body">
     <div class="appt-tabs" role="tablist">
-     <button type="button" class="appt-tab active" id="appt-tab-book" data-appt-tab="book" role="tab" aria-selected="true" aria-controls="appt-panel-book">Book new</button>
-     <button type="button" class="appt-tab" id="appt-tab-lookup" data-appt-tab="lookup" role="tab" aria-selected="false" aria-controls="appt-panel-lookup">Check status</button>
+     <button type="button" class="appt-tab active" id="appt-tab-book" data-appt-tab="book" role="tab" aria-selected="true" aria-controls="appt-panel-book"><%= t('appt.tab_book') %></button>
+     <button type="button" class="appt-tab" id="appt-tab-lookup" data-appt-tab="lookup" role="tab" aria-selected="false" aria-controls="appt-panel-lookup"><%= t('appt.tab_check') %></button>
     </div>
     <div class="appt-panel" id="appt-panel-book" role="tabpanel" aria-labelledby="appt-tab-book">
      <form class="appt-form" id="appt-book-form" novalidate>
       <div class="appt-row">
        <div class="appt-field">
-        <label for="appt-name">Full name *</label>
-        <input type="text" id="appt-name" name="name" required autocomplete="name" placeholder="Your name">
+        <label for="appt-name"><%= t('checkout.full_name') %></label>
+        <input type="text" id="appt-name" name="name" required autocomplete="name" placeholder="<%= t('appt.name_placeholder') %>">
        </div>
        <div class="appt-field">
-        <label for="appt-phone">Mobile number *</label>
-        <input type="tel" id="appt-phone" name="phone" required autocomplete="tel" placeholder="01XXXXXXXXX">
+        <label for="appt-phone"><%= t('checkout.mobile') %></label>
+        <input type="tel" id="appt-phone" name="phone" required autocomplete="tel" placeholder="<%= t('appt.phone_placeholder') %>">
        </div>
       </div>
       <div class="appt-field">
-       <label for="appt-email">Email (optional)</label>
-       <input type="email" id="appt-email" name="email" autocomplete="email" placeholder="you@email.com">
+       <label for="appt-email"><%= t('appt.email') %></label>
+       <input type="email" id="appt-email" name="email" autocomplete="email" placeholder="<%= t('appt.email_placeholder') %>">
       </div>
       <div class="appt-field">
-       <label for="appt-service">Service type *</label>
+       <label for="appt-service"><%= t('appt.service') %></label>
        <select id="appt-service" name="serviceType" required></select>
       </div>
       <div class="appt-row">
        <div class="appt-field">
-        <label for="appt-date">Preferred date *</label>
+        <label for="appt-date"><%= t('appt.date') %></label>
         <input type="date" id="appt-date" name="date" required>
        </div>
        <div class="appt-field">
-        <label for="appt-time">Time slot *</label>
+        <label for="appt-time"><%= t('appt.time') %></label>
         <select id="appt-time" name="time" required></select>
        </div>
       </div>
       <div class="appt-field">
-       <label for="appt-notes">Notes (optional)</label>
-       <textarea id="appt-notes" name="notes" rows="3" placeholder="Product name, skin type, or any question..."></textarea>
+       <label for="appt-notes"><%= t('appt.notes') %></label>
+       <textarea id="appt-notes" name="notes" rows="3" placeholder="<%= t('appt.notes_placeholder') %>"></textarea>
       </div>
-      <p class="appt-hint">By booking you agree we may call or SMS you to confirm the appointment.</p>
+      <p class="appt-hint"><%= t('appt.consent') %></p>
       <div id="appt-book-error" class="appt-err" hidden></div>
       <div id="appt-book-success" class="appt-success" hidden></div>
-      <button type="submit" class="appt-btn" id="appt-book-btn"><i class="ti ti-calendar-check"></i> Book appointment</button>
+      <button type="submit" class="appt-btn" id="appt-book-btn"><i class="ti ti-calendar-check"></i> <%= t('appt.submit') %></button>
      </form>
     </div>
     <div class="appt-panel" id="appt-panel-lookup" role="tabpanel" aria-labelledby="appt-tab-lookup" hidden>
      <form class="appt-form" id="appt-lookup-form" novalidate>
       <div class="appt-field">
-       <label for="appt-lookup-ref">Reference number *</label>
-       <input type="text" id="appt-lookup-ref" placeholder="APT-2026-........" autocomplete="off">
+       <label for="appt-lookup-ref"><%= t('appt.reference') %></label>
+       <input type="text" id="appt-lookup-ref" placeholder="<%= t('appt.reference_placeholder') %>" autocomplete="off">
       </div>
       <div class="appt-field">
-       <label for="appt-lookup-phone">Mobile number *</label>
-       <input type="tel" id="appt-lookup-phone" placeholder="01XXXXXXXXX" autocomplete="tel">
+       <label for="appt-lookup-phone"><%= t('checkout.mobile') %></label>
+       <input type="tel" id="appt-lookup-phone" placeholder="<%= t('appt.phone_placeholder') %>" autocomplete="tel">
       </div>
       <div id="appt-lookup-error" class="appt-err" hidden></div>
       <div id="appt-lookup-result" hidden></div>
-      <button type="submit" class="appt-btn appt-btn-outline" id="appt-lookup-btn"><i class="ti ti-search"></i> Check appointment</button>
+      <button type="submit" class="appt-btn appt-btn-outline" id="appt-lookup-btn"><i class="ti ti-search"></i> <%= t('appt.check') %></button>
      </form>
     </div>
    </div>
   </div>
   <div class="appt-card">
    <div class="appt-head">
-    <h2 class="appt-title"><i class="ti ti-info-circle"></i> How it works</h2>
-    <p class="appt-sub">Free appointment for product guidance, beauty advice, or order collection at RakuShopBD.</p>
+    <h2 class="appt-title"><i class="ti ti-info-circle"></i> <%= t('appt.how_title') %></h2>
+    <p class="appt-sub"><%= t('appt.how_sub') %></p>
    </div>
    <div class="appt-body">
-    <div class="appt-step"><i class="ti ti-forms"></i><div><b>1) Fill the form</b><span>Name, phone, service, date and time slot.</span></div></div>
-    <div class="appt-step"><i class="ti ti-phone"></i><div><b>2) We confirm</b><span>Our team calls or SMS you within 24 hours.</span></div></div>
-    <div class="appt-step"><i class="ti ti-calendar-check"></i><div><b>3) Visit or call</b><span>Come at your slot or join the scheduled support call.</span></div></div>
-    <div class="appt-step"><i class="ti ti-receipt"></i><div><b>Save your reference</b><span>Use APT-2026-... + phone to check status anytime.</span></div></div>
+    <div class="appt-step"><i class="ti ti-forms"></i><div><b><%= t('appt.how1') %></b><span><%= t('appt.how1_sub') %></span></div></div>
+    <div class="appt-step"><i class="ti ti-phone"></i><div><b><%= t('appt.how2') %></b><span><%= t('appt.how2_sub') %></span></div></div>
+    <div class="appt-step"><i class="ti ti-calendar-check"></i><div><b><%= t('appt.how3') %></b><span><%= t('appt.how3_sub') %></span></div></div>
+    <div class="appt-step"><i class="ti ti-receipt"></i><div><b><%= t('appt.how4') %></b><span><%= t('appt.how4_sub') %></span></div></div>
    </div>
   </div>
  </div>
@@ -951,7 +951,7 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
  <header class="cart-page-header">
  <h1 class="cart-page-title">
  <span class="cart-page-title-icon"><i class="ti ti-shopping-cart"></i></span>
- Your Cart
+ <%= t('cart.title') %>
  <span class="cart-page-count" id="cart-item-count">0 items</span>
  </h1>
  <div class="rk-free-del" id="rk-cart-free-del" hidden>
@@ -968,20 +968,20 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
  <div class="cart-empty-icon-wrap"><i class="ti ti-shopping-cart-off"></i></div>
  <span class="cart-empty-badge">0</span>
  </div>
- <h3>Your cart is empty</h3>
- <p>Looks like you haven't added anything yet. Discover great deals and fill your cart with products you'll love.</p>
+ <h3><%= t('cart.empty_title') %></h3>
+ <p><%= t('cart.empty_sub') %></p>
  <div class="cart-empty-actions">
  <button type="button" class="cart-empty-btn cart-empty-btn--primary" id="btn-cart-empty-shop">
- <i class="ti ti-shopping-bag"></i> Start Shopping
+ <i class="ti ti-shopping-bag"></i> <%= t('cart.start_shopping') %>
  </button>
  <button type="button" class="cart-empty-btn cart-empty-btn--ghost" id="btn-cart-browse-cats">
- <i class="ti ti-category"></i> Browse Categories
+ <i class="ti ti-category"></i> <%= t('cart.browse_categories') %>
  </button>
  </div>
  <div class="cart-empty-perks">
  <div class="cart-empty-perk"><i class="ti ti-truck-delivery"></i><span>Free delivery over ৳2,500</span></div>
- <div class="cart-empty-perk"><i class="ti ti-shield-check"></i><span>Secure checkout</span></div>
- <div class="cart-empty-perk"><i class="ti ti-rotate-2"></i><span>Easy returns</span></div>
+ <div class="cart-empty-perk"><i class="ti ti-shield-check"></i><span><%= t('cart.trust_secure') %></span></div>
+ <div class="cart-empty-perk"><i class="ti ti-rotate-2"></i><span><%= t('cart.trust_returns') %></span></div>
  </div>
  </div>
 
@@ -1003,22 +1003,22 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
  <div id="cart-summary-col" hidden>
  <div class="c-summary-box rk-summary">
  <div class="c-summary-head rk-summary-head">
- <h2 class="c-summary-title">Order Summary</h2>
+ <h2 class="c-summary-title"><%= t('cart.order_summary') %></h2>
  </div>
  <div class="c-summary-body rk-summary-body">
  <div class="c-summary-row">
- <span class="c-summary-label">Items total</span>
+ <span class="c-summary-label"><%= t('cart.items_total') %></span>
  <span class="c-summary-val summary-subtotal">৳0</span>
  </div>
 
  <div class="savings-card savings-card--coupon rk-coupon" id="cart-coupon-card">
-  <div class="rk-coupon-head"><strong>Coupon</strong><span class="savings-applied-badge js-coupon-applied-badge" hidden><i class="ti ti-check"></i> Applied</span></div>
+  <div class="rk-coupon-head"><strong>Coupon</strong><span class="savings-applied-badge js-coupon-applied-badge" hidden><i class="ti ti-check"></i> <%= t('common.applied') %></span></div>
   <p class="rk-coupon-hint">৳1,000-এর উপরে অর্ডারে ১০% ছাড় — কোড <strong>RakuShopBD10</strong></p>
   <div class="savings-input-row rk-coupon-row">
-   <input class="savings-input js-coupon-input" type="text" placeholder="কুপন কোড লিখুন" autocomplete="off" aria-label="Coupon code">
-   <button type="button" class="savings-btn js-coupon-apply">Apply</button>
+   <input class="savings-input js-coupon-input" type="text" placeholder="কুপন কোড লিখুন" autocomplete="off" aria-label="<%= t('cart.coupon_label') %>">
+   <button type="button" class="savings-btn js-coupon-apply"><%= t('common.apply') %></button>
   </div>
-  <button type="button" class="savings-remove js-coupon-remove" hidden><i class="ti ti-x"></i> Remove coupon</button>
+  <button type="button" class="savings-remove js-coupon-remove" hidden><i class="ti ti-x"></i> <%= t('cart.coupon_remove') %></button>
   <p class="savings-note js-coupon-note" hidden></p>
  </div>
 
@@ -1027,12 +1027,12 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
  </div>
 
  <div class="c-summary-row rk-delivery-row">
-  <span class="c-summary-label">Delivery</span>
+  <span class="c-summary-label"><%= t('common.delivery') %></span>
   <span class="c-summary-val rk-cart-delivery">৳0</span>
  </div>
- <div class="rk-zone-pills" id="rk-cart-zone" role="group" aria-label="Delivery area">
-  <button type="button" class="rk-zone-pill" data-district="Dhaka">Inside Dhaka<small class="js-rk-zone-in"></small></button>
-  <button type="button" class="rk-zone-pill" data-district="Outside Dhaka">Outside Dhaka<small class="js-rk-zone-out"></small></button>
+ <div class="rk-zone-pills" id="rk-cart-zone" role="group" aria-label="<%= t('checkout.delivery_area_aria') %>">
+  <button type="button" class="rk-zone-pill" data-district="Dhaka"><%= t('checkout.inside_dhaka') %><small class="js-rk-zone-in"></small></button>
+  <button type="button" class="rk-zone-pill" data-district="Outside Dhaka"><%= t('checkout.outside_dhaka') %><small class="js-rk-zone-out"></small></button>
  </div>
  <p class="rk-zone-note" id="rk-cart-zone-note"></p>
 
@@ -1043,12 +1043,12 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
   <div class="rk-bonus-text">
    <div class="rk-bonus-title">সাইন আপ করলেই অ্যাকাউন্টে জমা হবে ১০০ বোনাস পয়েন্ট (৳১০০ সমমূল্যের) — পরের অর্ডারে ব্যবহার করতে পারবেন!</div>
    <div class="rk-bonus-note">এই অর্ডারে এই বোনাস কাটা হবে না</div>
-   <button type="button" class="rk-bonus-btn js-rk-signup">Sign Up</button>
+   <button type="button" class="rk-bonus-btn js-rk-signup"><%= t('header.signup_label') %></button>
   </div>
  </div>
 
  <div class="c-total-row">
- <span class="c-total-label">Total</span>
+ <span class="c-total-label"><%= t('common.total') %></span>
  <span class="c-total-val summary-total">৳0</span>
  </div>
 
@@ -1065,10 +1065,10 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
  <p class="rk-guest-note">সাইন আপ ছাড়াও (গেস্ট হিসেবে) অর্ডার করতে পারবেন</p>
 
  <div class="c-pay-pills">
- <span class="c-pay-pill">bKash</span>
- <span class="c-pay-pill">Nagad</span>
- <span class="c-pay-pill">Rocket</span>
- <span class="c-pay-pill">COD</span>
+ <span class="c-pay-pill"><%= t('cart.payment_icons_bkash') %></span>
+ <span class="c-pay-pill"><%= t('cart.payment_icons_nagad') %></span>
+ <span class="c-pay-pill"><%= t('cart.payment_icons_rocket') %></span>
+ <span class="c-pay-pill"><%= t('cart.payment_icons_cod') %></span>
  </div>
  </div>
  </div>
@@ -1087,23 +1087,23 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
   <div class="trk-modal" role="dialog" aria-labelledby="trk-title">
     <div class="trk-head">
       <div>
-        <div class="trk-title" id="trk-title"><i class="ti ti-truck-delivery"></i> Track your order</div>
-        <div class="trk-sub">Enter Order ID + phone used for the order</div>
+        <div class="trk-title" id="trk-title"><i class="ti ti-truck-delivery"></i> <%= t('track.title') %></div>
+        <div class="trk-sub"><%= t('track.sub') %></div>
       </div>
-      <button type="button" class="trk-close" id="trk-close" aria-label="Close">×</button>
+      <button type="button" class="trk-close" id="trk-close" aria-label="<%= t('common.close') %>">×</button>
     </div>
 
     <div class="trk-body">
       <form class="trk-form" id="trk-modal-form" onsubmit="return false;">
         <div class="trk-input-wrap">
           <i class="ti ti-receipt"></i>
-          <input class="trk-input" id="trk-modal-order-id" type="text" placeholder="RKS-2026-........" autocomplete="off" aria-label="Order ID">
+          <input class="trk-input" id="trk-modal-order-id" type="text" placeholder="<%= t('track.order_id_placeholder') %>" autocomplete="off" aria-label="<%= t('track.order_id') %>">
         </div>
         <div class="trk-input-wrap" style="margin-top:10px;">
           <i class="ti ti-phone"></i>
-          <input class="trk-input" id="trk-modal-phone" type="tel" placeholder="01XXXXXXXXX" autocomplete="tel" aria-label="Phone number">
+          <input class="trk-input" id="trk-modal-phone" type="tel" placeholder="<%= t('appt.phone_placeholder') %>" autocomplete="tel" aria-label="<%= t('home.gift_phone_aria') %>">
         </div>
-        <button type="button" class="trk-btn" id="trk-modal-submit"><i class="ti ti-search"></i> Track</button>
+        <button type="button" class="trk-btn" id="trk-modal-submit"><i class="ti ti-search"></i> <%= t('track.button') %></button>
       </form>
 
       <div class="trk-result" id="trk-modal-result" hidden></div>
@@ -1117,7 +1117,7 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
 <div id="page-checkout" class="rk-flow" style="display:none;">
 <div class="checkout-page rk-co">
   <div class="checkout-page-head">
-    <button type="button" class="checkout-page-back" id="checkout-back-cart" aria-label="Back to cart">
+    <button type="button" class="checkout-page-back" id="checkout-back-cart" aria-label="<%= t('cart.back_to_cart') %>">
       <i class="ti ti-arrow-left" aria-hidden="true"></i>
       <span>কার্টে ফিরে যান</span>
     </button>
@@ -1149,7 +1149,7 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
           </div>
           <div class="cm-field">
             <label class="cm-label" for="cm-phone">মোবাইল নম্বর <span class="rk-req">*</span> <small>১১ সংখ্যা</small></label>
-            <input class="cm-input" id="cm-phone" name="phone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="tel" required>
+            <input class="cm-input" id="cm-phone" name="phone" type="tel" inputmode="tel" placeholder="<%= t('appt.phone_placeholder') %>" autocomplete="tel" required>
             <small class="rk-hint">যেমন: 01712345678 — এই নম্বরে আমরা ফোন করে অর্ডার নিশ্চিত করব।</small>
             <small class="rk-err" id="cm-phone-err" hidden></small>
           </div>
@@ -1187,12 +1187,12 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
 
       <div class="cm-section cm-payment-block rk-card">
         <h2 class="rk-card-title"><span class="n">2</span>পেমেন্ট পদ্ধতি</h2>
-        <div class="cm-pay-grid-2 rk-pay-grid" id="cm-pay-grid" role="radiogroup" aria-label="Payment method">
+        <div class="cm-pay-grid-2 rk-pay-grid" id="cm-pay-grid" role="radiogroup" aria-label="<%= t('checkout.payment_aria') %>">
           <input type="hidden" name="paymethod" id="cm-paymethod-value" value="cod">
           <button type="button" class="cm-pay-tile rk-pay selected" data-method="cod" role="radio"><span class="chip cod">৳</span><span><b>ক্যাশ অন ডেলিভারি</b><small>পণ্য হাতে পেয়ে টাকা দিন</small></span></button>
-          <button type="button" class="cm-pay-tile rk-pay" data-method="bkash" role="radio"><span class="chip bk">bKash</span><span><b>বিকাশ</b><small>Send Money / Payment</small></span></button>
-          <button type="button" class="cm-pay-tile rk-pay" data-method="nagad" role="radio"><span class="chip ng">Nagad</span><span><b>নগদ</b><small>Send Money</small></span></button>
-          <button type="button" class="cm-pay-tile rk-pay" data-method="rocket" role="radio"><span class="chip rk">Rocket</span><span><b>রকেট</b><small>Send Money</small></span></button>
+          <button type="button" class="cm-pay-tile rk-pay" data-method="bkash" role="radio"><span class="chip bk"><%= t('cart.payment_icons_bkash') %></span><span><b>বিকাশ</b><small>Send Money / Payment</small></span></button>
+          <button type="button" class="cm-pay-tile rk-pay" data-method="nagad" role="radio"><span class="chip ng"><%= t('cart.payment_icons_nagad') %></span><span><b>নগদ</b><small>Send Money</small></span></button>
+          <button type="button" class="cm-pay-tile rk-pay" data-method="rocket" role="radio"><span class="chip rk"><%= t('cart.payment_icons_rocket') %></span><span><b>রকেট</b><small>Send Money</small></span></button>
         </div>
         <div class="cm-pay-instruct-box rk-pay-box" id="cm-pay-instruct-box">
           <div class="cm-pay-instruct-label">নির্দেশনা</div>
@@ -1232,11 +1232,11 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
                 <div class="savings-card savings-card--coupon" id="checkout-coupon-card">
                   <div class="savings-card-body">
                     <div class="savings-input-row">
-                      <input class="savings-input js-coupon-input" type="text" placeholder="কুপন কোড লিখুন" autocomplete="off" aria-label="Coupon code">
-                      <button type="button" class="savings-btn js-coupon-apply">Apply</button>
+                      <input class="savings-input js-coupon-input" type="text" placeholder="কুপন কোড লিখুন" autocomplete="off" aria-label="<%= t('cart.coupon_label') %>">
+                      <button type="button" class="savings-btn js-coupon-apply"><%= t('common.apply') %></button>
                     </div>
-                    <span class="savings-applied-badge js-coupon-applied-badge" hidden><i class="ti ti-check"></i> Applied</span>
-                    <button type="button" class="savings-remove js-coupon-remove" hidden><i class="ti ti-x"></i> Remove coupon</button>
+                    <span class="savings-applied-badge js-coupon-applied-badge" hidden><i class="ti ti-check"></i> <%= t('common.applied') %></span>
+                    <button type="button" class="savings-remove js-coupon-remove" hidden><i class="ti ti-x"></i> <%= t('cart.coupon_remove') %></button>
                     <p class="savings-note js-coupon-note" id="checkout-coupon-note" hidden></p>
                   </div>
                 </div>
@@ -1246,14 +1246,14 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
               <div class="savings-card-head">
                 <span class="savings-card-icon savings-card-icon--reward"><i class="ti ti-award"></i></span>
                 <div class="savings-card-titles"><strong>রিওয়ার্ড পয়েন্ট</strong><span>১ পয়েন্ট = ৳১ ছাড়</span></div>
-                <span class="savings-applied-badge savings-applied-badge--reward js-reward-applied-badge" hidden><i class="ti ti-check"></i> Applied</span>
+                <span class="savings-applied-badge savings-applied-badge--reward js-reward-applied-badge" hidden><i class="ti ti-check"></i> <%= t('common.applied') %></span>
               </div>
               <div class="savings-card-body">
                 <div class="savings-input-row">
-                  <input class="savings-input js-reward-input" type="number" min="1" step="1" placeholder="Points to use">
-                  <button type="button" class="savings-btn savings-btn--reward js-reward-apply">Apply</button>
+                  <input class="savings-input js-reward-input" type="number" min="1" step="1" placeholder="<%= t('cart.points_placeholder') %>">
+                  <button type="button" class="savings-btn savings-btn--reward js-reward-apply"><%= t('common.apply') %></button>
                 </div>
-                <button type="button" class="savings-remove js-reward-remove" hidden><i class="ti ti-x"></i> Remove points</button>
+                <button type="button" class="savings-remove js-reward-remove" hidden><i class="ti ti-x"></i> <%= t('cart.points_remove') %></button>
                 <p class="savings-note" id="checkout-reward-redeem-note" hidden></p>
               </div>
             </div>
@@ -1262,7 +1262,7 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
           <button type="button" class="btn-place-order-modal rk-cta" id="btn-place-order">
             <i class="ti ti-lock"></i> <span class="js-rk-place-label">অর্ডার কনফার্ম করুন</span>
           </button>
-          <p class="cm-secure rk-secure"><i class="ti ti-shield-check"></i> নিরাপদ চেকআউট · অর্ডার কনফার্ম করলে আপনি আমাদের <a href="/terms-and-conditions">শর্তাবলী</a> ও <a href="/privacy-policy">গোপনীয়তা নীতিতে</a> সম্মত হচ্ছেন।</p>
+          <p class="cm-secure rk-secure"><i class="ti ti-shield-check"></i> নিরাপদ চেকআউট · অর্ডার কনফার্ম করলে আপনি আমাদের <a href="<%= locals.langPrefix || '' %>/terms-and-conditions">শর্তাবলী</a> ও <a href="<%= locals.langPrefix || '' %>/privacy-policy">গোপনীয়তা নীতিতে</a> সম্মত হচ্ছেন।</p>
           <div class="rk-badges rk-badges--desktop">
             <div><span class="rk-tic"><i class="ti ti-check"></i></span>১০০% অরিজিনাল, সরাসরি জাপান থেকে আনা</div>
             <div><span class="rk-tic"><i class="ti ti-check"></i></span>পণ্য হাতে পেয়ে টাকা দিন (COD)</div>
@@ -1311,7 +1311,7 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
   <div class="rk-ty-grid">
     <div class="rk-card">
       <h2 class="rk-card-title">অর্ডারের সারসংক্ষেপ</h2>
-      <div id="success-order-summary"><p class="rk-hint">Loading order summary…</p></div>
+      <div id="success-order-summary"><p class="rk-hint"><%= t('success.summary_loading') %></p></div>
     </div>
     <div class="rk-card">
       <h2 class="rk-card-title">ডেলিভারির তথ্য</h2>
@@ -1355,9 +1355,9 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
 <div id="page-account" style="display:<%= _initialPage === 'account' ? 'block' : 'none' %>;">
 <div class="acc-wrap">
   <nav class="acc-breadcrumb">
-    <span class="link" data-page="home"><i class="ti ti-home"></i> Home</span>
+    <span class="link" data-page="home"><i class="ti ti-home"></i> <%= t('account.default_address_label') %></span>
     <i class="ti ti-chevron-right"></i>
-    <span class="current">My Account</span>
+    <span class="current"><%= t('account.title') %></span>
   </nav>
 
   <!-- Guest: modern auth card -->
@@ -1365,81 +1365,81 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
     <div class="acc-auth-shell">
       <div class="acc-auth-brand">
         <div class="acc-brand-logo">
-          <img src="/images/rakushopbd-logo-280.webp?v=14" alt="RakuShopBD" class="site-logo-img site-logo-img--account" width="280" height="72">
+          <img src="/images/rakushopbd-logo-280.webp?v=14" alt="<%= t('common.site_name') %>" class="site-logo-img site-logo-img--account" width="280" height="72">
         </div>
-        <h2 class="acc-brand-title">Shop smarter with your account</h2>
-        <p class="acc-brand-text">Track orders, save addresses, and checkout faster — all in one place.</p>
+        <h2 class="acc-brand-title"><%= t('account.hero_title') %></h2>
+        <p class="acc-brand-text"><%= t('account.hero_sub') %></p>
         <ul class="acc-brand-features">
-          <li><i class="ti ti-package"></i> Real-time order tracking</li>
-          <li><i class="ti ti-map-pin"></i> Multiple saved addresses</li>
-          <li><i class="ti ti-shield-check"></i> Secure checkout & data</li>
-          <li><i class="ti ti-truck-delivery"></i> Faster repeat purchases</li>
+          <li><i class="ti ti-package"></i> <%= t('account.perk_tracking') %></li>
+          <li><i class="ti ti-map-pin"></i> <%= t('account.perk_addresses') %></li>
+          <li><i class="ti ti-shield-check"></i> <%= t('account.perk_secure') %></li>
+          <li><i class="ti ti-truck-delivery"></i> <%= t('account.perk_repeat') %></li>
         </ul>
       </div>
       <div class="acc-auth-panel">
         <div class="acc-auth-panel-inner">
           <div class="acc-auth-header">
-            <h1 class="acc-auth-heading" id="acc-auth-heading">Welcome back</h1>
-            <p class="acc-auth-subheading" id="acc-auth-subheading">Sign in to continue shopping</p>
+            <h1 class="acc-auth-heading" id="acc-auth-heading"><%= t('auth.welcome_back') %></h1>
+            <p class="acc-auth-subheading" id="acc-auth-subheading"><%= t('auth.signin_sub') %></p>
           </div>
           <div class="acc-auth-tabs">
-            <button type="button" class="acc-auth-tab active" data-auth-tab="login"><i class="ti ti-login"></i> Sign In</button>
-            <button type="button" class="acc-auth-tab" data-auth-tab="register"><i class="ti ti-user-plus"></i> Register</button>
+            <button type="button" class="acc-auth-tab active" data-auth-tab="login"><i class="ti ti-login"></i> <%= t('auth.tab_signin') %></button>
+            <button type="button" class="acc-auth-tab" data-auth-tab="register"><i class="ti ti-user-plus"></i> <%= t('auth.tab_register') %></button>
           </div>
           <div id="acc-auth-alert"></div>
           <form class="acc-form" id="acc-login-form">
             <div class="acc-field">
-              <label class="acc-label">Email address</label>
+              <label class="acc-label"><%= t('auth.email') %></label>
               <div class="acc-input-wrap">
                 <i class="ti ti-mail"></i>
-                <input class="acc-input" type="email" name="email" placeholder="you@example.com" required>
+                <input class="acc-input" type="email" name="email" placeholder="<%= t('auth.email_placeholder') %>" required>
               </div>
             </div>
             <div class="acc-field">
-              <label class="acc-label">Password</label>
+              <label class="acc-label"><%= t('auth.password') %></label>
               <div class="acc-input-wrap acc-input-wrap--password">
                 <i class="ti ti-lock"></i>
-                <input class="acc-input" type="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
-                <button type="button" class="acc-pw-toggle" aria-label="Show password" title="Show password"><i class="ti ti-eye"></i></button>
+                <input class="acc-input" type="password" name="password" placeholder="<%= t('auth.password_placeholder') %>" required autocomplete="current-password">
+                <button type="button" class="acc-pw-toggle" aria-label="<%= t('auth.show_password') %>" title="<%= t('auth.show_password') %>"><i class="ti ti-eye"></i></button>
               </div>
             </div>
-            <button type="submit" class="acc-btn acc-btn-primary acc-btn-lg"><span>Sign In</span><i class="ti ti-arrow-right"></i></button>
+            <button type="submit" class="acc-btn acc-btn-primary acc-btn-lg"><span><%= t('auth.tab_signin') %></span><i class="ti ti-arrow-right"></i></button>
           </form>
           <form class="acc-form" id="acc-register-form" style="display:none;">
             <div class="acc-field">
-              <label class="acc-label">Full name</label>
+              <label class="acc-label"><%= t('auth.full_name') %></label>
               <div class="acc-input-wrap">
                 <i class="ti ti-user"></i>
-                <input class="acc-input" type="text" name="fullName" placeholder="Your name" required>
+                <input class="acc-input" type="text" name="fullName" placeholder="<%= t('appt.name_placeholder') %>" required>
               </div>
             </div>
             <div class="acc-field">
-              <label class="acc-label">Email address</label>
+              <label class="acc-label"><%= t('auth.email') %></label>
               <div class="acc-input-wrap">
                 <i class="ti ti-mail"></i>
-                <input class="acc-input" type="email" name="email" placeholder="you@example.com" required>
+                <input class="acc-input" type="email" name="email" placeholder="<%= t('auth.email_placeholder') %>" required>
               </div>
             </div>
             <div class="acc-field">
-              <label class="acc-label">Password</label>
+              <label class="acc-label"><%= t('auth.password') %></label>
               <div class="acc-input-wrap acc-input-wrap--password">
                 <i class="ti ti-lock"></i>
-                <input class="acc-input" type="password" name="password" placeholder="Min. 6 characters" minlength="6" required autocomplete="new-password">
-                <button type="button" class="acc-pw-toggle" aria-label="Show password" title="Show password"><i class="ti ti-eye"></i></button>
+                <input class="acc-input" type="password" name="password" placeholder="<%= t('auth.password_min_placeholder') %>" minlength="6" required autocomplete="new-password">
+                <button type="button" class="acc-pw-toggle" aria-label="<%= t('auth.show_password') %>" title="<%= t('auth.show_password') %>"><i class="ti ti-eye"></i></button>
               </div>
-              <p class="acc-field-hint">Use at least 6 characters with letters and numbers.</p>
+              <p class="acc-field-hint"><%= t('auth.password_hint') %></p>
             </div>
             <div class="acc-field">
-              <label class="acc-label">Referral code <span class="acc-label-muted">(optional)</span></label>
+              <label class="acc-label"><%= t('auth.referral_code') %> <span class="acc-label-muted"><%= t('common.optional') %></span></label>
               <div class="acc-input-wrap">
                 <i class="ti ti-users"></i>
                 <input class="acc-input" type="text" name="referralCode" placeholder="Friend's code or use invite link">
               </div>
               <p class="acc-field-hint" id="acc-referral-hint" hidden>Referral link applied — get <strong>150 points</strong> (100 signup + 50 referral bonus).</p>
             </div>
-            <button type="submit" class="acc-btn acc-btn-primary acc-btn-lg"><span>Create Account</span><i class="ti ti-arrow-right"></i></button>
+            <button type="submit" class="acc-btn acc-btn-primary acc-btn-lg"><span><%= t('auth.create_account') %></span><i class="ti ti-arrow-right"></i></button>
           </form>
-          <p class="acc-auth-footer">By continuing, you agree to our <a href="/terms-and-conditions">Terms</a> and <a href="/privacy-policy">Privacy Policy</a>.</p>
+          <p class="acc-auth-footer">By continuing, you agree to our <a href="<%= locals.langPrefix || '' %>/terms-and-conditions">Terms</a> and <a href="<%= locals.langPrefix || '' %>/privacy-policy"><%= t('nav.privacy') %></a>.</p>
         </div>
       </div>
     </div>
@@ -1453,23 +1453,23 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
           <div class="acc-avatar" id="acc-avatar">?</div>
           <span class="acc-avatar-badge"><i class="ti ti-check"></i></span>
         </div>
-        <div class="acc-user-name" id="acc-sidebar-name">Guest</div>
+        <div class="acc-user-name" id="acc-sidebar-name"><%= t('common.guest') %></div>
         <div class="acc-user-email" id="acc-sidebar-email">—</div>
-        <span class="acc-member-badge"><i class="ti ti-sparkles"></i> Member</span>
+        <span class="acc-member-badge"><i class="ti ti-sparkles"></i> <%= t('common.member') %></span>
       </div>
       <nav class="acc-nav">
-        <span class="acc-nav-label">Menu</span>
-        <button type="button" class="acc-nav-btn active" data-acc-panel="dashboard"><i class="ti ti-layout-dashboard"></i><span>Dashboard</span></button>
-        <button type="button" class="acc-nav-btn" data-acc-panel="orders"><i class="ti ti-package"></i><span>My Orders</span></button>
-        <button type="button" class="acc-nav-btn" data-acc-panel="track"><i class="ti ti-truck-delivery"></i><span>Track Order</span></button>
-        <button type="button" class="acc-nav-btn" data-acc-panel="referral"><i class="ti ti-share"></i><span>Refer &amp; Earn</span></button>
-        <button type="button" class="acc-nav-btn" data-acc-panel="review-videos"><i class="ti ti-video"></i><span>Reviews</span></button>
-        <button type="button" class="acc-nav-btn" data-acc-panel="video-contest"><i class="ti ti-award"></i><span>Video Contest</span></button>
-        <button type="button" class="acc-nav-btn" data-acc-panel="profile"><i class="ti ti-user-circle"></i><span>Profile</span></button>
-        <button type="button" class="acc-nav-btn" data-acc-panel="addresses"><i class="ti ti-map-pin"></i><span>Addresses</span></button>
-        <button type="button" class="acc-nav-btn" data-acc-panel="password"><i class="ti ti-lock"></i><span>Security</span></button>
-        <span class="acc-nav-label acc-nav-label-bottom">Account</span>
-        <button type="button" class="acc-nav-btn logout" id="acc-logout-btn"><i class="ti ti-logout"></i><span>Sign Out</span></button>
+        <span class="acc-nav-label"><%= t('dash.menu') %></span>
+        <button type="button" class="acc-nav-btn active" data-acc-panel="dashboard"><i class="ti ti-layout-dashboard"></i><span><%= t('dash.dashboard') %></span></button>
+        <button type="button" class="acc-nav-btn" data-acc-panel="orders"><i class="ti ti-package"></i><span><%= t('dash.my_orders') %></span></button>
+        <button type="button" class="acc-nav-btn" data-acc-panel="track"><i class="ti ti-truck-delivery"></i><span><%= t('footer.track_order') %></span></button>
+        <button type="button" class="acc-nav-btn" data-acc-panel="referral"><i class="ti ti-share"></i><span><%= t('dash.refer_earn') %></span></button>
+        <button type="button" class="acc-nav-btn" data-acc-panel="review-videos"><i class="ti ti-video"></i><span><%= t('product.tab_reviews') %></span></button>
+        <button type="button" class="acc-nav-btn" data-acc-panel="video-contest"><i class="ti ti-award"></i><span><%= t('dash.video_contest') %></span></button>
+        <button type="button" class="acc-nav-btn" data-acc-panel="profile"><i class="ti ti-user-circle"></i><span><%= t('dash.profile') %></span></button>
+        <button type="button" class="acc-nav-btn" data-acc-panel="addresses"><i class="ti ti-map-pin"></i><span><%= t('dash.addresses') %></span></button>
+        <button type="button" class="acc-nav-btn" data-acc-panel="password"><i class="ti ti-lock"></i><span><%= t('dash.security') %></span></button>
+        <span class="acc-nav-label acc-nav-label-bottom"><%= t('header.account') %></span>
+        <button type="button" class="acc-nav-btn logout" id="acc-logout-btn"><i class="ti ti-logout"></i><span><%= t('auth.sign_out') %></span></button>
       </nav>
     </aside>
 
@@ -1477,8 +1477,8 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
       <section class="acc-panel active" id="acc-panel-dashboard">
         <div class="acc-panel-head">
           <div>
-            <h2 class="acc-panel-title">Dashboard</h2>
-            <p class="acc-panel-sub">Welcome back, <strong id="acc-dash-name">—</strong>! Here's your shopping overview.</p>
+            <h2 class="acc-panel-title"><%= t('dash.dashboard') %></h2>
+            <p class="acc-panel-sub"><%= t('dash.welcome_back') %> <strong id="acc-dash-name">—</strong>! Here's your shopping overview.</p>
           </div>
         </div>
         <div class="acc-stats">
@@ -1486,21 +1486,21 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
             <div class="acc-stat-icon"><i class="ti ti-shopping-bag"></i></div>
             <div class="acc-stat-body">
               <div class="acc-stat-num" id="acc-stat-orders">0</div>
-              <div class="acc-stat-label">Total Orders</div>
+              <div class="acc-stat-label"><%= t('dash.total_orders') %></div>
             </div>
           </div>
           <div class="acc-stat-card acc-stat-pending">
             <div class="acc-stat-icon"><i class="ti ti-clock"></i></div>
             <div class="acc-stat-body">
               <div class="acc-stat-num" id="acc-stat-pending">0</div>
-              <div class="acc-stat-label">In Progress</div>
+              <div class="acc-stat-label"><%= t('dash.in_progress') %></div>
             </div>
           </div>
           <div class="acc-stat-card acc-stat-delivered">
             <div class="acc-stat-icon"><i class="ti ti-circle-check"></i></div>
             <div class="acc-stat-body">
               <div class="acc-stat-num" id="acc-stat-delivered">0</div>
-              <div class="acc-stat-label">Delivered</div>
+              <div class="acc-stat-label"><%= t('order.status_delivered') %></div>
             </div>
           </div>
           <div class="acc-stat-card acc-stat-rewards">
@@ -1515,25 +1515,25 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
           <button type="button" class="acc-quick-card acc-quick-card--contest" data-goto-panel="video-contest">
             <span class="acc-quick-icon"><i class="ti ti-award"></i></span>
             <span class="acc-quick-text">
-              <strong>Video Contest</strong>
+              <strong><%= t('dash.video_contest') %></strong>
               <small>Review video submit korun — win up to ৳2,000</small>
             </span>
-            <span class="acc-quick-badge">Hot</span>
+            <span class="acc-quick-badge"><%= t('dash.promo_hot') %></span>
             <i class="ti ti-chevron-right acc-quick-arrow"></i>
           </button>
           <button type="button" class="acc-quick-card" data-goto-panel="referral">
             <span class="acc-quick-icon"><i class="ti ti-share"></i></span>
             <span class="acc-quick-text">
-              <strong>Refer &amp; Earn</strong>
-              <small>Share your link — friends get 50 pts, you get 50</small>
+              <strong><%= t('dash.refer_earn') %></strong>
+              <small><%= t('dash.promo_refer') %></small>
             </span>
             <i class="ti ti-chevron-right acc-quick-arrow"></i>
           </button>
         </div>
         <div class="acc-section-card">
           <div class="acc-section-head">
-            <h3 class="acc-section-title">Recent Orders</h3>
-            <button type="button" class="acc-link-btn" data-goto-panel="orders">View all <i class="ti ti-arrow-right"></i></button>
+            <h3 class="acc-section-title"><%= t('dash.recent_orders') %></h3>
+            <button type="button" class="acc-link-btn" data-goto-panel="orders"><%= t('common.view_all_lower') %> <i class="ti ti-arrow-right"></i></button>
           </div>
           <div id="acc-recent-orders"></div>
         </div>
@@ -1542,31 +1542,31 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
       <section class="acc-panel" id="acc-panel-track">
         <div class="acc-panel-head">
           <div>
-            <h2 class="acc-panel-title">Track Order</h2>
-            <p class="acc-panel-sub">Enter your Order ID and order phone to view status (logged-in orders from My Orders work without re-entering phone).</p>
+            <h2 class="acc-panel-title"><%= t('footer.track_order') %></h2>
+            <p class="acc-panel-sub"><%= t('track.account_hint') %></p>
           </div>
         </div>
         <div class="acc-section-card acc-trk-card">
           <form class="acc-trk-form" id="acc-track-form">
             <div class="acc-field" style="margin-bottom:0;flex:1;min-width:200px;">
-              <label class="acc-label" for="acc-track-order-id">Order ID</label>
+              <label class="acc-label" for="acc-track-order-id"><%= t('track.order_id') %></label>
               <div class="acc-input-wrap">
                 <i class="ti ti-package"></i>
-                <input class="acc-input" type="text" id="acc-track-order-id" placeholder="RKS-2026-xxxxxxxx" autocomplete="off" required>
+                <input class="acc-input" type="text" id="acc-track-order-id" placeholder="<%= t('dash.track_order_id_placeholder') %>" autocomplete="off" required>
               </div>
             </div>
             <div class="acc-field" style="margin-bottom:0;flex:1;min-width:160px;">
-              <label class="acc-label" for="acc-track-phone">Phone</label>
+              <label class="acc-label" for="acc-track-phone"><%= t('auth.phone') %></label>
               <div class="acc-input-wrap">
                 <i class="ti ti-phone"></i>
-                <input class="acc-input" type="tel" id="acc-track-phone" placeholder="01XXXXXXXXX" autocomplete="tel">
+                <input class="acc-input" type="tel" id="acc-track-phone" placeholder="<%= t('appt.phone_placeholder') %>" autocomplete="tel">
               </div>
             </div>
             <button type="submit" class="acc-btn acc-btn-primary acc-trk-submit" id="acc-track-submit">
-              <i class="ti ti-search"></i> Track
+              <i class="ti ti-search"></i> <%= t('track.button') %>
             </button>
           </form>
-          <p class="acc-trk-hint"><i class="ti ti-info-circle"></i> Use the phone number from the order. From My Orders, Track works with your login.</p>
+          <p class="acc-trk-hint"><i class="ti ti-info-circle"></i> <%= t('track.account_hint_2') %></p>
           <div id="acc-track-result" class="acc-trk-result" hidden></div>
         </div>
       </section>
@@ -1574,8 +1574,8 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
       <section class="acc-panel" id="acc-panel-orders">
         <div class="acc-panel-head">
           <div>
-            <h2 class="acc-panel-title">My Orders</h2>
-            <p class="acc-panel-sub">Track and manage all your purchases.</p>
+            <h2 class="acc-panel-title"><%= t('dash.my_orders') %></h2>
+            <p class="acc-panel-sub"><%= t('dash.orders_sub') %></p>
           </div>
         </div>
         <div id="acc-orders-list"></div>
@@ -1584,8 +1584,8 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
       <section class="acc-panel" id="acc-panel-referral">
         <div class="acc-panel-head">
           <div>
-            <h2 class="acc-panel-title">Refer &amp; Earn</h2>
-            <p class="acc-panel-sub">Share your link. When a friend registers, you earn points and they get a signup bonus.</p>
+            <h2 class="acc-panel-title"><%= t('dash.refer_earn') %></h2>
+            <p class="acc-panel-sub"><%= t('referral.sub') %></p>
           </div>
         </div>
         <div class="acc-referral-stats acc-stats" style="margin-bottom:20px;">
@@ -1593,21 +1593,21 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
             <div class="acc-stat-icon"><i class="ti ti-users"></i></div>
             <div class="acc-stat-body">
               <div class="acc-stat-num" id="acc-ref-count">0</div>
-              <div class="acc-stat-label">Friends joined</div>
+              <div class="acc-stat-label"><%= t('referral.friends_joined') %></div>
             </div>
           </div>
           <div class="acc-stat-card acc-stat-delivered">
             <div class="acc-stat-icon"><i class="ti ti-gift"></i></div>
             <div class="acc-stat-body">
               <div class="acc-stat-num" id="acc-ref-you-earn">50</div>
-              <div class="acc-stat-label">You earn (per friend)</div>
+              <div class="acc-stat-label"><%= t('referral.you_earn') %></div>
             </div>
           </div>
           <div class="acc-stat-card acc-stat-pending">
             <div class="acc-stat-icon"><i class="ti ti-sparkles"></i></div>
             <div class="acc-stat-body">
               <div class="acc-stat-num" id="acc-ref-friend-earn">150</div>
-              <div class="acc-stat-label">Friend gets on signup</div>
+              <div class="acc-stat-label"><%= t('referral.friend_gets') %></div>
             </div>
           </div>
         </div>
@@ -1615,48 +1615,48 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
           <div class="acc-referral-card-head">
             <div class="acc-referral-card-icon" aria-hidden="true"><i class="ti ti-link"></i></div>
             <div>
-              <h3 class="acc-section-title">Your referral link</h3>
-              <p class="acc-referral-desc">Copy &amp; share — friends should open this link before registering.</p>
+              <h3 class="acc-section-title"><%= t('referral.link_aria') %></h3>
+              <p class="acc-referral-desc"><%= t('referral.copy_hint') %></p>
             </div>
           </div>
 
           <div class="acc-ref-field">
-            <span class="acc-ref-field-label">Invite link</span>
+            <span class="acc-ref-field-label"><%= t('referral.invite_link') %></span>
             <div class="acc-ref-field-box">
               <span class="acc-ref-field-icon" aria-hidden="true"><i class="ti ti-world"></i></span>
-              <input class="acc-ref-field-input" type="text" id="acc-ref-link" readonly aria-label="Your referral link">
-              <button type="button" class="acc-ref-copy-btn" id="acc-ref-copy-link"><i class="ti ti-copy"></i><span>Copy</span></button>
+              <input class="acc-ref-field-input" type="text" id="acc-ref-link" readonly aria-label="<%= t('referral.link_aria') %>">
+              <button type="button" class="acc-ref-copy-btn" id="acc-ref-copy-link"><i class="ti ti-copy"></i><span><%= t('common.copy') %></span></button>
             </div>
           </div>
 
           <div class="acc-ref-field">
-            <span class="acc-ref-field-label">Referral code</span>
+            <span class="acc-ref-field-label"><%= t('auth.referral_code') %></span>
             <div class="acc-ref-code-row">
               <div class="acc-ref-code-chip">
                 <span class="acc-ref-code-icon" aria-hidden="true"><i class="ti ti-tag"></i></span>
-                <input class="acc-ref-code-input" type="text" id="acc-ref-code" readonly aria-label="Your referral code">
+                <input class="acc-ref-code-input" type="text" id="acc-ref-code" readonly aria-label="<%= t('referral.code_aria') %>">
               </div>
-              <button type="button" class="acc-ref-copy-btn acc-ref-copy-btn--ghost" id="acc-ref-copy-code"><i class="ti ti-copy"></i><span>Copy code</span></button>
+              <button type="button" class="acc-ref-copy-btn acc-ref-copy-btn--ghost" id="acc-ref-copy-code"><i class="ti ti-copy"></i><span><%= t('common.copy_code') %></span></button>
             </div>
           </div>
 
           <div class="acc-ref-share">
-            <span class="acc-ref-share-label">Quick share</span>
+            <span class="acc-ref-share-label"><%= t('referral.quick_share') %></span>
             <div class="acc-ref-share-btns">
               <a class="acc-ref-share-btn acc-ref-share-btn--wa" id="acc-ref-share-wa" href="#" target="_blank" rel="noopener noreferrer">
-                <i class="ti ti-brand-whatsapp" aria-hidden="true"></i> WhatsApp
+                <i class="ti ti-brand-whatsapp" aria-hidden="true"></i> <%= t('footer.whatsapp') %>
               </a>
               <a class="acc-ref-share-btn acc-ref-share-btn--fb" id="acc-ref-share-fb" href="#" target="_blank" rel="noopener noreferrer">
-                <i class="ti ti-brand-facebook" aria-hidden="true"></i> Facebook
+                <i class="ti ti-brand-facebook" aria-hidden="true"></i> <%= t('footer.facebook') %>
               </a>
             </div>
           </div>
         </div>
         <div class="acc-section-card" style="margin-top:16px;">
-          <h3 class="acc-section-title">How it works</h3>
+          <h3 class="acc-section-title"><%= t('appt.how_title') %></h3>
           <ol class="acc-referral-steps">
-            <li>Share your unique link with friends.</li>
-            <li>They create an account using your link (or enter your code).</li>
+            <li><%= t('referral.how1') %></li>
+            <li><%= t('referral.how2') %></li>
             <li>They receive <strong id="acc-ref-step-friend">150</strong> points — <span id="acc-ref-step-breakdown">100 registration + 50 referral bonus</span>.</li>
             <li>You receive <strong id="acc-ref-step-you">50</strong> points for each successful referral.</li>
           </ol>
@@ -1667,13 +1667,13 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
       <section class="acc-panel" id="acc-panel-review-videos">
         <div class="acc-panel-head">
           <div>
-            <h2 class="acc-panel-title">Product Reviews</h2>
+            <h2 class="acc-panel-title"><%= t('acc_reviews.title') %></h2>
             <p class="acc-panel-sub">After your order is delivered, share a video or photo review. Video reviews earn <strong id="acc-rv-points-label">100</strong> reward points when admin approves them.</p>
           </div>
         </div>
         <div class="acc-rv-tabs" role="tablist">
-          <button type="button" class="acc-rv-tab is-active" data-rv-tab="video" role="tab" aria-selected="true"><i class="ti ti-video"></i> Video review</button>
-          <button type="button" class="acc-rv-tab" data-rv-tab="photo" role="tab" aria-selected="false"><i class="ti ti-photo"></i> Photo review</button>
+          <button type="button" class="acc-rv-tab is-active" data-rv-tab="video" role="tab" aria-selected="true"><i class="ti ti-video"></i> <%= t('acc_reviews.tab_video') %></button>
+          <button type="button" class="acc-rv-tab" data-rv-tab="photo" role="tab" aria-selected="false"><i class="ti ti-photo"></i> <%= t('acc_reviews.tab_photo') %></button>
         </div>
         <div class="acc-rv-pane" data-rv-pane="video">
         <div id="acc-rv-alert"></div>
@@ -1681,7 +1681,7 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
           <div class="acc-rv-upload-head">
             <div class="acc-rv-upload-icon" aria-hidden="true"><i class="ti ti-video"></i></div>
             <div>
-              <h3 class="acc-section-title">Upload review video</h3>
+              <h3 class="acc-section-title"><%= t('acc_reviews.upload_video') %></h3>
               <p class="acc-rv-hint">Delivered product select korun, short honest review video upload korun (max 1 GB) — approve hole reward points paben.</p>
             </div>
           </div>
@@ -1689,29 +1689,29 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
             <div class="acc-field acc-vc-product-field">
               <label class="acc-label" for="acc-rv-product">
                 <i class="ti ti-package" aria-hidden="true"></i>
-                Delivered product *
+                <%= t('acc_reviews.delivered_product') %>
               </label>
               <div class="acc-vc-select" id="acc-rv-select-wrap">
                 <span class="acc-vc-select-icon" aria-hidden="true"><i class="ti ti-shopping-bag"></i></span>
                 <select class="acc-vc-select-input" id="acc-rv-product" name="productKey" required>
-                  <option value="">Loading eligible products…</option>
+                  <option value=""><%= t('acc_reviews.loading_eligible') %></option>
                 </select>
                 <span class="acc-vc-select-chevron" aria-hidden="true"><i class="ti ti-chevron-down"></i></span>
               </div>
-              <p class="acc-vc-select-hint">Only delivered orders show here.</p>
+              <p class="acc-vc-select-hint"><%= t('acc_reviews.only_delivered') %></p>
             </div>
             <div class="acc-field">
-              <label class="acc-label" for="acc-rv-video">Review video file *</label>
+              <label class="acc-label" for="acc-rv-video"><%= t('acc_reviews.video_file') %></label>
               <label class="acc-rv-drop" for="acc-rv-video">
                 <input class="acc-rv-drop-input" type="file" id="acc-rv-video" name="video" accept="video/mp4,video/webm,video/quicktime,video/*" required>
                 <span class="acc-rv-drop-icon" aria-hidden="true"><i class="ti ti-upload"></i></span>
-                <span class="acc-rv-drop-title" id="acc-rv-file-label">Tap to choose video</span>
-                <span class="acc-rv-drop-sub">MP4, WebM or MOV · Max 1 GB</span>
+                <span class="acc-rv-drop-title" id="acc-rv-file-label"><%= t('acc_reviews.tap_video') %></span>
+                <span class="acc-rv-drop-sub"><%= t('acc_reviews.video_hint') %></span>
               </label>
             </div>
             <div class="acc-rv-progress" id="acc-rv-progress" hidden aria-live="polite">
               <div class="acc-rv-progress-head">
-                <span class="acc-rv-progress-label" id="acc-rv-progress-label">Uploading video…</span>
+                <span class="acc-rv-progress-label" id="acc-rv-progress-label"><%= t('acc_reviews.uploading_video') %></span>
                 <span class="acc-rv-progress-pct" id="acc-rv-progress-pct">0%</span>
               </div>
               <div class="acc-rv-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="acc-rv-progress-track">
@@ -1719,12 +1719,12 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
               </div>
               <small class="acc-rv-progress-size" id="acc-rv-progress-size"></small>
             </div>
-            <button type="submit" class="acc-btn acc-btn-primary acc-rv-submit" id="acc-rv-submit"><i class="ti ti-send"></i> Submit for review</button>
+            <button type="submit" class="acc-btn acc-btn-primary acc-rv-submit" id="acc-rv-submit"><i class="ti ti-send"></i> <%= t('acc_reviews.submit_review') %></button>
           </form>
         </div>
         <div class="acc-section-card" style="margin-top:16px;">
-          <h3 class="acc-section-title">Your submissions</h3>
-          <div id="acc-rv-list"><div class="acc-empty"><i class="ti ti-video"></i>No review videos yet.</div></div>
+          <h3 class="acc-section-title"><%= t('acc_reviews.your_submissions') %></h3>
+          <div id="acc-rv-list"><div class="acc-empty"><i class="ti ti-video"></i><%= t('acc_reviews.no_videos') %></div></div>
         </div>
         </div>
         <div class="acc-rv-pane" data-rv-pane="photo" hidden>
@@ -1733,7 +1733,7 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
             <div class="acc-rv-upload-head">
               <div class="acc-rv-upload-icon" aria-hidden="true"><i class="ti ti-photo"></i></div>
               <div>
-                <h3 class="acc-section-title">Add photo review</h3>
+                <h3 class="acc-section-title"><%= t('acc_reviews.add_photo_review') %></h3>
                 <p class="acc-rv-hint">Delivered product select korun, rating din, short review likhun ar product er photo add korun — approve hole product page e dekhabe.</p>
               </div>
             </div>
@@ -1741,53 +1741,53 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
               <div class="acc-field acc-vc-product-field">
                 <label class="acc-label" for="acc-pr-product">
                   <i class="ti ti-package" aria-hidden="true"></i>
-                  Delivered product *
+                  <%= t('acc_reviews.delivered_product') %>
                 </label>
                 <div class="acc-vc-select" id="acc-pr-select-wrap">
                   <span class="acc-vc-select-icon" aria-hidden="true"><i class="ti ti-shopping-bag"></i></span>
                   <select class="acc-vc-select-input" id="acc-pr-product" required>
-                    <option value="">Loading eligible products…</option>
+                    <option value=""><%= t('acc_reviews.loading_eligible') %></option>
                   </select>
                   <span class="acc-vc-select-chevron" aria-hidden="true"><i class="ti ti-chevron-down"></i></span>
                 </div>
               </div>
               <div class="acc-field">
-                <span class="acc-label"><i class="ti ti-star" aria-hidden="true" style="color:#f59e0b;"></i> Rating *</span>
-                <div class="acc-pr-stars" id="acc-pr-stars" role="radiogroup" aria-label="Rating">
-                  <button type="button" data-star="1" aria-label="1 star"><i class="ti ti-star-filled"></i></button>
-                  <button type="button" data-star="2" aria-label="2 stars"><i class="ti ti-star-filled"></i></button>
-                  <button type="button" data-star="3" aria-label="3 stars"><i class="ti ti-star-filled"></i></button>
-                  <button type="button" data-star="4" aria-label="4 stars"><i class="ti ti-star-filled"></i></button>
-                  <button type="button" data-star="5" aria-label="5 stars"><i class="ti ti-star-filled"></i></button>
+                <span class="acc-label"><i class="ti ti-star" aria-hidden="true" style="color:#f59e0b;"></i> <%= t('acc_reviews.rating') %></span>
+                <div class="acc-pr-stars" id="acc-pr-stars" role="radiogroup" aria-label="<%= t('acc_reviews.rating_aria') %>">
+                  <button type="button" data-star="1" aria-label="<%= t('product.star_1') %>"><i class="ti ti-star-filled"></i></button>
+                  <button type="button" data-star="2" aria-label="<%= t('product.star_2') %>"><i class="ti ti-star-filled"></i></button>
+                  <button type="button" data-star="3" aria-label="<%= t('product.star_3') %>"><i class="ti ti-star-filled"></i></button>
+                  <button type="button" data-star="4" aria-label="<%= t('product.star_4') %>"><i class="ti ti-star-filled"></i></button>
+                  <button type="button" data-star="5" aria-label="<%= t('product.star_5') %>"><i class="ti ti-star-filled"></i></button>
                 </div>
               </div>
               <div class="acc-field">
-                <label class="acc-label" for="acc-pr-comment">Your review</label>
-                <textarea class="acc-pr-comment-input" id="acc-pr-comment" rows="3" maxlength="2000" placeholder="How was the product?"></textarea>
+                <label class="acc-label" for="acc-pr-comment"><%= t('product.your_review') %></label>
+                <textarea class="acc-pr-comment-input" id="acc-pr-comment" rows="3" maxlength="2000" placeholder="<%= t('acc_reviews.review_placeholder') %>"></textarea>
               </div>
               <div class="acc-field">
-                <label class="acc-label" for="acc-pr-image">Product photo *</label>
+                <label class="acc-label" for="acc-pr-image"><%= t('acc_reviews.product_photo') %></label>
                 <label class="acc-rv-drop acc-pr-drop" for="acc-pr-image">
                   <input class="acc-rv-drop-input" type="file" id="acc-pr-image" accept="image/*" required>
                   <span class="acc-rv-drop-icon" aria-hidden="true"><i class="ti ti-photo"></i></span>
-                  <span class="acc-rv-drop-title" id="acc-pr-file-label">Tap to choose photo</span>
-                  <span class="acc-rv-drop-sub">JPG, PNG or WebP · Max 5 MB</span>
+                  <span class="acc-rv-drop-title" id="acc-pr-file-label"><%= t('acc_reviews.tap_photo') %></span>
+                  <span class="acc-rv-drop-sub"><%= t('acc_reviews.photo_hint') %></span>
                 </label>
-                <div class="acc-pr-preview" id="acc-pr-preview" hidden><img alt="Selected photo preview"></div>
+                <div class="acc-pr-preview" id="acc-pr-preview" hidden><img alt="<%= t('acc_reviews.photo_preview_alt') %>"></div>
               </div>
               <div class="acc-rv-progress" id="acc-pr-progress" hidden aria-live="polite">
                 <div class="acc-rv-progress-head">
-                  <span class="acc-rv-progress-label" id="acc-pr-progress-label">Uploading photo…</span>
+                  <span class="acc-rv-progress-label" id="acc-pr-progress-label"><%= t('acc_reviews.uploading_photo') %></span>
                   <span class="acc-rv-progress-pct" id="acc-pr-progress-pct">0%</span>
                 </div>
                 <div class="acc-rv-progress-track"><div class="acc-rv-progress-bar" id="acc-pr-progress-bar"></div></div>
               </div>
-              <button type="submit" class="acc-btn acc-btn-primary acc-rv-submit" id="acc-pr-submit"><i class="ti ti-send"></i> Submit photo review</button>
+              <button type="submit" class="acc-btn acc-btn-primary acc-rv-submit" id="acc-pr-submit"><i class="ti ti-send"></i> <%= t('acc_reviews.submit_photo') %></button>
             </form>
           </div>
           <div class="acc-section-card" style="margin-top:16px;">
-            <h3 class="acc-section-title">Your photo reviews</h3>
-            <div id="acc-pr-list"><div class="acc-empty"><i class="ti ti-photo"></i>No photo reviews yet.</div></div>
+            <h3 class="acc-section-title"><%= t('acc_reviews.your_photo_reviews') %></h3>
+            <div id="acc-pr-list"><div class="acc-empty"><i class="ti ti-photo"></i><%= t('acc_reviews.no_photo_reviews') %></div></div>
           </div>
         </div>
       </section>
@@ -1797,21 +1797,21 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
         <div class="acc-contest-hero" id="acc-contest-banner">
           <div class="acc-contest-hero-bg" aria-hidden="true"></div>
           <div class="acc-contest-hero-main">
-            <span class="acc-contest-kicker"><i class="ti ti-gift" aria-hidden="true"></i> Ongoing contest</span>
-            <h2 class="acc-contest-title">Review Video Contest</h2>
+            <span class="acc-contest-kicker"><i class="ti ti-gift" aria-hidden="true"></i> <%= t('contest.ongoing') %></span>
+            <h2 class="acc-contest-title"><%= t('contest.title') %></h2>
             <p class="acc-contest-lead">Apnar delivered product diye ekta honest review video banan ar submit korun. Selected winners pabe cash bonus — plus approved videos earn reward points.</p>
             <div class="acc-contest-meta">
               <div class="acc-contest-prize-chip">
-                <span class="acc-contest-prize-label">Win up to</span>
+                <span class="acc-contest-prize-label"><%= t('contest.win_up_to') %></span>
                 <strong class="acc-contest-prize-value">৳2,000</strong>
               </div>
               <div class="acc-contest-points-chip">
-                <span class="acc-contest-prize-label">Also earn</span>
-                <strong class="acc-contest-prize-value acc-contest-prize-value--points"><span id="acc-vc-points-label">100</span> pts</strong>
+                <span class="acc-contest-prize-label"><%= t('contest.also_earn') %></span>
+                <strong class="acc-contest-prize-value acc-contest-prize-value--points"><span id="acc-vc-points-label">100</span> <%= t('common.points_short') %></strong>
               </div>
             </div>
           </div>
-          <ol class="acc-contest-steps" aria-label="How to join">
+          <ol class="acc-contest-steps" aria-label="<%= t('referral.how_aria') %>">
             <li class="acc-contest-step">
               <span class="acc-contest-step-num">1</span>
               <span class="acc-contest-step-text"><b>Select</b> delivered product</span>
@@ -1822,7 +1822,7 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
             </li>
             <li class="acc-contest-step">
               <span class="acc-contest-step-num">3</span>
-              <span class="acc-contest-step-text"><b>Submit</b> — we review &amp; reward</span>
+              <span class="acc-contest-step-text"><b><%= t('common.submit') %></b> — we review &amp; reward</span>
             </li>
           </ol>
         </div>
@@ -1832,7 +1832,7 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
           <div class="acc-rv-upload-head">
             <div class="acc-rv-upload-icon" aria-hidden="true"><i class="ti ti-video"></i></div>
             <div>
-              <h3 class="acc-section-title">Submit your contest video</h3>
+              <h3 class="acc-section-title"><%= t('contest.submit_title') %></h3>
               <p class="acc-rv-hint">Delivered product select korun, then upload a short honest review (max 1 GB).</p>
             </div>
           </div>
@@ -1840,29 +1840,29 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
             <div class="acc-field acc-vc-product-field">
               <label class="acc-label" for="acc-vc-product">
                 <i class="ti ti-package" aria-hidden="true"></i>
-                Delivered product *
+                <%= t('acc_reviews.delivered_product') %>
               </label>
               <div class="acc-vc-select" id="acc-vc-select-wrap">
                 <span class="acc-vc-select-icon" aria-hidden="true"><i class="ti ti-shopping-bag"></i></span>
                 <select class="acc-vc-select-input" id="acc-vc-product" name="productKey" required>
-                  <option value="">Loading eligible products…</option>
+                  <option value=""><%= t('acc_reviews.loading_eligible') %></option>
                 </select>
                 <span class="acc-vc-select-chevron" aria-hidden="true"><i class="ti ti-chevron-down"></i></span>
               </div>
-              <p class="acc-vc-select-hint">Only delivered orders show here — pick the product for your contest video.</p>
+              <p class="acc-vc-select-hint"><%= t('contest.only_delivered') %></p>
             </div>
             <div class="acc-field">
-              <label class="acc-label" for="acc-vc-video">Review video file *</label>
+              <label class="acc-label" for="acc-vc-video"><%= t('acc_reviews.video_file') %></label>
               <label class="acc-rv-drop" for="acc-vc-video">
                 <input class="acc-rv-drop-input" type="file" id="acc-vc-video" name="video" accept="video/mp4,video/webm,video/quicktime,video/*" required>
                 <span class="acc-rv-drop-icon" aria-hidden="true"><i class="ti ti-upload"></i></span>
-                <span class="acc-rv-drop-title" id="acc-vc-file-label">Tap to choose video</span>
-                <span class="acc-rv-drop-sub">MP4, WebM or MOV · Max 1 GB</span>
+                <span class="acc-rv-drop-title" id="acc-vc-file-label"><%= t('acc_reviews.tap_video') %></span>
+                <span class="acc-rv-drop-sub"><%= t('acc_reviews.video_hint') %></span>
               </label>
             </div>
             <div class="acc-rv-progress" id="acc-vc-progress" hidden aria-live="polite">
               <div class="acc-rv-progress-head">
-                <span class="acc-rv-progress-label" id="acc-vc-progress-label">Uploading video…</span>
+                <span class="acc-rv-progress-label" id="acc-vc-progress-label"><%= t('acc_reviews.uploading_video') %></span>
                 <span class="acc-rv-progress-pct" id="acc-vc-progress-pct">0%</span>
               </div>
               <div class="acc-rv-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="acc-vc-progress-track">
@@ -1870,20 +1870,20 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
               </div>
               <small class="acc-rv-progress-size" id="acc-vc-progress-size"></small>
             </div>
-            <button type="submit" class="acc-btn acc-btn-primary acc-rv-submit" id="acc-vc-submit"><i class="ti ti-send"></i> Submit to contest</button>
+            <button type="submit" class="acc-btn acc-btn-primary acc-rv-submit" id="acc-vc-submit"><i class="ti ti-send"></i> <%= t('contest.submit') %></button>
           </form>
         </div>
         <div class="acc-section-card acc-rv-list-card">
-          <h3 class="acc-section-title">Your contest submissions</h3>
-          <div id="acc-vc-list"><div class="acc-empty"><i class="ti ti-video"></i>No contest videos yet. Submit your first review video above.</div></div>
+          <h3 class="acc-section-title"><%= t('contest.your_submissions') %></h3>
+          <div id="acc-vc-list"><div class="acc-empty"><i class="ti ti-video"></i><%= t('contest.none') %></div></div>
         </div>
       </section>
 
       <section class="acc-panel" id="acc-panel-profile">
         <div class="acc-panel-head">
           <div>
-            <h2 class="acc-panel-title">Profile</h2>
-            <p class="acc-panel-sub">Update your personal information.</p>
+            <h2 class="acc-panel-title"><%= t('dash.profile') %></h2>
+            <p class="acc-panel-sub"><%= t('profile.sub') %></p>
           </div>
         </div>
         <div id="acc-profile-alert"></div>
@@ -1891,19 +1891,19 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
           <form class="acc-form" id="acc-profile-form">
             <div class="acc-field-row">
               <div class="acc-field">
-                <label class="acc-label">Full name</label>
+                <label class="acc-label"><%= t('auth.full_name') %></label>
                 <div class="acc-input-wrap"><i class="ti ti-user"></i><input class="acc-input" type="text" name="fullName" required></div>
               </div>
               <div class="acc-field">
-                <label class="acc-label">Phone</label>
+                <label class="acc-label"><%= t('auth.phone') %></label>
                 <div class="acc-input-wrap"><i class="ti ti-phone"></i><input class="acc-input" type="tel" name="phone" required></div>
               </div>
             </div>
             <div class="acc-field">
-              <label class="acc-label">Email <span class="acc-label-muted">(cannot change)</span></label>
+              <label class="acc-label"><%= t('profile.email') %> <span class="acc-label-muted"><%= t('profile.email_locked') %></span></label>
               <div class="acc-input-wrap acc-input-disabled"><i class="ti ti-mail"></i><input class="acc-input" type="email" name="email" disabled></div>
             </div>
-            <button type="submit" class="acc-btn acc-btn-primary"><i class="ti ti-device-floppy"></i> Save Changes</button>
+            <button type="submit" class="acc-btn acc-btn-primary"><i class="ti ti-device-floppy"></i> <%= t('profile.save') %></button>
           </form>
         </div>
       </section>
@@ -1911,58 +1911,58 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
       <section class="acc-panel" id="acc-panel-addresses">
         <div class="acc-panel-head">
           <div>
-            <h2 class="acc-panel-title">Addresses</h2>
-            <p class="acc-panel-sub">Save delivery addresses for faster checkout.</p>
+            <h2 class="acc-panel-title"><%= t('dash.addresses') %></h2>
+            <p class="acc-panel-sub"><%= t('address.sub') %></p>
           </div>
         </div>
         <div id="acc-addresses-list"></div>
         <div class="acc-section-card acc-form-card" style="margin-top:20px;">
-          <h3 class="acc-section-title" style="margin-bottom:16px;"><i class="ti ti-map-pin-plus" style="color:var(--primary);"></i> Add new address</h3>
+          <h3 class="acc-section-title" style="margin-bottom:16px;"><i class="ti ti-map-pin-plus" style="color:var(--primary);"></i> <%= t('address.add_new') %></h3>
           <div id="acc-address-alert"></div>
           <form class="acc-form" id="acc-address-form">
             <div class="acc-field-row acc-field-row-3">
               <div class="acc-field">
-                <label class="acc-label">Label</label>
+                <label class="acc-label"><%= t('address.label') %></label>
                 <div class="acc-input-wrap"><i class="ti ti-tag"></i>
-                  <select class="acc-input" name="label"><option>Home</option><option>Office</option><option>Other</option></select>
+                  <select class="acc-input" name="label"><option><%= t('account.default_address_label') %></option><option><%= t('address.office') %></option><option><%= t('address.other') %></option></select>
                 </div>
               </div>
               <div class="acc-field">
-                <label class="acc-label">District</label>
+                <label class="acc-label"><%= t('address.district') %></label>
                 <div class="acc-input-wrap"><i class="ti ti-map"></i>
                   <select class="acc-input" name="district" required>
-                    <option value="">Select district</option>
-                    <option>Dhaka</option><option>Chittagong</option><option>Sylhet</option>
-                    <option>Rajshahi</option><option>Khulna</option><option>Barishal</option>
-                    <option>Rangpur</option><option>Mymensingh</option>
+                    <option value=""><%= t('address.select_district') %></option>
+                    <option><%= t('address.dhaka') %></option><option><%= t('address.chittagong') %></option><option><%= t('address.sylhet') %></option>
+                    <option><%= t('address.rajshahi') %></option><option><%= t('address.khulna') %></option><option><%= t('address.barishal') %></option>
+                    <option><%= t('address.rangpur') %></option><option><%= t('address.mymensingh') %></option>
                   </select>
                 </div>
               </div>
               <div class="acc-field">
-                <label class="acc-label">Postal code</label>
-                <div class="acc-input-wrap"><i class="ti ti-mailbox"></i><input class="acc-input" type="text" name="postalCode" placeholder="1200"></div>
+                <label class="acc-label"><%= t('address.postal_code') %></label>
+                <div class="acc-input-wrap"><i class="ti ti-mailbox"></i><input class="acc-input" type="text" name="postalCode" placeholder="<%= t('address.postal_placeholder') %>"></div>
               </div>
             </div>
             <div class="acc-field-row">
               <div class="acc-field">
-                <label class="acc-label">Full name</label>
+                <label class="acc-label"><%= t('auth.full_name') %></label>
                 <div class="acc-input-wrap"><i class="ti ti-user"></i><input class="acc-input" type="text" name="fullName" required></div>
               </div>
               <div class="acc-field">
-                <label class="acc-label">Phone</label>
+                <label class="acc-label"><%= t('auth.phone') %></label>
                 <div class="acc-input-wrap"><i class="ti ti-phone"></i><input class="acc-input" type="tel" name="phone" required></div>
               </div>
             </div>
             <div class="acc-field">
-              <label class="acc-label">Thana / Upazila</label>
-              <div class="acc-input-wrap"><i class="ti ti-building-community"></i><input class="acc-input" type="text" name="thana" placeholder="Area name"></div>
+              <label class="acc-label"><%= t('address.thana') %></label>
+              <div class="acc-input-wrap"><i class="ti ti-building-community"></i><input class="acc-input" type="text" name="thana" placeholder="<%= t('address.area_placeholder') %>"></div>
             </div>
             <div class="acc-field">
-              <label class="acc-label">Full address</label>
-              <div class="acc-input-wrap acc-textarea-wrap"><i class="ti ti-home"></i><textarea class="acc-input" name="addressLine" rows="2" placeholder="House, road, area..." required></textarea></div>
+              <label class="acc-label"><%= t('address.full_address') %></label>
+              <div class="acc-input-wrap acc-textarea-wrap"><i class="ti ti-home"></i><textarea class="acc-input" name="addressLine" rows="2" placeholder="<%= t('address.full_placeholder') %>" required></textarea></div>
             </div>
-            <label class="acc-checkbox"><input type="checkbox" name="isDefault"><span class="acc-checkbox-box"></span><span>Set as default address</span></label>
-            <button type="submit" class="acc-btn acc-btn-primary"><i class="ti ti-map-pin-plus"></i> Save Address</button>
+            <label class="acc-checkbox"><input type="checkbox" name="isDefault"><span class="acc-checkbox-box"></span><span><%= t('address.set_default') %></span></label>
+            <button type="submit" class="acc-btn acc-btn-primary"><i class="ti ti-map-pin-plus"></i> <%= t('address.save') %></button>
           </form>
         </div>
       </section>
@@ -1970,30 +1970,30 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
       <section class="acc-panel" id="acc-panel-password">
         <div class="acc-panel-head">
           <div>
-            <h2 class="acc-panel-title">Security</h2>
-            <p class="acc-panel-sub">Update your password to keep your account safe.</p>
+            <h2 class="acc-panel-title"><%= t('dash.security') %></h2>
+            <p class="acc-panel-sub"><%= t('password.sub') %></p>
           </div>
         </div>
         <div id="acc-password-alert"></div>
         <div class="acc-section-card acc-form-card" style="max-width:480px;">
           <form class="acc-form" id="acc-password-form">
             <div class="acc-field">
-              <label class="acc-label">Current password</label>
+              <label class="acc-label"><%= t('password.current') %></label>
               <div class="acc-input-wrap acc-input-wrap--password">
                 <i class="ti ti-lock"></i>
                 <input class="acc-input" type="password" name="currentPassword" required autocomplete="current-password">
-                <button type="button" class="acc-pw-toggle" aria-label="Show password" title="Show password"><i class="ti ti-eye"></i></button>
+                <button type="button" class="acc-pw-toggle" aria-label="<%= t('auth.show_password') %>" title="<%= t('auth.show_password') %>"><i class="ti ti-eye"></i></button>
               </div>
             </div>
             <div class="acc-field">
-              <label class="acc-label">New password</label>
+              <label class="acc-label"><%= t('password.new') %></label>
               <div class="acc-input-wrap acc-input-wrap--password">
                 <i class="ti ti-key"></i>
                 <input class="acc-input" type="password" name="newPassword" minlength="6" required autocomplete="new-password">
-                <button type="button" class="acc-pw-toggle" aria-label="Show password" title="Show password"><i class="ti ti-eye"></i></button>
+                <button type="button" class="acc-pw-toggle" aria-label="<%= t('auth.show_password') %>" title="<%= t('auth.show_password') %>"><i class="ti ti-eye"></i></button>
               </div>
             </div>
-            <button type="submit" class="acc-btn acc-btn-primary"><i class="ti ti-lock"></i> Update Password</button>
+            <button type="submit" class="acc-btn acc-btn-primary"><i class="ti ti-lock"></i> <%= t('password.update') %></button>
           </form>
         </div>
       </section>
@@ -2132,29 +2132,29 @@ document.addEventListener('DOMContentLoaded', function () {
   <div class="gift-popup-backdrop" data-gift-popup-close></div>
   <div class="gift-popup-dialog" role="dialog" aria-modal="true" aria-labelledby="gift-popup-title">
     <article class="gift-popup-card" id="gift-popup-card" data-popup-theme="gift">
-      <button type="button" class="gift-popup-close" data-gift-popup-close aria-label="Close"><i class="ti ti-x"></i></button>
+      <button type="button" class="gift-popup-close" data-gift-popup-close aria-label="<%= t('common.close') %>"><i class="ti ti-x"></i></button>
       <div class="gift-popup-grid">
         <div class="gift-popup-visual">
           <div class="gift-popup-img" id="gift-popup-img"><i class="ti ti-photo"></i></div>
-          <div class="gift-popup-badge"><i class="ti ti-gift" id="gift-popup-badge-icon"></i> <span id="gift-popup-badge">Surprise gift</span></div>
+          <div class="gift-popup-badge"><i class="ti ti-gift" id="gift-popup-badge-icon"></i> <span id="gift-popup-badge"><%= t('home.gift_badge_surprise') %></span></div>
         </div>
         <div class="gift-popup-content">
           <div class="gift-popup-theme-icon" id="gift-popup-theme-icon" hidden aria-hidden="true"></div>
-          <span class="gift-popup-kicker" id="gift-popup-kicker">Exclusive offer</span>
-          <h3 class="gift-popup-title" id="gift-popup-title">Get Surprise gift</h3>
+          <span class="gift-popup-kicker" id="gift-popup-kicker"><%= t('home.gift_badge_exclusive') %></span>
+          <h3 class="gift-popup-title" id="gift-popup-title"><%= t('home.gift_title') %></h3>
           <p class="gift-popup-desc" id="gift-popup-desc"></p>
           <form class="gift-popup-form" id="gift-popup-form">
             <label class="gift-popup-field">
               <span class="gift-popup-field-icon"><i class="ti ti-phone"></i></span>
-              <input type="tel" id="gift-popup-phone" name="phone" placeholder="01XXXXXXXXX" inputmode="numeric" autocomplete="tel" maxlength="11" required>
+              <input type="tel" id="gift-popup-phone" name="phone" placeholder="<%= t('appt.phone_placeholder') %>" inputmode="numeric" autocomplete="tel" maxlength="11" required>
             </label>
             <button type="submit" class="gift-popup-submit" id="gift-popup-submit">
-              <span>Submit</span>
+              <span><%= t('common.submit') %></span>
               <i class="ti ti-arrow-right"></i>
             </button>
           </form>
           <p class="home-marketing-msg gift-popup-msg" id="gift-popup-msg" hidden></p>
-          <p class="gift-popup-note"><i class="ti ti-shield-check"></i> Your number is safe — no spam, ever.</p>
+          <p class="gift-popup-note"><i class="ti ti-shield-check"></i> <%= t('home.gift_safe') %></p>
         </div>
       </div>
     </article>

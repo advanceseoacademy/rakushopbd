@@ -17,21 +17,21 @@
 <body>
 <div class="announcement">
  <i class="ti ti-calendar-event"></i>
- <span>Book a free consultation or store visit — we will confirm your slot by phone</span>
+ <span><%= t('appt.hero') %></span>
  <i class="ti ti-calendar-event"></i>
 </div>
 
 <nav class="navbar">
  <div class="navbar-inner">
- <a href="/" class="logo site-logo-link" aria-label="RakuShopBD — Home">
-  <img src="/images/rakushopbd-logo.png?v=14" alt="RakuShopBD" class="site-logo-img site-logo-img--header" width="280" height="68">
+ <a href="<%= locals.langPrefix || '' %>/" class="logo site-logo-link" aria-label="<%= t('header.home_aria') %>">
+  <img src="/images/rakushopbd-logo.png?v=14" alt="<%= t('common.site_name') %>" class="site-logo-img site-logo-img--header" width="280" height="68">
  </a>
  <div class="nav-actions">
- <a href="/wishlist" class="nav-btn"><i class="ti ti-heart"></i><span>Wishlist</span></a>
- <a href="/cart" class="nav-btn nav-cart-btn"><i class="ti ti-shopping-cart"></i><span>Cart</span></a>
- <a href="/account" class="nav-btn"><i class="ti ti-user"></i><span>Account</span></a>
- <a href="/track" class="nav-btn"><i class="ti ti-truck-delivery"></i><span>Track</span></a>
- <a href="/appointment" class="nav-btn" style="color:var(--primary);font-weight:700;"><i class="ti ti-calendar"></i><span>Appointment</span></a>
+ <a href="<%= locals.langPrefix || '' %>/wishlist" class="nav-btn"><i class="ti ti-heart"></i><span><%= t('header.wishlist') %></span></a>
+ <a href="<%= locals.langPrefix || '' %>/cart" class="nav-btn nav-cart-btn"><i class="ti ti-shopping-cart"></i><span><%= t('header.cart') %></span></a>
+ <a href="<%= locals.langPrefix || '' %>/account" class="nav-btn"><i class="ti ti-user"></i><span><%= t('header.account') %></span></a>
+ <a href="<%= locals.langPrefix || '' %>/track" class="nav-btn"><i class="ti ti-truck-delivery"></i><span><%= t('track.button') %></span></a>
+ <a href="<%= locals.langPrefix || '' %>/appointment" class="nav-btn" style="color:var(--primary);font-weight:700;"><i class="ti ti-calendar"></i><span><%= t('nav.appointment') %></span></a>
  </div>
  </div>
 </nav>
@@ -40,69 +40,69 @@
  <div class="appt-grid">
   <div class="appt-card">
    <div class="appt-head">
-    <h1 class="appt-title"><i class="ti ti-calendar-plus"></i> Book an appointment</h1>
-    <p class="appt-sub">Choose a date and time for product advice or support. We are open Saturday–Thursday (closed Friday).</p>
+    <h1 class="appt-title"><i class="ti ti-calendar-plus"></i> <%= t('appt.title') %></h1>
+    <p class="appt-sub"><%= t('appt.sub') %></p>
    </div>
    <div class="appt-body">
     <div class="appt-tabs" role="tablist">
-     <button type="button" class="appt-tab active" data-appt-tab="book" role="tab" aria-selected="true">Book new</button>
-     <button type="button" class="appt-tab" data-appt-tab="lookup" role="tab" aria-selected="false">Check status</button>
+     <button type="button" class="appt-tab active" data-appt-tab="book" role="tab" aria-selected="true"><%= t('appt.tab_book') %></button>
+     <button type="button" class="appt-tab" data-appt-tab="lookup" role="tab" aria-selected="false"><%= t('appt.tab_check') %></button>
     </div>
 
     <div class="appt-panel" id="appt-panel-book" role="tabpanel">
      <form class="appt-form" id="appt-book-form" novalidate>
       <div class="appt-row">
        <div class="appt-field">
-        <label for="appt-name">Full name *</label>
-        <input type="text" id="appt-name" name="name" required autocomplete="name" placeholder="Your name">
+        <label for="appt-name"><%= t('checkout.full_name') %></label>
+        <input type="text" id="appt-name" name="name" required autocomplete="name" placeholder="<%= t('appt.name_placeholder') %>">
        </div>
        <div class="appt-field">
-        <label for="appt-phone">Mobile number *</label>
-        <input type="tel" id="appt-phone" name="phone" required autocomplete="tel" placeholder="01XXXXXXXXX">
+        <label for="appt-phone"><%= t('checkout.mobile') %></label>
+        <input type="tel" id="appt-phone" name="phone" required autocomplete="tel" placeholder="<%= t('appt.phone_placeholder') %>">
        </div>
       </div>
       <div class="appt-field">
-       <label for="appt-email">Email (optional)</label>
-       <input type="email" id="appt-email" name="email" autocomplete="email" placeholder="you@email.com">
+       <label for="appt-email"><%= t('appt.email') %></label>
+       <input type="email" id="appt-email" name="email" autocomplete="email" placeholder="<%= t('appt.email_placeholder') %>">
       </div>
       <div class="appt-field">
-       <label for="appt-service">Service type *</label>
+       <label for="appt-service"><%= t('appt.service') %></label>
        <select id="appt-service" name="serviceType" required></select>
       </div>
       <div class="appt-row">
        <div class="appt-field">
-        <label for="appt-date">Preferred date *</label>
+        <label for="appt-date"><%= t('appt.date') %></label>
         <input type="date" id="appt-date" name="date" required>
        </div>
        <div class="appt-field">
-        <label for="appt-time">Time slot *</label>
+        <label for="appt-time"><%= t('appt.time') %></label>
         <select id="appt-time" name="time" required></select>
        </div>
       </div>
       <div class="appt-field">
-       <label for="appt-notes">Notes (optional)</label>
-       <textarea id="appt-notes" name="notes" rows="3" placeholder="Product name, skin type, or any question..."></textarea>
+       <label for="appt-notes"><%= t('appt.notes') %></label>
+       <textarea id="appt-notes" name="notes" rows="3" placeholder="<%= t('appt.notes_placeholder') %>"></textarea>
       </div>
-      <p class="appt-hint">By booking you agree we may call or SMS you to confirm the appointment.</p>
+      <p class="appt-hint"><%= t('appt.consent') %></p>
       <div id="appt-book-error" class="appt-err" hidden></div>
       <div id="appt-book-success" class="appt-success" hidden></div>
-      <button type="submit" class="appt-btn" id="appt-book-btn"><i class="ti ti-calendar-check"></i> Book appointment</button>
+      <button type="submit" class="appt-btn" id="appt-book-btn"><i class="ti ti-calendar-check"></i> <%= t('appt.submit') %></button>
      </form>
     </div>
 
     <div class="appt-panel" id="appt-panel-lookup" role="tabpanel" hidden>
      <form class="appt-form" id="appt-lookup-form" novalidate>
       <div class="appt-field">
-       <label for="appt-lookup-ref">Reference number *</label>
-       <input type="text" id="appt-lookup-ref" placeholder="APT-2026-........" autocomplete="off">
+       <label for="appt-lookup-ref"><%= t('appt.reference') %></label>
+       <input type="text" id="appt-lookup-ref" placeholder="<%= t('appt.reference_placeholder') %>" autocomplete="off">
       </div>
       <div class="appt-field">
-       <label for="appt-lookup-phone">Mobile number *</label>
-       <input type="tel" id="appt-lookup-phone" placeholder="01XXXXXXXXX" autocomplete="tel">
+       <label for="appt-lookup-phone"><%= t('checkout.mobile') %></label>
+       <input type="tel" id="appt-lookup-phone" placeholder="<%= t('appt.phone_placeholder') %>" autocomplete="tel">
       </div>
       <div id="appt-lookup-error" class="appt-err" hidden></div>
       <div id="appt-lookup-result" hidden></div>
-      <button type="submit" class="appt-btn appt-btn-outline" id="appt-lookup-btn"><i class="ti ti-search"></i> Check appointment</button>
+      <button type="submit" class="appt-btn appt-btn-outline" id="appt-lookup-btn"><i class="ti ti-search"></i> <%= t('appt.check') %></button>
      </form>
     </div>
    </div>
@@ -110,14 +110,14 @@
 
   <div class="appt-card">
    <div class="appt-head">
-    <h2 class="appt-title"><i class="ti ti-info-circle"></i> How it works</h2>
-    <p class="appt-sub">Free appointment for product guidance, beauty advice, or order collection at RakuShopBD.</p>
+    <h2 class="appt-title"><i class="ti ti-info-circle"></i> <%= t('appt.how_title') %></h2>
+    <p class="appt-sub"><%= t('appt.how_sub') %></p>
    </div>
    <div class="appt-body">
-    <div class="appt-step"><i class="ti ti-forms"></i><div><b>1) Fill the form</b><span>Name, phone, service, date and time slot.</span></div></div>
-    <div class="appt-step"><i class="ti ti-phone"></i><div><b>2) We confirm</b><span>Our team calls or SMS you within 24 hours.</span></div></div>
-    <div class="appt-step"><i class="ti ti-calendar-check"></i><div><b>3) Visit or call</b><span>Come at your slot or join the scheduled support call.</span></div></div>
-    <div class="appt-step"><i class="ti ti-receipt"></i><div><b>Save your reference</b><span>Use APT-2026-... + phone to check status anytime.</span></div></div>
+    <div class="appt-step"><i class="ti ti-forms"></i><div><b><%= t('appt.how1') %></b><span><%= t('appt.how1_sub') %></span></div></div>
+    <div class="appt-step"><i class="ti ti-phone"></i><div><b><%= t('appt.how2') %></b><span><%= t('appt.how2_sub') %></span></div></div>
+    <div class="appt-step"><i class="ti ti-calendar-check"></i><div><b><%= t('appt.how3') %></b><span><%= t('appt.how3_sub') %></span></div></div>
+    <div class="appt-step"><i class="ti ti-receipt"></i><div><b><%= t('appt.how4') %></b><span><%= t('appt.how4_sub') %></span></div></div>
    </div>
   </div>
  </div>
@@ -126,37 +126,37 @@
 <footer class="footer" id="global-footer">
  <div class="footer-inner">
  <div class="footer-grid">
- <div><a href="/" class="footer-logo site-logo-link" aria-label="RakuShopBD — Home">
-  <img src="/images/rakushopbd-logo.png?v=14" alt="RakuShopBD" class="site-logo-img site-logo-img--footer" width="300" height="76">
+ <div><a href="<%= locals.langPrefix || '' %>/" class="footer-logo site-logo-link" aria-label="<%= t('header.home_aria') %>">
+  <img src="/images/rakushopbd-logo.png?v=14" alt="<%= t('common.site_name') %>" class="site-logo-img site-logo-img--footer" width="300" height="76">
  </a>
- <p class="footer-desc">Bangladesh's trusted online shopping platform. Huge selection, great prices, and fast delivery.</p>
+ <p class="footer-desc"><%= t('footer.desc') %></p>
  <div class="footer-social" id="footer-social">
  <a href="#" class="social-btn"><i class="ti ti-brand-facebook"></i></a>
  <a href="#" class="social-btn"><i class="ti ti-brand-instagram"></i></a>
  <a href="#" class="social-btn"><i class="ti ti-brand-youtube"></i></a>
  <a href="#" class="social-btn"><i class="ti ti-brand-whatsapp"></i></a>
  </div></div>
- <div><div class="footer-heading">Quick Links</div><ul class="footer-links" id="footer-quick-links">
- <li><a href="/"><i class="ti ti-chevron-right"></i>Home</a></li>
+ <div><div class="footer-heading"><%= t('footer.quick_links') %></div><ul class="footer-links" id="footer-quick-links">
+ <li><a href="<%= locals.langPrefix || '' %>/"><i class="ti ti-chevron-right"></i><%= t('account.default_address_label') %></a></li>
  </ul></div>
- <div><div class="footer-heading">Help</div><ul class="footer-links" id="footer-help-links">
- <li><a href="/track"><i class="ti ti-chevron-right"></i>Track Order</a></li>
- <li><a href="/appointment"><i class="ti ti-chevron-right"></i>Book Appointment</a></li>
- <li><a href="#"><i class="ti ti-chevron-right"></i>Shipping Info</a></li>
- <li><a href="/faq"><i class="ti ti-chevron-right"></i>FAQ</a></li>
- <li><a href="/contact"><i class="ti ti-chevron-right"></i>Contact Us</a></li>
- <li><a href="https://reseller.rakushopbd.com" target="_blank" rel="noopener"><i class="ti ti-chevron-right"></i>Reseller</a></li>
+ <div><div class="footer-heading"><%= t('footer.help') %></div><ul class="footer-links" id="footer-help-links">
+ <li><a href="<%= locals.langPrefix || '' %>/track"><i class="ti ti-chevron-right"></i><%= t('footer.track_order') %></a></li>
+ <li><a href="<%= locals.langPrefix || '' %>/appointment"><i class="ti ti-chevron-right"></i><%= t('footer.book_appointment') %></a></li>
+ <li><a href="#"><i class="ti ti-chevron-right"></i><%= t('footer.shipping_info') %></a></li>
+ <li><a href="<%= locals.langPrefix || '' %>/faq"><i class="ti ti-chevron-right"></i><%= t('footer.faq') %></a></li>
+ <li><a href="<%= locals.langPrefix || '' %>/contact"><i class="ti ti-chevron-right"></i><%= t('footer.contact_us') %></a></li>
+ <li><a href="https://reseller.rakushopbd.com" target="_blank" rel="noopener"><i class="ti ti-chevron-right"></i><%= t('footer.reseller') %></a></li>
  </ul></div>
- <div><div class="footer-heading">Contact</div><ul class="footer-links">
+ <div><div class="footer-heading"><%= t('footer.contact') %></div><ul class="footer-links">
  <li><a href="tel:+8801339411587" id="footer-phone"><i class="ti ti-phone"></i>+880 1339-411587</a></li>
  <li><a href="#" id="footer-email"><i class="ti ti-mail"></i>support@RakuShopBD.com</a></li>
- <li><a href="#" id="footer-address"><i class="ti ti-map-pin"></i>Dhaka, Bangladesh</a></li>
- <li><a href="#" id="footer-hours"><i class="ti ti-clock"></i>9 AM — 10 PM</a></li>
+ <li><a href="#" id="footer-address"><i class="ti ti-map-pin"></i><%= t('footer.address_default') %></a></li>
+ <li><a href="#" id="footer-hours"><i class="ti ti-clock"></i><%= t('footer.hours_default') %></a></li>
  </ul></div>
  </div>
  <hr class="footer-divider">
  <div class="footer-bottom">
- <span id="footer-copyright">© 2026 RakuShopBD — All rights reserved</span>
+ <span id="footer-copyright"><%= t('footer.copyright') %></span>
  </div>
  </div>
 </footer>

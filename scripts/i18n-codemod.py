@@ -44,8 +44,20 @@ def is_spa(p):
 LP = "<%= locals.langPrefix || '' %>"
 stats = collections.Counter()
 
+PROTECT = re.compile(r'<%[\s\S]*?%>|<script\b[\s\S]*?</script>|<style\b[\s\S]*?</style>|<!--[\s\S]*?-->', re.I)
+
 def process(src):
-    out = src
+    # Never touch EJS tags, <script>/<style> bodies or comments: swap them for placeholders.
+    held = []
+    def hold(m):
+        held.append(m.group(0)); return f'\x00{len(held)-1}\x00'
+    out = PROTECT.sub(hold, src)
+    return restore(transform(out), held)
+
+def restore(txt, held):
+    return re.sub(r'\x00(\d+)\x00', lambda m: held[int(m.group(1))], txt)
+
+def transform(out):
     # 1) internal links
     def href(m):
         q, path = m.group(1), m.group(2)

@@ -205,20 +205,20 @@
     <%- include('partials/tracking-body', { trackingScripts: typeof trackingScripts !== 'undefined' ? trackingScripts : null }) %>
     <div class="wrap">
       <div class="card">
-        <a class="brand" href="/" aria-label="Back to RakuShopBD home">
-          <img src="/images/rakushopbd-logo.png?v=14" alt="RakuShopBD" width="280" height="68" />
+        <a class="brand" href="<%= locals.langPrefix || '' %>/" aria-label="<%= t('404.back_home_aria') %>">
+          <img src="/images/rakushopbd-logo.png?v=14" alt="<%= t('common.site_name') %>" width="280" height="68" />
           <div>
-            <b>RakuShopBD</b>
-            <div style="font-size: 12px; color: var(--muted)">Comfort your life</div>
+            <b><%= t('common.site_name') %></b>
+            <div style="font-size: 12px; color: var(--muted)"><%= t('common.comfort_your_life_lower') %></div>
           </div>
         </a>
-        <h1>Oops… 404!</h1>
+        <h1><%= t('404.heading') %></h1>
         <p>
-          This page went out for delivery and got a little lost. Let’s get you back to shopping.
+          <%= t('404.body') %>
         </p>
         <div class="actions">
-          <a class="btn btn-primary" href="/">Go to Home</a>
-          <a class="btn btn-ghost" href="/#products">Browse Products</a>
+          <a class="btn btn-primary" href="<%= locals.langPrefix || '' %>/"><%= t('404.go_home') %></a>
+          <a class="btn btn-ghost" href="<%= locals.langPrefix || '' %>/#products"><%= t('404.browse') %></a>
         </div>
         <% if (typeof pathName !== 'undefined' && pathName) { %>
           <div class="hint">Tried: <%= pathName %></div>

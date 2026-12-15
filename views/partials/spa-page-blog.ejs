@@ -1,12 +1,12 @@
 <div class="page-wrap blog-page-wrap">
   <div class="page-hero" id="blog-hero">
-    <h1 class="page-title"><i class="ti ti-file-text"></i> <span id="blog-hero-title">Blog</span></h1>
-    <p class="page-sub" id="blog-hero-sub">Tips, guides and updates from RakuShopBD.</p>
+    <h1 class="page-title"><i class="ti ti-file-text"></i> <span id="blog-hero-title"><%= t('blog.title') %></span></h1>
+    <p class="page-sub" id="blog-hero-sub"><%= t('blog.sub') %></p>
   </div>
 
   <div id="blog-list-view">
     <div class="blog-grid" id="blog-grid">
-      <p class="blog-loading" id="blog-loading">Loading articles…</p>
+      <p class="blog-loading" id="blog-loading"><%= t('blog.loading') %></p>
     </div>
     <div class="blog-pagination" id="blog-pagination" hidden></div>
   </div>
@@ -14,17 +14,17 @@
   <div id="blog-single-view" hidden>
     <div class="blog-read-progress" id="blog-read-progress" aria-hidden="true"><span id="blog-read-progress-bar"></span></div>
     <article class="blog-article">
-      <nav class="blog-article-breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a>
+      <nav class="blog-article-breadcrumb" aria-label="<%= t('blog.breadcrumb') %>">
+        <a href="<%= locals.langPrefix || '' %>/"><%= t('account.default_address_label') %></a>
         <span class="blog-article-breadcrumb-sep" aria-hidden="true">/</span>
-        <a href="/blog" id="blog-breadcrumb-list">Blog</a>
+        <a href="<%= locals.langPrefix || '' %>/blog" id="blog-breadcrumb-list"><%= t('blog.title') %></a>
         <span class="blog-article-breadcrumb-sep" aria-hidden="true">/</span>
-        <span class="blog-article-breadcrumb-current" id="blog-breadcrumb-current">Article</span>
+        <span class="blog-article-breadcrumb-current" id="blog-breadcrumb-current"><%= t('blog.article') %></span>
       </nav>
 
       <header class="blog-article-header">
         <div class="blog-article-header-inner">
-          <p class="blog-article-kicker"><i class="ti ti-sparkles" aria-hidden="true"></i> RakuShopBD Blog</p>
+          <p class="blog-article-kicker"><i class="ti ti-sparkles" aria-hidden="true"></i> <%= t('blog.site_name') %></p>
           <h1 class="blog-article-title" id="blog-single-title"></h1>
           <p class="blog-article-lead" id="blog-single-excerpt" hidden></p>
           <div class="blog-article-meta">
@@ -45,10 +45,10 @@
 
       <footer class="blog-article-footer">
         <div class="blog-article-footer-actions">
-          <a href="/blog" class="blog-back-link" id="blog-back-link"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back to all articles</a>
-          <a href="/" class="blog-shop-cta"><i class="ti ti-shopping-bag" aria-hidden="true"></i> Shop at RakuShopBD</a>
+          <a href="<%= locals.langPrefix || '' %>/blog" class="blog-back-link" id="blog-back-link"><i class="ti ti-arrow-left" aria-hidden="true"></i> <%= t('blog.back_all') %></a>
+          <a href="<%= locals.langPrefix || '' %>/" class="blog-shop-cta"><i class="ti ti-shopping-bag" aria-hidden="true"></i> <%= t('blog.shop_cta_title') %></a>
         </div>
-        <p class="blog-article-footer-note">Original Japanese skincare &amp; beauty — delivered across Bangladesh.</p>
+        <p class="blog-article-footer-note"><%= t('blog.shop_cta_sub') %></p>
       </footer>
     </article>
   </div>

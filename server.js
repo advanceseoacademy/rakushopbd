@@ -60,6 +60,7 @@ const { ensureCategoryIconUrl } = require('./lib/ensureCategoryIconUrl');
 const { buildTrackingScripts } = require('./lib/trackingScripts');
 const { buildPageSeo, buildSitemapXml, robotsTxt, getSiteBaseUrl, absoluteUrl, getCategoryBySlug, resolvePageType } = require('./lib/seo');
 const { buildProductPageVm } = require('./lib/productPageSsr');
+const { localizeContent, loadContext } = require('./lib/i18nContent');
 const { LEGAL_SLUGS, getLegalPageFromSettings } = require('./lib/legalPages');
 const { getPublishedBlogPost } = require('./lib/blogPosts');
 const pageRenderCache = require('./lib/pageRenderCache');
@@ -339,15 +340,23 @@ async function renderStorefront(req, res) {
 
     let seo;
     let productVm = null;
+    let locBootstrap = bootstrap;
+    let locProduct = product;
+    if (req.lang === 'bn' || req.lang === 'en') {
+      const ctx = await loadContext();
+      locBootstrap = localizeContent(bootstrap, req.lang, ctx);
+      locProduct = product ? localizeContent(product, req.lang, ctx) : product;
+    }
     const cacheKey = product ? `ssr:product:${product.id}:${product.slug}:${req.lang || 'en'}` : null;
     const cached = cacheKey ? await pageRenderCache.get(cacheKey) : null;
     if (cached) {
       seo = cached.seo;
       productVm = cached.productVm;
     } else {
+      // SEO is always built from the ORIGINAL (English) data: Bengali SEO fields stay off until the Bengali SEO fix.
       seo = await buildPageSeo(req, { bootstrap, product, category });
       if (product) {
-        productVm = buildProductPageVm(product, bootstrap?.settings || {});
+        productVm = buildProductPageVm(locProduct || product, locBootstrap?.settings || bootstrap?.settings || {});
         await pageRenderCache.set(cacheKey, { seo, productVm });
       }
     }
@@ -394,10 +403,10 @@ async function renderStorefront(req, res) {
     } else if (!includeHomeShell) {
       heroSideSlider = null;
     }
-    const bootstrapJson = JSON.stringify(bootstrap).replace(/</g, '\\u003c');
-    const homeSsr = includeHomeShell && bootstrap?.ok ? buildHomePageSsr(bootstrap) : null;
+    const bootstrapJson = JSON.stringify(locBootstrap).replace(/</g, '\\u003c');
+    const homeSsr = includeHomeShell && bootstrap?.ok ? buildHomePageSsr(locBootstrap) : null;
     const productJson = product
-      ? JSON.stringify({ ok: true, product }).replace(/</g, '\\u003c')
+      ? JSON.stringify({ ok: true, product: locProduct }).replace(/</g, '\\u003c')
       : null;
     const seoJson = JSON.stringify(seo).replace(/</g, '\\u003c');
     res.render('index', {

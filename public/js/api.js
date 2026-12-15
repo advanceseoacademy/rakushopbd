@@ -169,9 +169,9 @@
 
   function productCardActionBtn(p) {
     if (!productIsOutOfStock(p)) {
-      return `<button class="add-cart-btn" type="button" data-id="${p.id}"><i class="ti ti-shopping-cart-plus"></i> Add to Cart</button>`;
+      return `<button class="add-cart-btn" type="button" data-id="${p.id}"><i class="ti ti-shopping-cart-plus"></i> ${rakuT('product.add_to_cart', null, 'Add to Cart')}</button>`;
     }
-    return `<button class="preorder-btn" type="button" data-id="${p.id}"><i class="ti ti-clock-hour-4"></i> Pre-order</button>`;
+    return `<button class="preorder-btn" type="button" data-id="${p.id}"><i class="ti ti-clock-hour-4"></i> ${rakuT('product.preorder', null, 'Pre-order')}</button>`;
   }
 
   function openPreOrderFlow(p) {
@@ -548,7 +548,7 @@
           <div class="wl-card-name">${item.name}</div>
           <div class="wl-card-price">${formatPrice(item.price)}</div>
           <div class="wl-card-actions">
-            <button type="button" class="wl-card-cart" data-id="${item.productId}"><i class="ti ti-shopping-cart-plus"></i> Add to Cart</button>
+            <button type="button" class="wl-card-cart" data-id="${item.productId}"><i class="ti ti-shopping-cart-plus"></i> ${rakuT('product.add_to_cart', null, 'Add to Cart')}</button>
             <button type="button" class="wl-card-view" data-id="${item.productId}" aria-label="View product"><i class="ti ti-eye"></i></button>
           </div>
         </div>
@@ -588,7 +588,7 @@
         e.stopPropagation();
         const data = await addToCart(Number(btn.dataset.id));
         if (data.ok) {
-          flashBtn(btn, '<i class="ti ti-check"></i> Added', '<i class="ti ti-shopping-cart-plus"></i> Add to Cart');
+          flashBtn(btn, '<i class="ti ti-check"></i> ' + rakuT('product.added', null, 'Added'), '<i class="ti ti-shopping-cart-plus"></i> ' + rakuT('product.add_to_cart', null, 'Add to Cart'));
         }
       };
     });
@@ -714,8 +714,8 @@
         if (data.ok) {
           flashBtn(
             this,
-            '<i class="ti ti-check"></i> Added',
-            '<i class="ti ti-shopping-cart"></i> View Cart'
+            '<i class="ti ti-check"></i> ' + rakuT('product.added', null, 'Added'),
+            '<i class="ti ti-shopping-cart"></i> ' + rakuT('product.view_cart', null, 'View Cart')
           );
           applyCartButtonsUI();
         }
@@ -1009,7 +1009,7 @@
     const cats = window._rakuCategories || [];
     const cat = cats.find((c) => c.slug === slug);
     const parent = cat?.parent_slug ? cats.find((c) => c.slug === cat.parent_slug) : null;
-    let html = `<span class="link" data-page="home"><i class="ti ti-home"></i> Home</span>`;
+    let html = `<span class="link" data-page="home"><i class="ti ti-home"></i> ${rakuT('nav.home', null, 'Home')}</span>`;
     if (parent) {
       html += `<i class="ti ti-chevron-right" style="font-size:11px;"></i>`;
       html += `<span class="link cat-bc-parent" data-cat-slug="${escapeHtmlCat(parent.slug)}">${escapeHtmlCat(parent.name_bn)}</span>`;
@@ -2274,7 +2274,7 @@
       </div>
       <p class="review-text">${comment}</p>
       ${photoHtml}
-      <span class="review-verified"><i class="ti ti-circle-check-filled"></i> Verified buyer</span>
+      <span class="review-verified"><i class="ti ti-circle-check-filled"></i> ${rakuT('home.verified_buyer', null, 'Verified buyer')}</span>
     </article>`;
   }
 
@@ -2418,17 +2418,20 @@
   }
 
   function rkBnDigits(v) {
+    if (window.RAKU_LANG === 'en') return String(v); // ASCII digits on the English site
     return String(v).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
   }
 
   function rkDeliveryText(totals) {
     if (!totals) return '';
-    return totals.delivery === 0 ? 'ফ্রি' : formatPrice(totals.delivery);
+    return totals.delivery === 0 ? rakuT('co.free', null, 'ফ্রি') : formatPrice(totals.delivery);
   }
 
   function rkZoneLabel(totals) {
     const days = rkBnDigits(totals?.deliveryDays || (totals?.deliveryZone === 'inside' ? '1–2' : '3–5'));
-    return totals?.deliveryZone === 'inside' ? `ঢাকার ভিতরে · ${days} দিন` : `ঢাকার বাইরে · ${days} দিন`;
+    return totals?.deliveryZone === 'inside'
+      ? rakuT('co.zone_inside_days', { days }, 'ঢাকার ভিতরে · {{days}} দিন')
+      : rakuT('co.zone_outside_days', { days }, 'ঢাকার বাইরে · {{days}} দিন');
   }
 
   function rkFreeLine(totals) {
@@ -2440,8 +2443,8 @@
       sub,
       pct: Math.min(100, Math.round((sub / freeMin) * 100)),
       text: left > 0
-        ? `আর মাত্র ${formatPrice(left)}-এর পণ্য যোগ করলেই ডেলিভারি ফ্রি! 🚚`
-        : 'অভিনন্দন! আপনার ডেলিভারি ফ্রি ✅',
+        ? rakuT('co.free_left', { amount: formatPrice(left) }, 'আর মাত্র {{amount}}-এর পণ্য যোগ করলেই ডেলিভারি ফ্রি! 🚚')
+        : rakuT('co.free_done', null, 'অভিনন্দন! আপনার ডেলিভারি ফ্রি ✅'),
     };
   }
 
@@ -2477,8 +2480,8 @@
     });
     const inFee = Number(totals.deliveryFeeInside) || 80;
     const outFee = Number(totals.deliveryFeeOutside) || 150;
-    root.querySelectorAll('.js-rk-zone-in').forEach((el) => { el.textContent = `${formatPrice(inFee)} · 1–2 days`; });
-    root.querySelectorAll('.js-rk-zone-out').forEach((el) => { el.textContent = `${formatPrice(outFee)} · 3–5 days`; });
+    root.querySelectorAll('.js-rk-zone-in').forEach((el) => { el.textContent = rakuT('co.fee_days_in', { fee: formatPrice(inFee) }, '{{fee}} · 1–2 days'); });
+    root.querySelectorAll('.js-rk-zone-out').forEach((el) => { el.textContent = rakuT('co.fee_days_out', { fee: formatPrice(outFee) }, '{{fee}} · 3–5 days'); });
     root.querySelectorAll('#rk-cart-zone .rk-zone-pill').forEach((pill) => {
       const inside = pill.dataset.district === 'Dhaka';
       pill.classList.toggle('is-on', inside === (totals.deliveryZone === 'inside'));
@@ -2486,7 +2489,7 @@
     const note = document.getElementById('rk-cart-zone-note');
     const fl = rkFreeLine(totals);
     if (note) {
-      note.textContent = `ঢাকার ভিতরে ${formatPrice(inFee)} (১-২ দিন), ঢাকার বাইরে ${formatPrice(outFee)} (৩-৫ দিন)। ${formatPrice(fl.freeMin)}-এর উপরে ডেলিভারি ফ্রি।`;
+      note.textContent = rakuT('co.zone_note', { inFee: formatPrice(inFee), outFee: formatPrice(outFee), min: formatPrice(fl.freeMin) }, 'ঢাকার ভিতরে {{inFee}} (১-২ দিন), ঢাকার বাইরে {{outFee}} (৩-৫ দিন)। {{min}}-এর উপরে ডেলিভারি ফ্রি।');
     }
     const bar = document.getElementById('rk-cart-free-del');
     if (bar) {
@@ -2498,13 +2501,13 @@
       if (t) t.textContent = fl.text;
       if (f) f.style.width = `${fl.pct}%`;
       if (a) a.textContent = `${formatPrice(fl.sub)} / ${formatPrice(fl.freeMin)}`;
-      if (m) m.textContent = `${formatPrice(fl.freeMin)}-এর উপরে ডেলিভারি ফ্রি`;
+      if (m) m.textContent = rakuT('co.free_over', { min: formatPrice(fl.freeMin) }, '{{min}}-এর উপরে ডেলিভারি ফ্রি');
     }
     const pts = document.getElementById('rk-cart-points');
     const n = Number(totals.pointsPending) || 0;
     if (pts) {
       pts.hidden = n <= 0;
-      pts.textContent = `ডেলিভারির পর ${rkBnDigits(n)} পয়েন্ট যোগ হবে (১ পয়েন্ট = ৳১ ছাড়)`;
+      pts.textContent = rakuT('co.points_after', { n: rkBnDigits(n) }, 'ডেলিভারির পর {{n}} পয়েন্ট যোগ হবে (১ পয়েন্ট = ৳১ ছাড়)');
     }
     const loggedIn = Boolean(totals.reward && totals.reward.loggedIn);
     const bonus = document.getElementById('rk-cart-bonus');
@@ -2553,14 +2556,16 @@
     sel._rkFilled = true;
     const cfg = rkCfg();
     sel.innerHTML =
-      '<option value="">— জেলা বাছাই করুন —</option>' +
+      '<option value="">' + rakuT('co.pick_district', null, '— জেলা বাছাই করুন —') + '</option>' +
       cfg.districts
-        .map(([v, label]) => `<option value="${escapeHtml(v)}">${escapeHtml(label)}</option>`)
+        .map(([v, label]) => `<option value="${escapeHtml(v)}">${escapeHtml(window.RAKU_LANG === 'en' ? v : label)}</option>`)
         .join('');
   }
 
   function rkSetPlaceLabels(totals) {
-    const txt = totals ? `অর্ডার কনফার্ম করুন — ${totals.totalFormatted || formatPrice(totals.total)}` : 'অর্ডার কনফার্ম করুন';
+    const txt = totals
+      ? rakuT('co.place_order_total', { total: totals.totalFormatted || formatPrice(totals.total) }, 'অর্ডার কনফার্ম করুন — {{total}}')
+      : rakuT('co.place_order', null, 'অর্ডার কনফার্ম করুন');
     document.querySelectorAll('#page-checkout .js-rk-place-label').forEach((el) => { el.textContent = txt; });
   }
 
@@ -2585,8 +2590,8 @@
     }
     const fee = document.getElementById('rk-co-area-fee');
     const days = document.getElementById('rk-co-area-days');
-    if (fee) fee.textContent = `ডেলিভারি ${rkDeliveryText(totals)}`;
-    if (days) days.textContent = `${rkBnDigits(totals.deliveryDays || '')} দিনে পৌঁছাবে`;
+    if (fee) fee.textContent = rakuT('co.delivery_fee_x', { fee: rkDeliveryText(totals) }, 'ডেলিভারি {{fee}}');
+    if (days) days.textContent = rakuT('co.arrives_days', { days: rkBnDigits(totals.deliveryDays || '') }, '{{days}} দিনে পৌঁছাবে');
     const pts = document.getElementById('checkout-reward-points');
     const row = document.getElementById('checkout-reward-points-row');
     const n = Number(totals.pointsPending) || 0;
@@ -2619,7 +2624,12 @@
     return /^01[3-9]\d{8}$/.test(d) ? d : null;
   }
 
-  const RK_PAY_LABEL = { cod: 'ক্যাশ অন ডেলিভারি', bkash: 'বিকাশ', nagad: 'নগদ', rocket: 'রকেট' };
+  const rkPayLabel = (m) => ({
+    cod: rakuT('co.pay_cod', null, 'ক্যাশ অন ডেলিভারি'),
+    bkash: rakuT('co.pay_bkash', null, 'বিকাশ'),
+    nagad: rakuT('co.pay_nagad', null, 'নগদ'),
+    rocket: rakuT('co.pay_rocket', null, 'রকেট'),
+  })[m];
 
   function rkRenderSuccess(result) {
     if (!result) return;
@@ -2631,37 +2641,37 @@
         )
         .join('');
       const disc = Number(result.discount) > 0
-        ? `<div class="rk-row disc"><span>কুপন ছাড়${result.couponCode ? ` (${escapeHtml(result.couponCode)})` : ''}</span><span>−${result.discountFormatted || formatPrice(result.discount)}</span></div>`
+        ? `<div class="rk-row disc"><span>${rakuT('co.coupon_discount', null, 'কুপন ছাড়')}${result.couponCode ? ` (${escapeHtml(result.couponCode)})` : ''}</span><span>−${result.discountFormatted || formatPrice(result.discount)}</span></div>`
         : '';
       const ptsN = Number(result.pointsPending) || 0;
       const pts = ptsN > 0
-        ? `<p class="rk-points-line">ডেলিভারির পর ${rkBnDigits(ptsN)} পয়েন্ট যোগ হবে (১ পয়েন্ট = ৳১ ছাড়)</p>`
+        ? `<p class="rk-points-line">${rakuT('co.points_after', { n: rkBnDigits(ptsN) }, 'ডেলিভারির পর {{n}} পয়েন্ট যোগ হবে (১ পয়েন্ট = ৳১ ছাড়)')}</p>`
         : '';
       box.innerHTML = `${lines}
-        <div class="rk-row"><span>পণ্যের মোট</span><span>${result.subtotalFormatted || formatPrice(result.subtotal)}</span></div>
+        <div class="rk-row"><span>${rakuT('co.subtotal', null, 'পণ্যের মোট')}</span><span>${result.subtotalFormatted || formatPrice(result.subtotal)}</span></div>
         ${disc}
-        <div class="rk-row"><span>ডেলিভারি (${result.deliveryZone === 'inside' ? 'ঢাকার ভিতরে' : 'ঢাকার বাইরে'})</span><span>${result.delivery === 0 ? 'ফ্রি' : formatPrice(result.delivery)}</span></div>
-        <div class="rk-row total"><span>সর্বমোট</span><span>${result.totalFormatted || formatPrice(result.total)}</span></div>${pts}`;
+        <div class="rk-row"><span>${rakuT('co.delivery_zone', { zone: result.deliveryZone === 'inside' ? rakuT('co.inside_dhaka', null, 'ঢাকার ভিতরে') : rakuT('co.outside_dhaka', null, 'ঢাকার বাইরে') }, 'ডেলিভারি ({{zone}})')}</span><span>${result.delivery === 0 ? rakuT('co.free', null, 'ফ্রি') : formatPrice(result.delivery)}</span></div>
+        <div class="rk-row total"><span>${rakuT('co.grand_total', null, 'সর্বমোট')}</span><span>${result.totalFormatted || formatPrice(result.total)}</span></div>${pts}`;
     }
     const orderBox = document.querySelector('#page-success .order-id-box');
     if (orderBox && result.orderNumber) {
-      orderBox.innerHTML = `<i class="ti ti-receipt"></i> অর্ডার নম্বর: #${escapeHtml(result.orderNumber)}`;
+      orderBox.innerHTML = `<i class="ti ti-receipt"></i> ${rakuT('co.order_no', { no: escapeHtml(result.orderNumber) }, 'অর্ডার নম্বর: #{{no}}')}`;
     }
     const days = rkBnDigits(result.deliveryDays || '');
-    const zoneTxt = result.deliveryZone === 'inside' ? 'ঢাকার ভিতরে' : 'ঢাকার বাইরে';
+    const zoneTxt = result.deliveryZone === 'inside' ? rakuT('co.inside_dhaka', null, 'ঢাকার ভিতরে') : rakuT('co.outside_dhaka', null, 'ঢাকার বাইরে');
     const dEl = document.getElementById('rk-ty-days');
-    if (dEl && days) dEl.textContent = `${zoneTxt} · ${days} দিন`;
+    if (dEl && days) dEl.textContent = rakuT('co.zone_days', { zone: zoneTxt, days }, '{{zone}} · {{days}} দিন');
     const info = document.getElementById('rk-ty-info');
     if (info) {
       const pay = result.paymentMethod === 'cod'
-        ? 'ক্যাশ অন ডেলিভারি — পণ্য হাতে পেয়ে টাকা দিন'
-        : `${RK_PAY_LABEL[result.paymentMethod] || result.paymentMethod} — TrxID পেয়েছি, আমরা যাচাই করব`;
+        ? rakuT('co.pay_cod_info', null, 'ক্যাশ অন ডেলিভারি — পণ্য হাতে পেয়ে টাকা দিন')
+        : rakuT('co.pay_trx_info', { method: rkPayLabel(result.paymentMethod) || result.paymentMethod }, '{{method}} — TrxID পেয়েছি, আমরা যাচাই করব');
       info.innerHTML = [
-        ['নাম', result.customerName],
-        ['মোবাইল', result.customerPhone],
-        ['ঠিকানা', [result.address, result.district].filter(Boolean).join(', ')],
-        ['পেমেন্ট', pay],
-        ['আনুমানিক ডেলিভারি', days ? `${days} দিনের মধ্যে (${zoneTxt})` : ''],
+        [rakuT('co.lbl_name', null, 'নাম'), result.customerName],
+        [rakuT('co.lbl_mobile', null, 'মোবাইল'), result.customerPhone],
+        [rakuT('co.lbl_address', null, 'ঠিকানা'), [result.address, result.district].filter(Boolean).join(', ')],
+        [rakuT('co.lbl_payment', null, 'পেমেন্ট'), pay],
+        [rakuT('co.lbl_eta', null, 'আনুমানিক ডেলিভারি'), days ? rakuT('co.within_days', { days, zone: zoneTxt }, '{{days}} দিনের মধ্যে ({{zone}})') : ''],
       ]
         .filter(([, v]) => v)
         .map(([k, v]) => `<div><span>${k}</span><span>${escapeHtml(v)}</span></div>`)
@@ -2676,9 +2686,9 @@
       const op = Number(result.orderPoints) || 0;
       if (txt) {
         txt.textContent =
-          `আপনার মোবাইল নম্বর (${result.customerPhone || ''}) অ্যাকাউন্টে যুক্ত থাকবে। সাইন আপ করলেই অ্যাকাউন্টে ১০০ পয়েন্ট (৳১০০ সমমূল্যের) জমা হবে — পরের অর্ডারে ব্যবহার করতে পারবেন।` +
-          (op > 0 ? ` এই অর্ডারের ${rkBnDigits(op)} পয়েন্টও ডেলিভারির পর যোগ হবে।` : '') +
-          (result.hasEmail ? '' : ' লগইনের জন্য একটি ইমেইল দিন।');
+          rakuT('co.ty_signup_a', { phone: result.customerPhone || '' }, 'আপনার মোবাইল নম্বর ({{phone}}) অ্যাকাউন্টে যুক্ত থাকবে। সাইন আপ করলেই অ্যাকাউন্টে ১০০ পয়েন্ট (৳১০০ সমমূল্যের) জমা হবে — পরের অর্ডারে ব্যবহার করতে পারবেন।') +
+          (op > 0 ? ' ' + rakuT('co.ty_signup_b', { n: rkBnDigits(op) }, 'এই অর্ডারের {{n}} পয়েন্টও ডেলিভারির পর যোগ হবে।') : '') +
+          (result.hasEmail ? '' : ' ' + rakuT('co.ty_signup_c', null, 'লগইনের জন্য একটি ইমেইল দিন।'));
       }
       const ok = document.getElementById('rk-ty-signup-ok');
       const err = document.getElementById('rk-ty-signup-err');
@@ -2694,7 +2704,7 @@
           const emailVal = document.getElementById('rk-ty-email')?.value?.trim() || '';
           if (password.length < 6) {
             err.hidden = false;
-            err.textContent = 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।';
+            err.textContent = rakuT('co.pw_min', null, 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।');
             return;
           }
           btn.disabled = true;
@@ -2705,17 +2715,17 @@
             body: JSON.stringify({ password, email: emailVal }),
           })
             .then((r) => r.json())
-            .catch(() => ({ ok: false, error: 'নেটওয়ার্ক সমস্যা, আবার চেষ্টা করুন।' }));
+            .catch(() => ({ ok: false, error: rakuT('co.network_retry', null, 'নেটওয়ার্ক সমস্যা, আবার চেষ্টা করুন।') }));
           btn.disabled = false;
           if (!res.ok) {
             err.hidden = false;
-            err.textContent = res.error || 'অ্যাকাউন্ট খোলা যায়নি।';
+            err.textContent = res.error || rakuT('co.account_fail', null, 'অ্যাকাউন্ট খোলা যায়নি।');
             return;
           }
           err.hidden = true;
           form.hidden = true;
           ok.hidden = false;
-          ok.textContent = `অ্যাকাউন্ট খোলা হয়েছে! ${rkBnDigits(res.welcomePoints || 100)} বোনাস পয়েন্ট জমা হয়েছে — পরের অর্ডারে ব্যবহার করতে পারবেন।`;
+          ok.textContent = rakuT('co.account_ok', { n: rkBnDigits(res.welcomePoints || 100) }, 'অ্যাকাউন্ট খোলা হয়েছে! {{n}} বোনাস পয়েন্ট জমা হয়েছে — পরের অর্ডারে ব্যবহার করতে পারবেন।');
           try {
             if (res.user) localStorage.setItem('raku_user_session', JSON.stringify(res.user));
           } catch (_) {}
@@ -2739,7 +2749,7 @@
           <div class="c-item-cat">${escapeHtml(item.category || '')}</div>
           <div class="c-item-name">${escapeHtml(item.name)}</div>
           <div class="c-item-price">${formatPrice(item.price)}</div>
-          ${low ? `<span class="rk-stock-pill">মাত্র ${rkBnDigits(stock)}টি বাকি</span>` : ''}
+          ${low ? `<span class="rk-stock-pill">${rakuT('co.only_left', { n: rkBnDigits(stock) }, 'মাত্র {{n}}টি বাকি')}</span>` : ''}
         </div>
         <div class="c-item-right">
           <div class="c-qty">
@@ -2747,7 +2757,7 @@
             <input class="c-qty-input qty-input" type="number" value="${item.qty}" min="1" max="99" readonly aria-label="Quantity">
             <button class="c-qty-btn qty-btn" type="button" data-dir="up" aria-label="Increase">+</button>
           </div>
-          <button class="c-item-remove-btn cart-item-remove rk-remove" type="button" data-id="${item.productId}" aria-label="Remove from cart"><i class="ti ti-trash" aria-hidden="true"></i> Remove</button>
+          <button class="c-item-remove-btn cart-item-remove rk-remove" type="button" data-id="${item.productId}" aria-label="Remove from cart"><i class="ti ti-trash" aria-hidden="true"></i> ${rakuT('common.remove', null, 'Remove')}</button>
         </div>
       </div>`;
   }
@@ -2908,15 +2918,15 @@
 
     let message = '';
     if (!cfg.loggedIn) {
-      message = `Login to use reward points. You can redeem up to ${maxPct}% of your points.`;
+      message = rakuT('co.pts_login', { pct: maxPct }, 'Login to use reward points. You can redeem up to {{pct}}% of your points.');
     } else if (cfg.firstOrderLocked) {
-      message = `You have ${balance} points. Reward points can be used from your 2nd order — place this order to unlock them.`;
+      message = rakuT('co.pts_second', { n: balance }, 'You have {{n}} points. Reward points can be used from your 2nd order — place this order to unlock them.');
     } else if (maxUsable < minRedeem) {
-      message = `You have ${balance} points. Up to ${maxPct}% (${Math.floor((balance * maxPct) / 100)} points) can be used on this order.`;
+      message = rakuT('co.pts_upto', { n: balance, pct: maxPct, max: Math.floor((balance * maxPct) / 100) }, 'You have {{n}} points. Up to {{pct}}% ({{max}} points) can be used on this order.');
     } else if (applied > 0) {
-      message = `${applied} points applied — you save ৳${applied}.`;
+      message = rakuT('co.pts_applied', { n: applied }, '{{n}} points applied — you save ৳{{n}}.');
     } else {
-      message = `You have ${balance} points · you can use up to ${maxPct}% (${maxUsable} points).`;
+      message = rakuT('co.pts_can_use', { n: balance, pct: maxPct, max: maxUsable }, 'You have {{n}} points · you can use up to {{pct}}% ({{max}} points).');
     }
     note.hidden = false;
     note.textContent = message;
@@ -3127,7 +3137,7 @@
     const freeMin = Number(s.free_delivery_min) || 2500;
     const dhakaFee = Number(s.delivery_fee) || 80;
     const outsideFee = Number(s.delivery_fee_outside) || 150;
-    return `ঢাকার বাইরের জেলা বাছাই করলে ডেলিভারি চার্জ নিজে থেকে ৳${outsideFee} (৩–৫ দিন) হবে; ঢাকায় ৳${dhakaFee} (১–২ দিন)। ৳${freeMin.toLocaleString('en-US')} বা তার বেশি অর্ডারে ডেলিভারি ফ্রি।`;
+    return rakuT('co.delivery_note', { out: outsideFee, dhaka: dhakaFee, min: freeMin.toLocaleString('en-US') }, 'ঢাকার বাইরের জেলা বাছাই করলে ডেলিভারি চার্জ নিজে থেকে ৳{{out}} (৩–৫ দিন) হবে; ঢাকায় ৳{{dhaka}} (১–২ দিন)। ৳{{min}} বা তার বেশি অর্ডারে ডেলিভারি ফ্রি।');
   }
 
   function getSelectedDeliveryDistrict() {
@@ -3165,23 +3175,23 @@
 
   const PAYMENT_UI = {
     bkash: {
-      instruct: () => 'বিকাশ (Send Money / Payment) দিয়ে নিচের নম্বরে টাকা পাঠান:',
-      hint: 'টাকা পাঠানোর পর নিচে ট্রানজেকশন আইডি (TrxID) লিখুন।',
+      instruct: () => rakuT('co.instruct_bkash', null, 'বিকাশ (Send Money / Payment) দিয়ে নিচের নম্বরে টাকা পাঠান:'),
+      hint: rakuT('co.hint_trx', null, 'টাকা পাঠানোর পর নিচে ট্রানজেকশন আইডি (TrxID) লিখুন।'),
       needsTrx: true,
     },
     nagad: {
-      instruct: () => 'নগদ (Send Money) দিয়ে নিচের নম্বরে টাকা পাঠান:',
-      hint: 'টাকা পাঠানোর পর নিচে ট্রানজেকশন আইডি (TrxID) লিখুন।',
+      instruct: () => rakuT('co.instruct_nagad', null, 'নগদ (Send Money) দিয়ে নিচের নম্বরে টাকা পাঠান:'),
+      hint: rakuT('co.hint_trx', null, 'টাকা পাঠানোর পর নিচে ট্রানজেকশন আইডি (TrxID) লিখুন।'),
       needsTrx: true,
     },
     rocket: {
-      instruct: () => 'রকেট (DBBL, Send Money) দিয়ে নিচের নম্বরে টাকা পাঠান:',
-      hint: 'টাকা পাঠানোর পর নিচে ট্রানজেকশন আইডি (TrxID) লিখুন।',
+      instruct: () => rakuT('co.instruct_rocket', null, 'রকেট (DBBL, Send Money) দিয়ে নিচের নম্বরে টাকা পাঠান:'),
+      hint: rakuT('co.hint_trx', null, 'টাকা পাঠানোর পর নিচে ট্রানজেকশন আইডি (TrxID) লিখুন।'),
       needsTrx: true,
     },
     cod: {
-      instruct: () => 'ডেলিভারির সময় টাকা দিন — অগ্রিম কিছু লাগবে না।',
-      hint: 'পণ্য হাতে পেয়ে ডেলিভারিম্যানকে টাকা দেবেন।',
+      instruct: () => rakuT('co.instruct_cod', null, 'ডেলিভারির সময় টাকা দিন — অগ্রিম কিছু লাগবে না।'),
+      hint: rakuT('co.hint_cod', null, 'পণ্য হাতে পেয়ে ডেলিভারিম্যানকে টাকা দেবেন।'),
       needsTrx: false,
     },
   };
@@ -3235,7 +3245,7 @@
       numEl.hidden = false;
       const num = numbers[method]; // never show another wallet's number
       numEl.classList.toggle('rk-num-missing', !num);
-      numEl.textContent = num || 'নম্বর শিগগির যোগ হবে';
+      numEl.textContent = num || rakuT('co.number_soon', null, 'নম্বর শিগগির যোগ হবে');
     } else if (numEl) {
       numEl.hidden = true;
     }
@@ -3278,45 +3288,45 @@
     const form = collectCheckoutFormData(scope);
     if (!form) return;
     ['cm-phone-err', 'cm-email-err', 'cm-district-err', 'cm-trx-err'].forEach((id) => rkFieldError(id, ''));
-    if (!form.name) { alert('আপনার নাম লিখুন।'); return rkFocus('cm-name'); }
+    if (!form.name) { alert(rakuT('co.err_name', null, 'আপনার নাম লিখুন।')); return rkFocus('cm-name'); }
     const phone = rkNormalizePhone(form.phone);
     if (!phone) {
-      rkFieldError('cm-phone-err', 'নম্বরটি ১১ সংখ্যার হতে হবে এবং 01 দিয়ে শুরু হবে। যেমন: 01712345678');
+      rkFieldError('cm-phone-err', rakuT('co.err_phone', null, 'নম্বরটি ১১ সংখ্যার হতে হবে এবং 01 দিয়ে শুরু হবে। যেমন: 01712345678'));
       return rkFocus('cm-phone');
     }
     form.phone = phone;
     if (!form.district) {
-      rkFieldError('cm-district-err', 'জেলা / এলাকা বাছাই করুন।');
+      rkFieldError('cm-district-err', rakuT('co.err_district', null, 'জেলা / এলাকা বাছাই করুন।'));
       return rkFocus('checkout-page-district');
     }
     if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      rkFieldError('cm-email-err', 'ইমেইল ঠিকানাটি সঠিক নয় (অথবা ফাঁকা রাখুন)।');
+      rkFieldError('cm-email-err', rakuT('co.err_email', null, 'ইমেইল ঠিকানাটি সঠিক নয় (অথবা ফাঁকা রাখুন)।'));
       return rkFocus('cm-email');
     }
-    if (!form.address) { alert('পুরো ঠিকানা লিখুন।'); return rkFocus('cm-address'); }
-    if (!form.paymentMethod) { alert('পেমেন্ট পদ্ধতি বাছাই করুন।'); return; }
+    if (!form.address) { alert(rakuT('co.err_address', null, 'পুরো ঠিকানা লিখুন।')); return rkFocus('cm-address'); }
+    if (!form.paymentMethod) { alert(rakuT('co.err_payment', null, 'পেমেন্ট পদ্ধতি বাছাই করুন।')); return; }
     const payCfg = PAYMENT_UI[form.paymentMethod];
     if (payCfg?.needsTrx && !form.trxId) {
-      rkFieldError('cm-trx-err', 'টাকা পাঠানোর পর ট্রানজেকশন আইডি (TrxID) লিখুন।');
+      rkFieldError('cm-trx-err', rakuT('co.err_trx', null, 'টাকা পাঠানোর পর ট্রানজেকশন আইডি (TrxID) লিখুন।'));
       return rkFocus('cm-trxid');
     }
     const buttons = [btn, document.getElementById('rk-co-sticky-btn'), document.getElementById('btn-place-order')].filter(Boolean);
     const labels = document.querySelectorAll('#page-checkout .js-rk-place-label');
     const oldLabels = Array.from(labels).map((l) => l.textContent);
     buttons.forEach((b) => { b.disabled = true; b.classList.add('is-loading'); });
-    labels.forEach((l) => { l.textContent = 'অর্ডার হচ্ছে...'; });
+    labels.forEach((l) => { l.textContent = rakuT('co.placing', null, 'অর্ডার হচ্ছে...'); });
     let result;
     try {
       result = await apiFetch('/orders', { method: 'POST', body: JSON.stringify(form) });
     } catch (_) {
-      result = { ok: false, error: 'নেটওয়ার্ক সমস্যা — আবার চেষ্টা করুন।' };
+      result = { ok: false, error: rakuT('co.network_retry2', null, 'নেটওয়ার্ক সমস্যা — আবার চেষ্টা করুন।') };
     }
     buttons.forEach((b) => { b.disabled = false; b.classList.remove('is-loading'); });
     labels.forEach((l, i) => { l.textContent = oldLabels[i]; });
     if (!result.ok) {
       const map = { phone: 'cm-phone-err', email: 'cm-email-err', trxId: 'cm-trx-err' };
       if (result.field && map[result.field]) rkFieldError(map[result.field], result.error);
-      else alert(result.error || 'অর্ডার করা যায়নি, আবার চেষ্টা করুন।');
+      else alert(result.error || rakuT('co.order_fail', null, 'অর্ডার করা যায়নি, আবার চেষ্টা করুন।'));
       return;
     }
     rkRenderSuccess(result);
@@ -3396,7 +3406,7 @@
         if (!v) return rkFieldError('cm-phone-err', '');
         const n = rkNormalizePhone(v);
         if (n) { phoneInput.value = n; rkFieldError('cm-phone-err', ''); }
-        else rkFieldError('cm-phone-err', 'নম্বরটি ১১ সংখ্যার হতে হবে এবং 01 দিয়ে শুরু হবে। যেমন: 01712345678');
+        else rkFieldError('cm-phone-err', rakuT('co.err_phone', null, 'নম্বরটি ১১ সংখ্যার হতে হবে এবং 01 দিয়ে শুরু হবে। যেমন: 01712345678'));
       });
     }
     const details = document.getElementById('rk-co-details');
@@ -3588,15 +3598,15 @@
     box.hidden = false;
     box.innerHTML = `
       <div class="trk-r-head">
-        <div class="trk-r-title">Order <span style="color:var(--primary);">#${escapeHtml(o.orderNumber)}</span></div>
+        <div class="trk-r-title">${rakuT('order.order_label', null, 'Order')} <span style="color:var(--primary);">#${escapeHtml(o.orderNumber)}</span></div>
         <div class="trk-status ${escapeHtml(status)}">${escapeHtml(status)}</div>
       </div>
       <div class="trk-r-body">
         <div class="trk-meta">
-          <div class="m"><b>Name:</b> ${escapeHtml(o.customerName || '—')}</div>
-          <div class="m"><b>Date:</b> ${escapeHtml(formatDatePretty(o.createdAt))}</div>
-          <div class="m"><b>District:</b> ${escapeHtml(o.district || '—')}</div>
-          <div class="m"><b>Payment:</b> ${escapeHtml(o.paymentMethod || '—')}</div>
+          <div class="m"><b>${rakuT('co.trk_name', null, 'Name:')}</b> ${escapeHtml(o.customerName || '—')}</div>
+          <div class="m"><b>${rakuT('co.trk_date', null, 'Date:')}</b> ${escapeHtml(formatDatePretty(o.createdAt))}</div>
+          <div class="m"><b>${rakuT('co.trk_district', null, 'District:')}</b> ${escapeHtml(o.district || '—')}</div>
+          <div class="m"><b>${rakuT('co.trk_payment', null, 'Payment:')}</b> ${escapeHtml(o.paymentMethod || '—')}</div>
         </div>
         <div class="trk-items">
           ${items
@@ -3607,7 +3617,7 @@
                 )}</b></span><span><b>${formatPrice(it.line_total)}</b></span></div>`
             )
             .join('')}
-          <div class="trk-total"><span>Total</span><span>${escapeHtml(o.totalFormatted || formatPrice(o.total))}</span></div>
+          <div class="trk-total"><span>${rakuT('common.total', null, 'Total')}</span><span>${escapeHtml(o.totalFormatted || formatPrice(o.total))}</span></div>
         </div>
       </div>
     `;

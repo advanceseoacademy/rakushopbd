@@ -196,7 +196,7 @@
         <div class="acc-order-foot">
           <div class="acc-order-total">${escapeHtml(o.totalFormatted || '')}</div>
           <button type="button" class="acc-btn-sm primary" data-track-order="${escapeHtml(o.orderNumber)}">
-            <i class="ti ti-list-details"></i> Details
+            <i class="ti ti-list-details"></i> ${rakuT('order.details', null, 'Details')}
           </button>
         </div>
       </div>`;
@@ -212,7 +212,7 @@
   function orderStepperHtml(status) {
     const s = String(status || 'pending').toLowerCase();
     if (s === 'cancelled') {
-      return '<div class="acc-od-cancelled"><i class="ti ti-circle-x"></i> This order was cancelled.</div>';
+      return '<div class="acc-od-cancelled"><i class="ti ti-circle-x"></i> ' + rakuT('order.cancelled_note', null, 'This order was cancelled.') + '</div>';
     }
     const idx = Math.max(0, ORDER_STEPS.findIndex((x) => x.key === s));
     return `<ol class="acc-od-steps">${ORDER_STEPS.map((st, i) => {
@@ -225,23 +225,23 @@
     const pay = String(o.paymentMethod || '—');
     const addr = [o.address, o.district, o.postalCode].filter(Boolean).join(', ');
     const discountRow = Number(o.discount) > 0
-      ? `<div class="acc-od-row"><span>Discount</span><span>−${formatPrice(o.discount)}</span></div>`
+      ? `<div class="acc-od-row"><span>${rakuT('acct2.discount', null, 'Discount')}</span><span>−${formatPrice(o.discount)}</span></div>`
       : '';
     return `<div class="acc-trk-box acc-od">
         ${orderStepperHtml(o.status)}
         <div class="acc-od-grid">
           <div class="acc-od-block">
-            <h4>Delivery</h4>
+            <h4>${rakuT('common.delivery', null, 'Delivery')}</h4>
             <p><b>${escapeHtml(o.customerName || '—')}</b>${o.customerPhone ? ` · ${escapeHtml(o.customerPhone)}` : ''}</p>
             <p>${escapeHtml(addr || '—')}</p>
-            <p>Ordered on ${escapeHtml(formatDate(o.createdAt))} · Payment: ${escapeHtml(pay.toUpperCase())}</p>
+            <p>${rakuT('acct2.ordered_on', { date: escapeHtml(formatDate(o.createdAt)), pay: escapeHtml(pay.toUpperCase()) }, 'Ordered on {{date}} · Payment: {{pay}}')}</p>
           </div>
           <div class="acc-od-block">
-            <h4>Payment summary</h4>
-            <div class="acc-od-row"><span>Items</span><span>${formatPrice(o.subtotal)}</span></div>
-            <div class="acc-od-row"><span>Delivery</span><span>${Number(o.deliveryFee) > 0 ? formatPrice(o.deliveryFee) : rakuT('common.free', null, 'Free')}</span></div>
+            <h4>${rakuT('order.payment_summary', null, 'Payment summary')}</h4>
+            <div class="acc-od-row"><span>${rakuT('common.items', null, 'Items')}</span><span>${formatPrice(o.subtotal)}</span></div>
+            <div class="acc-od-row"><span>${rakuT('common.delivery', null, 'Delivery')}</span><span>${Number(o.deliveryFee) > 0 ? formatPrice(o.deliveryFee) : rakuT('common.free', null, 'Free')}</span></div>
             ${discountRow}
-            <div class="acc-od-row acc-od-total"><span>Total</span><span>${formatPrice(o.total)}</span></div>
+            <div class="acc-od-row acc-od-total"><span>${rakuT('common.total', null, 'Total')}</span><span>${formatPrice(o.total)}</span></div>
           </div>
         </div>
       </div>`;
@@ -290,7 +290,7 @@
           Phone: ${a.phone}
         </div>
         <div class="acc-address-actions">
-          <button type="button" class="acc-btn-sm danger" data-delete-addr="${a.id}"><i class="ti ti-trash"></i> Delete</button>
+          <button type="button" class="acc-btn-sm danger" data-delete-addr="${a.id}"><i class="ti ti-trash"></i> ${rakuT('common.delete', null, 'Delete')}</button>
         </div>
       </div>`
       )
@@ -383,7 +383,7 @@
     if (linkEl) linkEl.value = link;
     if (codeEl) codeEl.value = info.code || '—';
 
-    const shareMsg = `Raku Shop BD e join korun amar invite link diye — signup e reward points paben!\n${link}`;
+    const shareMsg = rakuT('acct2.share_msg', { link }, 'Raku Shop BD e join korun amar invite link diye — signup e reward points paben!\n{{link}}');
     const wa = document.getElementById('acc-ref-share-wa');
     const fb = document.getElementById('acc-ref-share-fb');
     if (wa) wa.href = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
@@ -572,7 +572,7 @@
           <div class="acc-rv-item-head">
             <div>
               <strong>${escapeHtml(v.productName || 'Product')}</strong>
-              <div class="acc-rv-meta">Order #${escapeHtml(v.orderNumber || v.orderId || '')} · ${formatDate(v.createdAt)}</div>
+              <div class="acc-rv-meta">${rakuT('acct2.order_hash', { no: escapeHtml(v.orderNumber || v.orderId || '') }, 'Order #{{no}}')} · ${formatDate(v.createdAt)}</div>
             </div>
             <span class="acc-rv-status ${status}">${label}</span>
           </div>
@@ -626,14 +626,14 @@
     if (!sel) return;
     if (!eligible.length) {
       sel.innerHTML =
-        '<option value="">No delivered product yet — order deliver hole contest e join korte parben</option>';
+        '<option value="">' + rakuT('acct2.no_delivered', null, 'No delivered product yet — order deliver hole contest e join korte parben') + '</option>';
       sel.disabled = true;
       syncContestSelectState();
       return;
     }
     sel.disabled = false;
     sel.innerHTML =
-      '<option value="">Contest er jonno product select korun…</option>' +
+      '<option value="">' + rakuT('acct2.pick_product', null, 'Contest er jonno product select korun…') + '</option>' +
       eligible
         .map((item) => {
           const key = `${item.orderId}:${item.productId}`;
@@ -664,7 +664,7 @@
           <div class="acc-rv-item-head">
             <div>
               <strong>${escapeHtml(v.productName || 'Product')}</strong>
-              <div class="acc-rv-meta">Order #${escapeHtml(v.orderNumber || v.orderId || '')} · ${formatDate(v.createdAt)}</div>
+              <div class="acc-rv-meta">${rakuT('acct2.order_hash', { no: escapeHtml(v.orderNumber || v.orderId || '') }, 'Order #{{no}}')} · ${formatDate(v.createdAt)}</div>
             </div>
             <span class="acc-rv-status ${status}">${label}</span>
           </div>
@@ -797,7 +797,7 @@
         setRvProgress('error', {
           pct: 0,
           label: rakuT('acc_reviews.err_video_large_short', null, 'Video is too large'),
-          size: `Your file is ${formatBytes(f.size)} — maximum allowed is 1 GB.`,
+          size: rakuT('acct2.file_too_big', { size: formatBytes(f.size) }, 'Your file is {{size}} — maximum allowed is 1 GB.'),
         });
       } else {
         setRvProgress('hidden');
@@ -824,7 +824,7 @@
         setRvProgress('error', {
           pct: 0,
           label: rakuT('acc_reviews.err_video_large_short', null, 'Video is too large'),
-          size: `Your file is ${formatBytes(file.size)} — maximum allowed is 1 GB.`,
+          size: rakuT('acct2.file_too_big', { size: formatBytes(file.size) }, 'Your file is {{size}} — maximum allowed is 1 GB.'),
         });
         showAlert(alertEl, rakuT('acc_reviews.err_video_large', null, 'Video is too large. Maximum size is 1 GB.'));
         return;
@@ -950,7 +950,7 @@
         setVcProgress('error', {
           pct: 0,
           label: rakuT('acc_reviews.err_video_large_short', null, 'Video is too large'),
-          size: `Your file is ${formatBytes(f.size)} — maximum allowed is 1 GB.`,
+          size: rakuT('acct2.file_too_big', { size: formatBytes(f.size) }, 'Your file is {{size}} — maximum allowed is 1 GB.'),
         });
       } else {
         setVcProgress('hidden');
@@ -977,7 +977,7 @@
         setVcProgress('error', {
           pct: 0,
           label: rakuT('acc_reviews.err_video_large_short', null, 'Video is too large'),
-          size: `Your file is ${formatBytes(file.size)} — maximum allowed is 1 GB.`,
+          size: rakuT('acct2.file_too_big', { size: formatBytes(file.size) }, 'Your file is {{size}} — maximum allowed is 1 GB.'),
         });
         showAlert(alertEl, rakuT('acc_reviews.err_video_large', null, 'Video is too large. Maximum size is 1 GB.'));
         return;
@@ -1029,8 +1029,8 @@
         if (confirmed) {
           setVcProgress('done', {
             pct: 100,
-            label: '✓ Contest e video submit hoyeche — Under review',
-            size: 'Admin check korbe. Selected winners pabe up to ৳2,000 bonus + reward points.',
+            label: rakuT('acct2.contest_done', null, '✓ Contest e video submit hoyeche — Under review'),
+            size: rakuT('acct2.contest_note', null, 'Admin check korbe. Selected winners pabe up to ৳2,000 bonus + reward points.'),
           });
           showAlert(
             alertEl,
@@ -1358,16 +1358,16 @@
     return `
       <div class="acc-trk-box">
         <div class="acc-trk-box-head">
-          <div><b>Order</b> <span class="order-num">#${escapeHtml(o.orderNumber)}</span></div>
+          <div><b>${rakuT('order.order_label', null, 'Order')}</b> <span class="order-num">#${escapeHtml(o.orderNumber)}</span></div>
           <span class="acc-trk-status ${escapeHtml(status)}">${escapeHtml(status)}</span>
         </div>
         <div class="acc-trk-box-body">
           ${orderStepperHtml(status)}
           <div class="acc-trk-meta">
-            <div class="m"><b>Name:</b> ${escapeHtml(o.customerName || '—')}</div>
-            <div class="m"><b>Date:</b> ${escapeHtml(formatDate(o.createdAt))}</div>
-            <div class="m"><b>District:</b> ${escapeHtml(o.district || '—')}</div>
-            <div class="m"><b>Payment:</b> ${escapeHtml(o.paymentMethod || '—')}</div>
+            <div class="m"><b>${rakuT('co.trk_name', null, 'Name:')}</b> ${escapeHtml(o.customerName || '—')}</div>
+            <div class="m"><b>${rakuT('co.trk_date', null, 'Date:')}</b> ${escapeHtml(formatDate(o.createdAt))}</div>
+            <div class="m"><b>${rakuT('co.trk_district', null, 'District:')}</b> ${escapeHtml(o.district || '—')}</div>
+            <div class="m"><b>${rakuT('co.trk_payment', null, 'Payment:')}</b> ${escapeHtml(o.paymentMethod || '—')}</div>
           </div>
           <div class="acc-trk-items">
             ${items
@@ -1378,7 +1378,7 @@
                 )}</b></span><span><b>${formatPrice(line)}</b></span></div>`;
               })
               .join('')}
-            <div class="acc-trk-total"><span>Total</span><span>${escapeHtml(o.totalFormatted || formatPrice(o.total))}</span></div>
+            <div class="acc-trk-total"><span>${rakuT('common.total', null, 'Total')}</span><span>${escapeHtml(o.totalFormatted || formatPrice(o.total))}</span></div>
           </div>
         </div>
       </div>`;
@@ -1448,7 +1448,7 @@
     if (cached) {
       box.innerHTML = orderDetailsHtml(cached);
     } else {
-      box.innerHTML = '<p class="acc-trk-loading"><i class="ti ti-loader"></i> Loading tracking…</p>';
+      box.innerHTML = '<p class="acc-trk-loading"><i class="ti ti-loader"></i> ' + rakuT('acct2.loading_tracking', null, 'Loading tracking…') + '</p>';
       const data = await fetchOrderTrack(orderNumber);
       box.innerHTML = buildTrackResultHtml(data);
     }

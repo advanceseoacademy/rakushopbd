@@ -100,15 +100,15 @@
         <p class="trk-sub">Order ID দিয়ে track করলে আপনি status, items এবং total দেখতে পারবেন।</p>
       </div>
       <div class="trk-body">
-        <div class="trk-step"><i class="ti ti-receipt"></i><div><b><%= t('track.step1') %></b><span>Success page থেকে Order ID কপি করুন (RKS‑2026‑...).</span></div></div>
-        <div class="trk-step"><i class="ti ti-search"></i><div><b><%= t('track.step2') %></b><span>এই পেজে paste করে “Track” চাপুন।</span></div></div>
-        <div class="trk-step"><i class="ti ti-package"></i><div><b><%= t('track.step3') %></b><span>Pending/Confirmed/Shipped/Delivered status দেখুন।</span></div></div>
+        <div class="trk-step"><i class="ti ti-receipt"></i><div><b><%= t('track.step1') %></b><span><%- t('vb.track_help2') %></span></div></div>
+        <div class="trk-step"><i class="ti ti-search"></i><div><b><%= t('track.step2') %></b><span><%- t('vb.track_help3') %></span></div></div>
+        <div class="trk-step"><i class="ti ti-package"></i><div><b><%= t('track.step3') %></b><span><%- t('vb.track_help4') %></span></div></div>
       </div>
     </div>
   </div>
 </div>
 
 <%- include('partials/storefront-footer') %>
-<%- include('partials/storefront-standalone-scripts', { bootstrapJson: typeof bootstrapJson !== 'undefined' ? bootstrapJson : null, pageScript: '/js/track.js?v=4' }) %>
+<%- include('partials/storefront-standalone-scripts', { bootstrapJson: typeof bootstrapJson !== 'undefined' ? bootstrapJson : null, pageScript: '/js/track.js?v=5' }) %>
 </body>
 </html>

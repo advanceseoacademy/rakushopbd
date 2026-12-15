@@ -53,9 +53,9 @@
 
   function actionBtn(p) {
     if (!productIsOutOfStock(p)) {
-      return `<button type="button" class="add-cart-btn" data-id="${p.id}"><i class="ti ti-shopping-cart-plus"></i> Add To Cart</button>`;
+      return `<button type="button" class="add-cart-btn" data-id="${p.id}"><i class="ti ti-shopping-cart-plus"></i> ${rakuT('product.add_to_cart_title', null, 'Add To Cart')}</button>`;
     }
-    return `<button type="button" class="preorder-btn" data-id="${p.id}"><i class="ti ti-clock-hour-4"></i> Pre-order</button>`;
+    return `<button type="button" class="preorder-btn" data-id="${p.id}"><i class="ti ti-clock-hour-4"></i> ${rakuT('product.preorder', null, 'Pre-order')}</button>`;
   }
 
   function cardHtml(p) {
@@ -255,13 +255,13 @@
     const secs = totalSec % 60;
 
     el.innerHTML = `
-      <span class="today-deals-countdown-part"><strong>${pad2(days)}</strong><small>Days</small></span>
+      <span class="today-deals-countdown-part"><strong>${pad2(days)}</strong><small>${rakuT('home.countdown_days', null, 'Days')}</small></span>
       <span class="today-deals-countdown-sep">:</span>
-      <span class="today-deals-countdown-part"><strong>${pad2(hours)}</strong><small>Hours</small></span>
+      <span class="today-deals-countdown-part"><strong>${pad2(hours)}</strong><small>${rakuT('home.countdown_hours', null, 'Hours')}</small></span>
       <span class="today-deals-countdown-sep">:</span>
-      <span class="today-deals-countdown-part"><strong>${pad2(mins)}</strong><small>Mins</small></span>
+      <span class="today-deals-countdown-part"><strong>${pad2(mins)}</strong><small>${rakuT('home.countdown_mins', null, 'Mins')}</small></span>
       <span class="today-deals-countdown-sep">:</span>
-      <span class="today-deals-countdown-part"><strong>${pad2(secs)}</strong><small>Secs</small></span>`;
+      <span class="today-deals-countdown-part"><strong>${pad2(secs)}</strong><small>${rakuT('home.countdown_secs', null, 'Secs')}</small></span>`;
   }
 
   function stopCountdown() {

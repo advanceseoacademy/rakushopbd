@@ -65,7 +65,7 @@
           <div class="home-review-name">${escapeHtml(name)}</div>
           <div class="home-review-meta">${escapeHtml(reviewMeta(review))}</div>
         </div>
-        <span class="home-review-verified"><i class="ti ti-circle-check-filled"></i> Verified</span>
+        <span class="home-review-verified"><i class="ti ti-circle-check-filled"></i> ${rakuT('home.verified', null, 'Verified')}</span>
       </div>
       <div class="home-review-stars" role="img" aria-label="${rating} out of 5 stars">${starsHtml(rating)}</div>
       <p class="home-review-text">${escapeHtml(text)}</p>

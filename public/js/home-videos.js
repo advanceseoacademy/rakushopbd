@@ -35,7 +35,7 @@
       </div>
       <div class="home-video-meta">
         <span class="home-video-title">${escapeHtml(title)}</span>
-        <a class="home-video-open" href="${escapeHtml(watchUrl)}" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a class="home-video-open" href="${escapeHtml(watchUrl)}" target="_blank" rel="noopener noreferrer">${rakuT('footer.youtube', null, 'YouTube')}</a>
       </div>
     </article>`;
   }

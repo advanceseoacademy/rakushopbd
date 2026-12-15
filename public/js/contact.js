@@ -32,7 +32,7 @@
       address.textContent = settings.contact_address;
     }
     if (hours) {
-      hours.textContent = settings.store_hours || '9 AM — 10 PM';
+      hours.textContent = settings.store_hours || rakuT('footer.hours_default', null, '9 AM — 10 PM');
     }
     if (wa) {
       const waNum = (settings.social_whatsapp || settings.contact_phone || '').replace(/\D/g, '');

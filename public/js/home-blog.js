@@ -60,10 +60,10 @@
     return `<article class="home-blog-card" data-blog-slug="${escapeHtml(post.slug || '')}">
       ${imgBlock}
       <div class="home-blog-card-body">
-        <div class="home-blog-card-meta">${escapeHtml(date)} · ${mins} min read</div>
+        <div class="home-blog-card-meta">${escapeHtml(date)} · ${rakuT('blog.min_read', { n: mins }, '{{n}} min read')}</div>
         <h3 class="home-blog-card-title"><a href="${escapeHtml(href)}">${escapeHtml(post.title || rakuT('blog.untitled', null, 'Untitled'))}</a></h3>
         <p class="home-blog-card-excerpt">${escapeHtml(excerptText(post))}</p>
-        <a class="home-blog-card-more" href="${escapeHtml(href)}">Read more <i class="ti ti-arrow-right"></i></a>
+        <a class="home-blog-card-more" href="${escapeHtml(href)}">${rakuT('common.read_more', null, 'Read more')} <i class="ti ti-arrow-right"></i></a>
       </div>
     </article>`;
   }

@@ -120,10 +120,10 @@
         return;
       }
       okEl.innerHTML = `
-        <h3><i class="ti ti-circle-check"></i> Appointment booked!</h3>
-        <p>Your reference number:</p>
+        <h3><i class="ti ti-circle-check"></i> ${rakuT('appt.booked', null, 'Appointment booked!')}</h3>
+        <p>${rakuT('appt.your_reference', null, 'Your reference number:')}</p>
         <div class="appt-ref">${escapeHtml(data.referenceNumber)}</div>
-        <p>Save this number. We will contact you at <b>${escapeHtml(payload.phone)}</b> to confirm.</p>
+        <p>${rakuT('appt.save_number', { phone: '<b>' + escapeHtml(payload.phone) + '</b>' }, 'Save this number. We will contact you at {{phone}} to confirm.')}</p>
         <p style="margin-top:10px;font-size:12px;color:var(--text-muted);">${escapeHtml(data.message || '')}</p>`;
       okEl.hidden = false;
       bookForm.reset();
@@ -168,10 +168,10 @@
           </div>
           <div class="appt-lookup-body">
             <p><b>${escapeHtml(a.customerName)}</b> · ${escapeHtml(a.customerPhone)}</p>
-            <p><b>Service:</b> ${escapeHtml(a.serviceLabel || a.serviceType)}</p>
-            <p><b>Date:</b> ${escapeHtml(String(a.appointmentDate))}</p>
-            <p><b>Time:</b> ${escapeHtml(a.appointmentTime)}</p>
-            ${a.notes ? `<p><b>Notes:</b> ${escapeHtml(a.notes)}</p>` : ''}
+            <p><b>${rakuT('appt.lbl_service', null, 'Service:')}</b> ${escapeHtml(a.serviceLabel || a.serviceType)}</p>
+            <p><b>${rakuT('co.trk_date', null, 'Date:')}</b> ${escapeHtml(String(a.appointmentDate))}</p>
+            <p><b>${rakuT('appt.lbl_time', null, 'Time:')}</b> ${escapeHtml(a.appointmentTime)}</p>
+            ${a.notes ? `<p><b>${rakuT('appt.lbl_notes', null, 'Notes:')}</b> ${escapeHtml(a.notes)}</p>` : ''}
           </div>
         </div>`;
       resultEl.hidden = false;

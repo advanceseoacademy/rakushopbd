@@ -128,7 +128,7 @@
     const bodyEl = document.getElementById(dom.body);
     if (bodyEl) {
       bodyEl.innerHTML =
-        '<p style="color:var(--text-muted);">Could not load this page. Please try again or <a href="/contact">contact us</a>.</p>';
+        '<p style="color:var(--text-muted);">' + rakuT('legal.load_failed_html', null, 'Could not load this page. Please try again or <a>contact us</a>.').replace('<a>', '<a href="/contact">') + '</p>';
     }
   }
 

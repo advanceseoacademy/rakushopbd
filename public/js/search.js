@@ -67,7 +67,7 @@
 
   function renderSuggest(list, state) {
     if (state === 'loading') {
-      dropdown.innerHTML = '<div class="search-suggest-loading"><i class="ti ti-loader"></i> Searching...</div>';
+      dropdown.innerHTML = '<div class="search-suggest-loading"><i class="ti ti-loader"></i> ' + rakuT('search.searching', null, 'Searching...') + '</div>';
       showSuggest();
       return;
     }
@@ -79,7 +79,7 @@
     lastResults = list;
     const q = escapeHtml(input.value.trim());
     dropdown.innerHTML = `
-      <div class="search-suggest-head">${list.length} result${list.length > 1 ? 's' : ''} for “${q}”</div>
+      <div class="search-suggest-head">${rakuT(list.length > 1 ? 'search.results_for_many' : 'search.results_for_one', { n: list.length, q }, list.length > 1 ? '{{n}} results for “{{q}}”' : '{{n}} result for “{{q}}”')}</div>
       <div class="search-suggest-list">
         ${list
           .map(
@@ -94,7 +94,7 @@
           )
           .join('')}
       </div>
-      <button type="button" class="search-suggest-footer" id="search-view-all" aria-label="View all search results">View all results</button>`;
+      <button type="button" class="search-suggest-footer" id="search-view-all" aria-label="View all search results">${rakuT('search.view_all_results', null, 'View all results')}</button>`;
     dropdown.querySelectorAll('.search-suggest-item').forEach((el) => {
       el.addEventListener('mousedown', (e) => {
         e.preventDefault();

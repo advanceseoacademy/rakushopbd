@@ -277,11 +277,11 @@
     }
     const hours = document.getElementById('footer-hours');
     if (hours) {
-      const h = settings.store_hours || '9 AM — 10 PM';
+      const h = settings.store_hours || rakuT('footer.hours_default', null, '9 AM — 10 PM');
       hours.innerHTML = `<i class="ti ti-clock"></i>${escapeHtml(h)}`;
     }
     const copy = document.getElementById('footer-copyright');
-    if (copy) copy.textContent = `© ${new Date().getFullYear()} ${name} — All rights reserved`;
+    if (copy) copy.textContent = rakuT('footer.copyright_dyn', { year: new Date().getFullYear(), name }, '© {{year}} {{name}} — All rights reserved');
 
     /** v1: wa.me links saved without the 880 country code (e.g. wa.me/1339411587) are fixed to wa.me/8801339411587. */
     function normalizeWhatsAppUrl(raw) {

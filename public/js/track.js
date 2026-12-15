@@ -63,15 +63,15 @@
     box.innerHTML = `
       <div class="trk-box">
         <div class="trk-r-head">
-          <div><b>Order</b> <span style="color:var(--primary);">#${escapeHtml(o.orderNumber)}</span></div>
+          <div><b>${rakuT('order.order_label', null, 'Order')}</b> <span style="color:var(--primary);">#${escapeHtml(o.orderNumber)}</span></div>
           <div class="trk-status ${escapeHtml(status)}">${escapeHtml(status)}</div>
         </div>
         <div class="trk-r-body">
           <div class="trk-meta">
-            <div class="trk-m"><b>Name:</b> ${escapeHtml(o.customerName || '—')}</div>
-            <div class="trk-m"><b>Date:</b> ${escapeHtml(formatDatePretty(o.createdAt))}</div>
-            <div class="trk-m"><b>District:</b> ${escapeHtml(o.district || '—')}</div>
-            <div class="trk-m"><b>Payment:</b> ${escapeHtml(o.paymentMethod || '—')}</div>
+            <div class="trk-m"><b>${rakuT('co.trk_name', null, 'Name:')}</b> ${escapeHtml(o.customerName || '—')}</div>
+            <div class="trk-m"><b>${rakuT('co.trk_date', null, 'Date:')}</b> ${escapeHtml(formatDatePretty(o.createdAt))}</div>
+            <div class="trk-m"><b>${rakuT('co.trk_district', null, 'District:')}</b> ${escapeHtml(o.district || '—')}</div>
+            <div class="trk-m"><b>${rakuT('footer.payment', null, 'Payment:')}</b> ${escapeHtml(o.paymentMethod || '—')}</div>
           </div>
           <div class="trk-items">
             ${items
@@ -82,7 +82,7 @@
                   )}</b></span><span><b>${formatPrice(it.line_total)}</b></span></div>`
               )
               .join('')}
-            <div class="trk-total"><span>Total</span><span>${escapeHtml(o.totalFormatted || formatPrice(o.total))}</span></div>
+            <div class="trk-total"><span>${rakuT('common.total', null, 'Total')}</span><span>${escapeHtml(o.totalFormatted || formatPrice(o.total))}</span></div>
           </div>
         </div>
       </div>

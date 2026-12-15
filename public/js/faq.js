@@ -36,7 +36,7 @@
 
     if (!faqs.length) {
       list.innerHTML =
-        '<p style="text-align:center;color:var(--text-muted);padding:24px;">No FAQs available right now. Please <a href="/contact">contact us</a>.</p>';
+        '<p style="text-align:center;color:var(--text-muted);padding:24px;">' + rakuT('faq.empty_html', null, 'No FAQs available right now. Please <a>contact us</a>.').replace('<a>', '<a href="/contact">') + '</p>';
       return;
     }
 
@@ -81,7 +81,7 @@
       }
     } catch (_) {}
     list.innerHTML =
-      '<p style="text-align:center;color:var(--text-muted);padding:24px;">Could not load FAQs. Please try again later or <a href="/contact">contact us</a>.</p>';
+      '<p style="text-align:center;color:var(--text-muted);padding:24px;">' + rakuT('faq.error_html', null, 'Could not load FAQs. Please try again later or <a>contact us</a>.').replace('<a>', '<a href="/contact">') + '</p>';
   }
 
   window._rakuInitFaqPage = loadFaqs;

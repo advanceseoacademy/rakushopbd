@@ -40,7 +40,7 @@
       <div class="home-messenger-phone">
         <div class="home-messenger-header">
           <span class="home-messenger-header-icon"><i class="ti ti-brand-messenger"></i></span>
-          <span class="home-messenger-header-label">Messenger</span>
+          <span class="home-messenger-header-label">${rakuT('home.messenger', null, 'Messenger')}</span>
         </div>
         <div class="home-messenger-screen">
           ${chatImgHtml(src, alt)}
@@ -48,7 +48,7 @@
       </div>
       <div class="home-messenger-meta">
         <span class="home-messenger-name">${escapeHtml(name)}</span>
-        <span class="home-review-verified"><i class="ti ti-circle-check-filled"></i> Verified chat</span>
+        <span class="home-review-verified"><i class="ti ti-circle-check-filled"></i> ${rakuT('home.verified_chat', null, 'Verified chat')}</span>
       </div>
       ${captionHtml}
     </article>`;

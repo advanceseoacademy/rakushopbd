@@ -144,10 +144,10 @@
         return `<article class="blog-card">
           ${img}
           <div class="blog-card-body">
-            <div class="blog-card-meta">${escapeHtml(formatDate(p.publishedAt || p.createdAt))} · ${mins} min read</div>
+            <div class="blog-card-meta">${escapeHtml(formatDate(p.publishedAt || p.createdAt))} · ${rakuT('blog.min_read', { n: mins }, '{{n}} min read')}</div>
             <h2 class="blog-card-title"><a href="${escapeHtml(href)}">${escapeHtml(p.title)}</a></h2>
             <p class="blog-card-excerpt">${excerpt}</p>
-            <a class="blog-card-more" href="${escapeHtml(href)}">Read more <i class="ti ti-arrow-right"></i></a>
+            <a class="blog-card-more" href="${escapeHtml(href)}">${rakuT('common.read_more', null, 'Read more')} <i class="ti ti-arrow-right"></i></a>
           </div>
         </article>`;
       })
@@ -155,10 +155,10 @@
 
     if (pagEl && pagination && pagination.pages > 1) {
       pagEl.hidden = false;
-      pagEl.innerHTML = `<span>Page ${pagination.page} of ${pagination.pages}</span>
+      pagEl.innerHTML = `<span>${rakuT('blog.page_of', { page: pagination.page, pages: pagination.pages }, 'Page {{page}} of {{pages}}')}</span>
         <div class="blog-pagination-actions">
-          <button type="button" class="btn btn-outline btn-sm" id="blog-prev" ${pagination.page <= 1 ? 'disabled' : ''}>← Prev</button>
-          <button type="button" class="btn btn-outline btn-sm" id="blog-next" ${pagination.page >= pagination.pages ? 'disabled' : ''}>Next →</button>
+          <button type="button" class="btn btn-outline btn-sm" id="blog-prev" ${pagination.page <= 1 ? 'disabled' : ''}>${rakuT('common.prev', null, '← Prev')}</button>
+          <button type="button" class="btn btn-outline btn-sm" id="blog-next" ${pagination.page >= pagination.pages ? 'disabled' : ''}>${rakuT('common.next', null, 'Next →')}</button>
         </div>`;
       document.getElementById('blog-prev')?.addEventListener('click', () => loadBlogList(pagination.page - 1));
       document.getElementById('blog-next')?.addEventListener('click', () => loadBlogList(pagination.page + 1));
@@ -280,7 +280,7 @@
         if (titleEl) titleEl.textContent = rakuT('blog.not_found', null, 'Article not found');
         if (contentEl) {
           contentEl.innerHTML =
-            '<p>This article may have been removed or is not published yet. <a href="/blog">' + rakuT('blog.back', null, 'Back to blog') + '</a>.</p>';
+            '<p>' + rakuT('blog.not_found_sub', null, 'This article may have been removed or is not published yet.') + ' <a href="/blog">' + rakuT('blog.back', null, 'Back to blog') + '</a>.</p>';
         }
         if (imgEl) imgEl.hidden = true;
         if (heroWrap) heroWrap.hidden = true;

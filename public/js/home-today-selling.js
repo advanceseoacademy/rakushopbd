@@ -43,7 +43,7 @@
     const category = esc(p.category_name || '');
 
     return `<a href="/product/${slug}" class="hero-today-product hero-today-product--solo" data-product-id="${p.id}">
-      <span class="hero-today-product-badge"><i class="ti ti-flame" aria-hidden="true"></i> Hot Deal</span>
+      <span class="hero-today-product-badge"><i class="ti ti-flame" aria-hidden="true"></i> ${rakuT('home.hot_deal_badge', null, 'Hot Deal')}</span>
       <div class="hero-today-product-img">
         <div class="hero-today-product-img-inner">${productImgHtml(p)}</div>
       </div>
@@ -55,7 +55,7 @@
           ${oldHtml}
           ${discHtml}
         </div>
-        <span class="hero-today-product-cta">Shop Now <i class="ti ti-arrow-right" aria-hidden="true"></i></span>
+        <span class="hero-today-product-cta">${rakuT('home.shop_now', null, 'Shop Now')} <i class="ti ti-arrow-right" aria-hidden="true"></i></span>
       </div>
     </a>`;
   }

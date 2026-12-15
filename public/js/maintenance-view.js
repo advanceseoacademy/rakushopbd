@@ -31,7 +31,7 @@
   <div class="maint-card">
     <img src="/images/rakushopbd-logo.png?v=14" alt="${siteName}" class="maint-logo" width="240" height="62">
     <div class="maint-icon-ring"><i class="ti ti-tools"></i></div>
-    <h1 class="maint-title">We'll be back soon</h1>
+    <h1 class="maint-title">${rakuT('maintenance.back_soon', null, "We'll be back soon")}</h1>
     <p class="maint-sub">${message}</p>
     ${ann ? `<div class="maint-announce">${escapeHtml(ann)}</div>` : ''}
     <div class="maint-progress" aria-hidden="true"><div class="maint-progress-bar"></div></div>
@@ -39,7 +39,7 @@
       ${phone ? `<a href="tel:${phone.replace(/\s/g, '')}"><i class="ti ti-phone"></i>${escapeHtml(phone)}</a>` : ''}
       ${email ? `<a href="mailto:${escapeHtml(email)}"><i class="ti ti-mail"></i>${escapeHtml(email)}</a>` : ''}
     </div>
-    <p class="maint-tagline">Comfort your life</p>
+    <p class="maint-tagline">${rakuT('common.comfort_your_life_lower', null, 'Comfort your life')}</p>
   </div>
 </div>`;
   };

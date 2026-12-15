@@ -165,10 +165,10 @@
     const delBox = document.getElementById('pv-delivery-list');
     if (delBox) {
       delBox.innerHTML = `
-        <div class="pv-delivery-item"><i class="ti ti-circle-check-filled"></i> Delivery in 1–2 days within Dhaka</div>
-        <div class="pv-delivery-item"><i class="ti ti-circle-check-filled"></i> Nationwide delivery in 3–5 days</div>
+        <div class="pv-delivery-item"><i class="ti ti-circle-check-filled"></i> ${rakuT('product.delivery_dhaka', null, 'Delivery in 1–2 days within Dhaka')}</div>
+        <div class="pv-delivery-item"><i class="ti ti-circle-check-filled"></i> ${rakuT('product.delivery_nationwide', null, 'Nationwide delivery in 3–5 days')}</div>
         <div class="pv-delivery-item"><i class="ti ti-circle-check-filled"></i> Free delivery on orders over ৳${escapeHtml(freeMinLabel)}</div>
-        <div class="pv-delivery-item"><i class="ti ti-circle-check-filled"></i> 7-day return policy</div>`;
+        <div class="pv-delivery-item"><i class="ti ti-circle-check-filled"></i> ${rakuT('product.return_7_days', null, '7-day return policy')}</div>`;
     }
   }
 
@@ -399,7 +399,7 @@
     const inner = dropdown || legacyNav?.querySelector('.cat-nav-inner') || legacyNav;
     if (!inner) return;
     const { topLevel, childrenOf } = partitionCategories(categories);
-    let html = `<a href="/" class="cat-link" data-nav="home"><i class="ti ti-home"></i> Home</a>`;
+    let html = `<a href="/" class="cat-link" data-nav="home"><i class="ti ti-home"></i> ${rakuT('nav.home', null, 'Home')}</a>`;
     topLevel.forEach((c) => {
       const a = catLinkAttrs(c.slug);
       html += `<a href="${a.href}" class="cat-link" data-nav-slug="${a.slug}"${a.extAttrs}><i class="ti ${escapeHtml(c.icon)}"></i> ${escapeHtml(c.name_bn)}</a>`;
@@ -408,7 +408,7 @@
         html += `<a href="${sa.href}" class="cat-link cat-link--sub" data-nav-slug="${sa.slug}"${sa.extAttrs}><i class="ti ${escapeHtml(sub.icon || c.icon)}"></i> ${escapeHtml(sub.name_bn)}</a>`;
       });
     });
-    html += `<a href="/" class="cat-link" data-nav="sale"><i class="ti ti-discount"></i> Sale & Offers</a>`;
+    html += `<a href="/" class="cat-link" data-nav="sale"><i class="ti ti-discount"></i> ${rakuT('nav.sale_offers', null, 'Sale & Offers')}</a>`;
     inner.innerHTML = html;
     inner.querySelectorAll('.cat-link').forEach((link) => {
       link.addEventListener('click', (e) => {
@@ -433,7 +433,7 @@
     const list = document.getElementById('mobile-cat-menu-list');
     if (!list) return;
     const { topLevel, childrenOf } = partitionCategories(categories);
-    let html = `<a href="/" class="mobile-cat-link" data-nav="home"><i class="ti ti-home"></i> Home</a>`;
+    let html = `<a href="/" class="mobile-cat-link" data-nav="home"><i class="ti ti-home"></i> ${rakuT('nav.home', null, 'Home')}</a>`;
     topLevel.forEach((c) => {
       const subs = childrenOf(c.id);
       if (subs.length) {
@@ -455,7 +455,7 @@
         html += `<a href="${a.href}" class="mobile-cat-link" data-nav-slug="${a.slug}"${a.extAttrs}><i class="ti ${escapeHtml(c.icon)}"></i> ${escapeHtml(c.name_bn)}</a>`;
       }
     });
-    html += `<a href="/" class="mobile-cat-link" data-nav="sale"><i class="ti ti-discount"></i> Sale & Offers</a>`;
+    html += `<a href="/" class="mobile-cat-link" data-nav="sale"><i class="ti ti-discount"></i> ${rakuT('nav.sale_offers', null, 'Sale & Offers')}</a>`;
     list.innerHTML = html;
     list.querySelectorAll('.mobile-cat-link').forEach((link) => {
       bindCategoryLink(link, () => {
@@ -550,7 +550,7 @@
       )
       .join('');
     box.innerHTML = `${lines}
-      <div style="display:flex; justify-content:space-between; border-top:1px solid var(--border); padding-top:8px; margin-top:4px; font-size:14px; font-weight:700; color:var(--text);"><span>Total</span><span style="color:var(--accent);">${result.totalFormatted || ''}</span></div>`;
+      <div style="display:flex; justify-content:space-between; border-top:1px solid var(--border); padding-top:8px; margin-top:4px; font-size:14px; font-weight:700; color:var(--text);"><span>${rakuT('common.total', null, 'Total')}</span><span style="color:var(--accent);">${result.totalFormatted || ''}</span></div>`;
     const orderBox = document.querySelector('.order-id-box');
     if (orderBox && result.orderNumber) {
       orderBox.innerHTML = `<i class="ti ti-receipt"></i> Order ID: #${escapeHtml(result.orderNumber)}`;
@@ -792,12 +792,12 @@
           `<tr><th scope="row">${escapeHtml(row.label)}</th><td>${escapeHtml(row.value)}</td></tr>`
       )
       .join('');
-    return `<h3 class="pv-product-details-heading">Product Details</h3><div class="product-desc-spec"><table class="spec-table"><tbody>${rows}</tbody></table></div>`;
+    return `<h3 class="pv-product-details-heading">${rakuT('product.details_heading', null, 'Product Details')}</h3><div class="product-desc-spec"><table class="spec-table"><tbody>${rows}</tbody></table></div>`;
   }
 
   function wrapAdditionalDetails(content) {
     if (!content) return '';
-    return `<h3 class="pv-additional-details-heading">Additional Details</h3>${content}`;
+    return `<h3 class="pv-additional-details-heading">${rakuT('product.additional_details', null, 'Additional Details')}</h3>${content}`;
   }
 
   function renderProductDescriptionHtml(p) {
@@ -938,7 +938,7 @@
         '<p style="grid-column:1/-1;color:var(--text-muted);text-align:center;padding:24px;">' + rakuT('product.related_none', null, 'No related products.') + '</p>';
       return;
     }
-    grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);">Loading...</p>';
+    grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);">' + rakuT('common.loading', null, 'Loading...') + '</p>';
     try {
       const data = await window._rakuApiFetch(
         `/products?category=${encodeURIComponent(catSlug)}&limit=4&exclude=${p.id}`

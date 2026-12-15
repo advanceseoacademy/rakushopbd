@@ -2869,9 +2869,42 @@
     document.getElementById('blog-image-alt').value = post.imageAlt || '';
     document.getElementById('blog-og-image').value = post.ogImage || '';
     document.getElementById('blog-content').value = post.content || '';
+    fillBlogEn(post);
     updateBlogUrlPreview();
     updateBlogFeaturedPreview();
   }
+
+  // ——— English tab for blog posts (posts are Bengali by default) ———
+  function blogEnOk() {
+    window.RakuRichEditor?.sync('blog-en-content');
+    const c = (document.getElementById('blog-en-content')?.value || '').trim();
+    return !!document.getElementById('blog-en-title')?.value.trim() && !!c && c !== '<p><br></p>';
+  }
+  function refreshBlogEnBadge() {
+    const el = document.getElementById('blog-en-badge');
+    if (!el) return;
+    const ok = blogEnOk();
+    el.textContent = ok ? 'Translated' : 'Not translated';
+    el.className = 'bn-badge ' + (ok ? 'bn-badge--ok' : 'bn-badge--no');
+  }
+  function showBlogLang(lang) {
+    document.querySelectorAll('#blog-lang-tabs .lang-tab').forEach((b) => b.classList.toggle('is-active', b.dataset.blogLang === lang));
+    const main = document.getElementById('blog-pane-main');
+    const en = document.getElementById('blog-pane-en');
+    if (main) main.hidden = lang !== 'main';
+    if (en) en.hidden = lang !== 'en';
+  }
+  function fillBlogEn(post) {
+    document.getElementById('blog-en-title').value = post?.en_title || '';
+    document.getElementById('blog-en-excerpt').value = post?.en_excerpt || '';
+    document.getElementById('blog-en-content').value = post?.en_content || '';
+    showBlogLang('main');
+    refreshBlogEnBadge();
+  }
+  document.querySelectorAll('#blog-lang-tabs .lang-tab').forEach((b) =>
+    b.addEventListener('click', () => { refreshBlogEnBadge(); showBlogLang(b.dataset.blogLang); })
+  );
+  document.getElementById('blog-pane-en')?.addEventListener('focusout', refreshBlogEnBadge);
 
   function openBlogForm(post) {
     if (post) {
@@ -2884,14 +2917,18 @@
     switchPage('blog-form');
     setTimeout(() => {
       window.RakuRichEditor?.destroy('blog-content');
+      window.RakuRichEditor?.destroy('blog-en-content');
       window.RakuRichEditor?.initBlogEditor();
       window.RakuRichEditor?.setContent('blog-content', document.getElementById('blog-content')?.value || '');
+      window.RakuRichEditor?.setContent('blog-en-content', document.getElementById('blog-en-content')?.value || '');
+      refreshBlogEnBadge();
       document.getElementById('blog-title')?.focus();
     }, 50);
   }
 
   function closeBlogForm() {
     window.RakuRichEditor?.destroy('blog-content');
+    window.RakuRichEditor?.destroy('blog-en-content');
     switchPage('blog');
     loadBlogPosts();
   }
@@ -2913,6 +2950,7 @@
     document.getElementById('blog-image-alt').value = '';
     document.getElementById('blog-og-image').value = '';
     document.getElementById('blog-content').value = '';
+    fillBlogEn(null);
     updateBlogUrlPreview();
     updateBlogFeaturedPreview();
   }
@@ -3019,6 +3057,22 @@
       ? await api('/blog/posts/' + id, { method: 'PUT', body: JSON.stringify(body) })
       : await api('/blog/posts', { method: 'POST', body: JSON.stringify(body) });
     if (res.ok) {
+      window.RakuRichEditor?.sync('blog-en-content');
+      const enBody = {
+        title: document.getElementById('blog-en-title').value.trim(),
+        excerpt: document.getElementById('blog-en-excerpt').value.trim(),
+        content: (document.getElementById('blog-en-content').value || '').trim(),
+      };
+      let postId = id || res.id;
+      if (!postId && res.slug && (enBody.title || enBody.excerpt || enBody.content)) {
+        const list = await api('/blog/posts?limit=50');   // create response has no id on some databases
+        postId = (list.posts || []).find((x) => x.slug === res.slug)?.id;
+      }
+      const hadEn = enBody.title || enBody.excerpt || (enBody.content && enBody.content !== '<p><br></p>');
+      if (postId && (hadEn || id)) {
+        const r = await api('/blog/posts/' + postId + '/en', { method: 'PUT', body: JSON.stringify(enBody) });
+        if (!r.ok && hadEn) toast(r.error || 'English version not saved', 'error');
+      }
       toast(id ? 'Blog post updated' : 'Blog post created');
       closeBlogForm();
       if (body.status === 'published' && res.url) {
@@ -5533,6 +5587,7 @@
     if (!data.ok) return;
     const s = data.settings;
     window._lastSettingsCache = s;
+    document.querySelectorAll('[data-bn-setting]').forEach((el) => { el.value = s[el.dataset.bnSetting + '_bn'] || ''; });
     document.getElementById('set-site-name').value = s.site_name || '';
     document.getElementById('set-tagline').value = s.site_tagline || '';
     document.getElementById('set-announcement').value = s.announcement_text || '';
@@ -7240,7 +7295,15 @@
       feature_sms_notify: document.getElementById('set-sms')?.checked ? '1' : '0',
       ...collectSmtpSettings(),
       ...collectSeoSettings(),
+      ...collectBnSettings(),
     };
+  }
+
+  // Bengali twins of text settings: stored as "<key>_bn" in site_settings (applied on /bn/ by lib/i18nContent.js)
+  function collectBnSettings() {
+    const out = {};
+    document.querySelectorAll('[data-bn-setting]').forEach((el) => { out[el.dataset.bnSetting + '_bn'] = el.value.trim(); });
+    return out;
   }
 
   const SETTINGS_STORE_TABS = new Set(['store', 'contact', 'footer']);

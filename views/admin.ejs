@@ -560,6 +560,17 @@
           <div class="card product-form-card">
             <form id="blog-form">
               <input type="hidden" id="blog-id" value="">
+              <div class="lang-tabs" id="blog-lang-tabs" role="tablist">
+                <button type="button" class="lang-tab is-active" data-blog-lang="main" role="tab">বাংলা (original)</button>
+                <button type="button" class="lang-tab" data-blog-lang="en" role="tab">English <span class="bn-badge bn-badge--no" id="blog-en-badge">Not translated</span></button>
+              </div>
+              <div id="blog-pane-en" hidden>
+                <small class="form-hint" style="display:block;margin-bottom:10px">English version optional. Khali rakhle /en/blog e Bengali post-i dekhabe. Slug, image, SEO, status "বাংলা" tab er-i.</small>
+                <div class="form-group"><label class="form-label">Title (English)</label><input class="form-input" id="blog-en-title" maxlength="255"></div>
+                <div class="form-group"><label class="form-label">Short excerpt (English)</label><textarea class="form-input form-textarea" id="blog-en-excerpt" rows="3" maxlength="2000"></textarea></div>
+                <div class="form-group blog-editor-group"><label class="form-label">Article body (English)</label><textarea class="form-input form-textarea rich-editor-placeholder" id="blog-en-content" rows="1"></textarea></div>
+              </div>
+              <div id="blog-pane-main">
               <div class="form-section-title">Post details</div>
               <div class="form-group"><label class="form-label">Title *</label><input class="form-input" id="blog-title" required maxlength="255" placeholder="Blog post title"></div>
               <div class="form-group"><label class="form-label">URL slug</label><input class="form-input" id="blog-slug" placeholder="auto from title"><small class="form-hint">Live URL: <span id="blog-url-preview">/blog/your-slug</span></small></div>
@@ -584,6 +595,7 @@
               </div>
               <div class="form-section-title">Content</div>
               <div class="form-group blog-editor-group"><label class="form-label">Article body *</label><p class="form-hint" style="margin:0 0 8px;">Drag & drop images into the editor, or use the image button in the toolbar.</p><textarea class="form-input form-textarea rich-editor-placeholder" id="blog-content" rows="1" placeholder="Write your blog article…"></textarea></div>
+              </div>
               <details class="form-seo-panel" id="blog-seo-panel">
                 <summary class="form-seo-summary"><i class="ti ti-search"></i> SEO &amp; Search (optional)</summary>
                 <div class="form-seo-body">
@@ -997,6 +1009,37 @@
                     <div class="form-group"><label class="form-label">Tagline</label><input class="form-input" id="set-tagline" placeholder="Comfort your life"></div>
                   </div>
                   <div class="form-group"><label class="form-label">Announcement bar</label><input class="form-input" id="set-announcement" placeholder="Free delivery on orders over ৳500"></div>
+                </div>
+              </div>
+              <div class="settings-card">
+                <div class="settings-card-head">
+                  <div class="settings-card-icon settings-card-icon--green"><i class="ti ti-language"></i></div>
+                  <div>
+                    <h3 class="settings-card-title">বাংলা texts (Bengali)</h3>
+                    <p class="settings-card-desc">/bn/ page e ei text gula dekhabe. Khali rakhle English text-i dekhabe. Settings save korle ei gula-o save hoy.</p>
+                  </div>
+                </div>
+                <div class="settings-card-body">
+                  <div class="form-group"><label class="form-label">Announcement bar (বাংলা)</label><input class="form-input" data-bn-setting="announcement_text" lang="bn"></div>
+                  <div class="form-group"><label class="form-label">Tagline (বাংলা)</label><input class="form-input" data-bn-setting="site_tagline" lang="bn"></div>
+                  <div class="form-group"><label class="form-label">Footer description (বাংলা)</label><textarea class="form-input form-textarea" rows="2" data-bn-setting="footer_desc" lang="bn"></textarea></div>
+                  <div class="form-group"><label class="form-label">Address (বাংলা)</label><input class="form-input" data-bn-setting="contact_address" lang="bn"></div>
+                  <div class="form-group"><label class="form-label">Store hours (বাংলা)</label><input class="form-input" data-bn-setting="store_hours" lang="bn"></div>
+                  <div class="form-group"><label class="form-label">Marketing card 1 — title (বাংলা)</label><input class="form-input" data-bn-setting="marketing_card1_title" lang="bn"></div>
+                  <div class="form-group"><label class="form-label">Marketing card 1 — text (বাংলা)</label><textarea class="form-input form-textarea" rows="2" data-bn-setting="marketing_card1_desc" lang="bn"></textarea></div>
+                  <div class="form-group"><label class="form-label">Marketing card 1 — button (বাংলা)</label><input class="form-input" data-bn-setting="marketing_card1_btn" lang="bn"></div>
+                  <div class="form-group"><label class="form-label">Marketing card 2 — title (বাংলা)</label><input class="form-input" data-bn-setting="marketing_card2_title" lang="bn"></div>
+                  <div class="form-group"><label class="form-label">Marketing card 2 — text (বাংলা)</label><textarea class="form-input form-textarea" rows="2" data-bn-setting="marketing_card2_desc" lang="bn"></textarea></div>
+                  <div class="form-group"><label class="form-label">Marketing card 2 — button (বাংলা)</label><input class="form-input" data-bn-setting="marketing_card2_btn" lang="bn"></div>
+                  <details class="form-seo-panel"><summary class="form-seo-summary"><i class="ti ti-file-text"></i> Legal pages (বাংলা)</summary>
+                    <div class="form-seo-body">
+                    <div class="form-group"><label class="form-label">Privacy policy (বাংলা, HTML)</label><textarea class="form-input form-textarea" rows="6" data-bn-setting="legal_privacy_content" lang="bn"></textarea></div>
+                    <div class="form-group"><label class="form-label">Terms (বাংলা, HTML)</label><textarea class="form-input form-textarea" rows="6" data-bn-setting="legal_terms_content" lang="bn"></textarea></div>
+                    <div class="form-group"><label class="form-label">Return policy (বাংলা, HTML)</label><textarea class="form-input form-textarea" rows="6" data-bn-setting="legal_return_content" lang="bn"></textarea></div>
+                    <div class="form-group"><label class="form-label">Pre-order policy (বাংলা, HTML)</label><textarea class="form-input form-textarea" rows="6" data-bn-setting="legal_preorder_content" lang="bn"></textarea></div>
+                    <div class="form-group"><label class="form-label">Reward points (বাংলা, HTML)</label><textarea class="form-input form-textarea" rows="6" data-bn-setting="legal_points_content" lang="bn"></textarea></div>
+                    </div>
+                  </details>
                 </div>
               </div>
             </div>
@@ -1736,7 +1779,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
 <script src="/js/product-description-html.js?v=1"></script>
-<script src="/js/admin-rich-editor.js?v=16"></script>
-<script src="/js/admin.js?v=154"></script>
+<script src="/js/admin-rich-editor.js?v=17"></script>
+<script src="/js/admin.js?v=158"></script>
 </body>
 </html>

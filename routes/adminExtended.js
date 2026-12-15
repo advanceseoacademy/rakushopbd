@@ -1447,6 +1447,23 @@ module.exports = function registerExtendedAdminRoutes(router, deps) {
     }
   });
 
+  // English version of a (Bengali) blog post: en_title / en_excerpt / en_content. Separate so the normal save is untouched.
+  router.put('/blog/posts/:id/en', requireAdmin, async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      if (!id) return res.status(400).json({ ok: false, error: 'Invalid post id' });
+      const t = String(req.body?.title || '').trim().slice(0, 255) || null;
+      const ex = String(req.body?.excerpt || '').trim().slice(0, 2000) || null;
+      let c = String(req.body?.content || '').trim().slice(0, 80000);
+      if (c === '<p><br></p>') c = '';
+      await query('UPDATE blog_posts SET en_title = ?, en_excerpt = ?, en_content = ? WHERE id = ?', [t, ex, c || null, id]);
+      res.json({ ok: true });
+    } catch (err) {
+      console.error('admin blog en PUT', err);
+      res.status(500).json({ ok: false, error: 'English columns missing — run database/i18n-migration.sql first' });
+    }
+  });
+
   router.delete('/blog/posts/:id', requireAdmin, async (req, res) => {
     try {
       const { ensureBlogPostsTable } = require('../lib/ensureBlogPostsTable');

@@ -1672,12 +1672,11 @@ router.get('/blog/posts', async (req, res) => {
     const offset = (page - 1) * limit;
     const countRows = await query("SELECT COUNT(*) AS total FROM blog_posts WHERE status = 'published'");
     const total = Number(countRows[0]?.total ?? Object.values(countRows[0] || {})[0]) || 0;
-    const rows = await query(
-      `SELECT id, title, slug, excerpt, featured_image_url, image_alt, seo_title, seo_description, status, published_at, created_at, updated_at
+    const listSql = (extra) => `SELECT id, title, slug, excerpt, featured_image_url, image_alt, seo_title, seo_description, status, published_at, created_at, updated_at${extra}
        FROM blog_posts WHERE status = 'published'
-       ORDER BY published_at DESC, id DESC LIMIT ? OFFSET ?`,
-      [limit, offset]
-    );
+       ORDER BY published_at DESC, id DESC LIMIT ? OFFSET ?`;
+    // en_title / en_excerpt exist only after database/i18n-migration.sql: fall back to the old column list
+    const rows = await query(listSql(', en_title, en_excerpt'), [limit, offset]).catch(() => query(listSql(''), [limit, offset]));
     cachePublic(res, 60);
     res.json({
       ok: true,
@@ -1720,7 +1719,8 @@ router.get('/legal-pages/:slug', async (req, res) => {
       return res.status(404).json({ ok: false, error: 'Page not found' });
     }
     const { getSiteSettings } = require('../lib/siteSettings');
-    const settings = await getSiteSettings(query);
+    const { localizeSettings } = require('../lib/i18nContent');
+    const settings = localizeSettings(await getSiteSettings(query), req.lang);   // legal_*_bn overrides on /bn/
     const page = getLegalPageFromSettings(slug, settings);
     cachePublic(res, 300);
     res.json({ ok: true, page });

@@ -31,7 +31,7 @@
     'faq-answer',
   ];
 
-  const BLOG_EDITOR_IDS = ['blog-content'];
+  const BLOG_EDITOR_IDS = ['blog-content', 'blog-en-content'];
 
   const BLOG_TOOLBAR = [
     [{ header: [2, 3, false] }],

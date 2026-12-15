@@ -642,7 +642,7 @@
       apply(window.__RAKU_SEO, { updateJsonLd: false });
       return;
     }
-    const route = (location.pathname || '/').split('/').filter(Boolean);
+    const route = ((window.rakuCurPath ? window.rakuCurPath() : location.pathname) || '/').split('/').filter(Boolean);
     if (!route.length) apply(forHome());
   });
 })();

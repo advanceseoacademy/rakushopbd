@@ -5,7 +5,7 @@
   if (!window.RAKU_STANDALONE) return;
 
   function markHeaderNavActive() {
-    const path = location.pathname.replace(/\/$/, '') || '/';
+    const path = (window.rakuCurPath ? window.rakuCurPath() : location.pathname).replace(/\/$/, '') || '/';
     const activeHref =
       path === '/'
         ? '/'

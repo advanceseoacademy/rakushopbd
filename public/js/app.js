@@ -138,6 +138,9 @@
 })();
 
 document.addEventListener('DOMContentLoaded', function() {
+  // Current path WITHOUT the /bn|/en language prefix (no-op when ENABLE_I18N is off).
+  const curPath = () => (window.rakuLang && window.rakuStripLang ? window.rakuStripLang(location.pathname || '/') : (location.pathname || '/'));
+  const withLang = (p) => (window.rakuPath ? window.rakuPath(p) : p);
   // Redirect old hash URLs (#/account) to clean paths (/account)
   if (location.hash && location.hash.startsWith('#/')) {
     const path = location.hash.slice(1) || '/';
@@ -198,7 +201,7 @@ document.addEventListener('DOMContentLoaded', function() {
       }
       return route;
     }
-    const parts = (location.pathname || '/').split('/').filter(Boolean);
+    const parts = curPath().split('/').filter(Boolean);
     if (!parts.length) return { page: 'home' };
     const [page, param] = parts;
     if (page === 'product' && param) {
@@ -234,6 +237,10 @@ document.addEventListener('DOMContentLoaded', function() {
   let routeRestoring = false;
 
   function buildPath(name, opts = {}) {
+    return withLang(buildPathRaw(name, opts));
+  }
+
+  function buildPathRaw(name, opts = {}) {
     if (name === 'home') return '/';
     if (name === 'product') {
       if (opts.productSlug) return `/product/${encodeURIComponent(opts.productSlug)}`;
@@ -251,7 +258,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function parsePath() {
-    const parts = (location.pathname || '/').split('/').filter(Boolean);
+    const parts = curPath().split('/').filter(Boolean);
     if (!parts.length) return { page: 'home' };
     const [page, param] = parts;
     if (page === 'product' && param) {
@@ -280,7 +287,7 @@ document.addEventListener('DOMContentLoaded', function() {
       contact: '/contact',
       track: '/track',
     };
-    const activeHref = hrefMap[pageName] || null;
+    const activeHref = hrefMap[pageName] ? withLang(hrefMap[pageName]) : null;
     document.querySelectorAll('.navbar-main-link').forEach((link) => {
       link.classList.toggle('is-active', activeHref && link.getAttribute('href') === activeHref);
     });
@@ -339,7 +346,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (name === 'blog') {
       await ensureBlogReady();
       if (window._rakuInitBlogPage) {
-        const parts = (location.pathname || '').split('/').filter(Boolean);
+        const parts = curPath().split('/').filter(Boolean);
         const slug = parts[0] === 'blog' && parts[1] ? decodeURIComponent(parts[1]) : null;
         window._rakuInitBlogPage(slug);
       }
@@ -506,7 +513,7 @@ document.addEventListener('DOMContentLoaded', function() {
   window.addEventListener('popstate', () => {
     if (routeRestoring) return;
     const key = (location.pathname || '/') + (location.search || '');
-    const isProduct = /^\/product\//.test(location.pathname || '');
+    const isProduct = /^\/product\//.test(curPath());
     Promise.resolve(restoreFromUrl()).then(() => {
       // Back/forward: product pages always open at the top; listing pages get their old offset back.
       if (isProduct) window.rakuScrollToTop('auto');
@@ -576,7 +583,7 @@ document.addEventListener('DOMContentLoaded', function() {
   window.showPage = showPage;
   window._rakuRestoreRoute = restoreFromUrl;
   // Restore deep links once navigation helpers exist (before raku:ready in index.ejs).
-  const bootPathParts = (location.pathname || '/').split('/').filter(Boolean);
+  const bootPathParts = curPath().split('/').filter(Boolean);
   if (bootPathParts.length && !window._rakuDidInitialRouteRestore) {
     window._rakuDidInitialRouteRestore = true;
     void restoreFromUrl();

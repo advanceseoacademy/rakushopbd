@@ -95,7 +95,7 @@
     seeAll.addEventListener('click', (e) => {
       e.preventDefault();
       if (window.showPage) window.showPage('blog');
-      else window.location.href = '/blog';
+      else window.location.href = (window.rakuPath || String)('/blog');
     });
   }
 

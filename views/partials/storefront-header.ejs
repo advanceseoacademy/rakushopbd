@@ -10,50 +10,51 @@
  <div class="navbar-inner">
   <div class="navbar-row navbar-row--primary">
    <div class="navbar-mobile-top">
-    <button type="button" class="navbar-hamburger" id="nav-mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-cat-menu">
+    <button type="button" class="navbar-hamburger" id="nav-mobile-menu-btn" aria-label="<%= t('header.open_menu') %>" aria-expanded="false" aria-controls="mobile-cat-menu">
      <span class="navbar-hamburger-line"></span>
      <span class="navbar-hamburger-line"></span>
      <span class="navbar-hamburger-line"></span>
     </button>
-    <a href="/" class="logo site-logo-link" aria-label="RakuShopBD — Home">
+    <a href="<%= locals.langPrefix || '' %>/" class="logo site-logo-link" aria-label="<%= t('header.home_aria') %>">
      <picture>
       <source srcset="/images/rakushopbd-logo-280.webp?v=14" type="image/webp">
-      <img src="/images/rakushopbd-logo.png?v=14" alt="RakuShopBD — Comfort Your Life" class="site-logo-img site-logo-img--header" width="280" height="130">
+      <img src="/images/rakushopbd-logo.png?v=14" alt="<%= t('header.logo_alt') %>" class="site-logo-img site-logo-img--header" width="280" height="130">
      </picture>
     </a>
     <div class="nav-actions nav-actions--header nav-actions--mobile-bar">
-     <a href="#" class="header-icon-btn" id="nav-wishlist-btn" aria-label="Wishlist">
+     <a href="#" class="header-icon-btn" id="nav-wishlist-btn" aria-label="<%= t('header.wishlist') %>">
       <i class="ti ti-heart"></i>
       <span class="header-icon-badge wish-badge" hidden>0</span>
      </a>
-     <a href="/cart" class="header-icon-btn nav-cart-btn" aria-label="Cart">
+     <a href="<%= locals.langPrefix || '' %>/cart" class="header-icon-btn nav-cart-btn" aria-label="<%= t('header.cart') %>">
       <i class="ti ti-shopping-cart"></i>
       <span class="header-icon-badge cart-badge" hidden>0</span>
      </a>
      <a href="#" class="header-icon-btn header-account-btn header-account-btn--text" id="nav-account-btn" aria-label="Sign up">
-      <span class="header-account-text" id="nav-account-label">Sign Up</span>
+      <span class="header-account-text" id="nav-account-label"><%= t('header.signup_label') %></span>
      </a>
     </div>
    </div>
    <div class="navbar-search-row">
     <div class="search-wrap" id="header-search-wrap">
      <div class="search-bar">
-      <select class="search-select" id="search-category" aria-label="Category">
-       <option value="all">All Products</option>
+      <select class="search-select" id="search-category" aria-label="<%= t('header.search_category_aria') %>">
+       <option value="all"><%= t('header.search_all_products') %></option>
       </select>
       <div class="search-field">
-       <input class="search-input" id="search-input" type="search" role="combobox" autocomplete="off" placeholder="Search for product" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="search-suggest" aria-expanded="false">
-       <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden><i class="ti ti-x"></i></button>
-       <button type="button" class="search-btn" id="search-btn" aria-label="Search"><i class="ti ti-search"></i></button>
+       <input class="search-input" id="search-input" type="search" role="combobox" autocomplete="off" placeholder="<%= t('header.search_placeholder') %>" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="search-suggest" aria-expanded="false">
+       <button type="button" class="search-clear" id="search-clear" aria-label="<%= t('header.search_clear') %>" hidden><i class="ti ti-x"></i></button>
+       <button type="button" class="search-btn" id="search-btn" aria-label="<%= t('header.search_button') %>"><i class="ti ti-search"></i></button>
       </div>
      </div>
      <div class="search-suggest" id="search-suggest" role="listbox" hidden></div>
     </div>
+    <%- include('lang-switch', { variant: 'mobile' }) %>
    </div>
    <a href="tel:+8801339411587" class="header-support" id="header-support">
     <span class="header-support-icon" aria-hidden="true"><i class="ti ti-phone"></i></span>
     <span class="header-support-body">
-     <span class="header-support-label">Support</span>
+     <span class="header-support-label"><%= t('header.support') %></span>
      <strong class="header-support-phone" id="header-support-phone">+880 1339-411587</strong>
     </span>
    </a>
@@ -61,31 +62,32 @@
   <div class="navbar-row navbar-row--secondary">
    <div class="navbar-browse-wrap">
     <button type="button" class="navbar-browse-btn" id="nav-browse-cats-btn" aria-expanded="false" aria-controls="header-cat-dropdown">
-     Browse Categories <i class="ti ti-chevron-down"></i>
+     <%= t('header.browse_categories') %> <i class="ti ti-chevron-down"></i>
     </button>
     <div class="header-cat-dropdown" id="header-cat-dropdown" hidden>
      <div class="header-cat-dropdown-inner" id="header-cat-dropdown-list"></div>
     </div>
    </div>
-   <nav class="navbar-main-nav" id="navbar-main-nav" aria-label="Main navigation">
-    <a href="/" class="navbar-main-link navbar-main-link--plain">Home</a>
-    <a href="/appointment" class="navbar-main-link navbar-main-link--plain">Appointment</a>
-    <a href="/track" class="navbar-main-link navbar-main-link--plain">Track Order</a>
-    <a href="/faq" class="navbar-main-link navbar-main-link--plain">FAQ</a>
-    <a href="/blog" class="navbar-main-link navbar-main-link--plain">Blog</a>
-    <a href="/contact" class="navbar-main-link navbar-main-link--plain">Contact</a>
+   <nav class="navbar-main-nav" id="navbar-main-nav" aria-label="<%= t('header.main_nav_aria') %>">
+    <a href="<%= locals.langPrefix || '' %>/" class="navbar-main-link navbar-main-link--plain"><%= t('nav.home') %></a>
+    <a href="<%= locals.langPrefix || '' %>/appointment" class="navbar-main-link navbar-main-link--plain"><%= t('nav.appointment') %></a>
+    <a href="<%= locals.langPrefix || '' %>/track" class="navbar-main-link navbar-main-link--plain"><%= t('nav.track_order') %></a>
+    <a href="<%= locals.langPrefix || '' %>/faq" class="navbar-main-link navbar-main-link--plain"><%= t('nav.faq') %></a>
+    <a href="<%= locals.langPrefix || '' %>/blog" class="navbar-main-link navbar-main-link--plain"><%= t('nav.blog') %></a>
+    <a href="<%= locals.langPrefix || '' %>/contact" class="navbar-main-link navbar-main-link--plain"><%= t('nav.contact') %></a>
    </nav>
    <div class="nav-actions nav-actions--header nav-actions--desktop-bar">
-    <a href="#" class="header-icon-btn" id="nav-wishlist-btn-desktop" aria-label="Wishlist">
+    <%- include('lang-switch', { variant: 'bar' }) %>
+    <a href="#" class="header-icon-btn" id="nav-wishlist-btn-desktop" aria-label="<%= t('header.wishlist') %>">
      <i class="ti ti-heart"></i>
      <span class="header-icon-badge wish-badge" hidden>0</span>
     </a>
-    <a href="/cart" class="header-icon-btn nav-cart-btn" aria-label="Cart">
+    <a href="<%= locals.langPrefix || '' %>/cart" class="header-icon-btn nav-cart-btn" aria-label="<%= t('header.cart') %>">
      <i class="ti ti-shopping-cart"></i>
      <span class="header-icon-badge cart-badge" hidden>0</span>
     </a>
     <a href="#" class="header-icon-btn header-account-btn header-account-btn--text" id="nav-account-btn-desktop" aria-label="Sign up">
-     <span class="header-account-text" id="nav-account-label-desktop">Sign Up</span>
+     <span class="header-account-text" id="nav-account-label-desktop"><%= t('header.signup_label') %></span>
     </a>
    </div>
   </div>
@@ -97,28 +99,29 @@
  <div class="mobile-cat-menu-backdrop" id="mobile-cat-menu-backdrop"></div>
  <aside class="mobile-cat-menu-panel" role="dialog" aria-modal="true" aria-labelledby="mobile-cat-menu-title">
  <div class="mobile-cat-menu-header">
- <h2 id="mobile-cat-menu-title">Categories</h2>
- <button type="button" class="mobile-cat-menu-close" id="mobile-cat-menu-close" aria-label="Close menu"><i class="ti ti-x"></i></button>
+ <h2 id="mobile-cat-menu-title"><%= t('nav.categories') %></h2>
+ <button type="button" class="mobile-cat-menu-close" id="mobile-cat-menu-close" aria-label="<%= t('header.close_menu') %>"><i class="ti ti-x"></i></button>
  </div>
+ <% if (locals.i18nEnabled && locals.langUrls) { %><div class="mobile-cat-lang"><span class="mobile-cat-lang-label"><%= t('common.lang_switch_label') %> / ভাষা</span><%- include('lang-switch', { variant: 'drawer' }) %></div><% } %>
  <nav class="mobile-cat-menu-list" id="mobile-cat-menu-list"></nav>
- <nav class="mobile-cat-menu-extra" aria-label="Pages">
-  <a href="/" class="mobile-cat-link"><i class="ti ti-home"></i> Home</a>
-  <a href="/track" class="mobile-cat-link"><i class="ti ti-truck-delivery"></i> Track Order</a>
-  <a href="/appointment" class="mobile-cat-link"><i class="ti ti-calendar"></i> Appointment</a>
-  <a href="/faq" class="mobile-cat-link"><i class="ti ti-help-circle"></i> FAQ</a>
-  <a href="/blog" class="mobile-cat-link"><i class="ti ti-file-text"></i> Blog</a>
-  <a href="/contact" class="mobile-cat-link"><i class="ti ti-mail"></i> Contact</a>
+ <nav class="mobile-cat-menu-extra" aria-label="<%= t('header.pages_aria') %>">
+  <a href="<%= locals.langPrefix || '' %>/" class="mobile-cat-link"><i class="ti ti-home"></i> <%= t('nav.home') %></a>
+  <a href="<%= locals.langPrefix || '' %>/track" class="mobile-cat-link"><i class="ti ti-truck-delivery"></i> <%= t('nav.track_order') %></a>
+  <a href="<%= locals.langPrefix || '' %>/appointment" class="mobile-cat-link"><i class="ti ti-calendar"></i> <%= t('nav.appointment') %></a>
+  <a href="<%= locals.langPrefix || '' %>/faq" class="mobile-cat-link"><i class="ti ti-help-circle"></i> <%= t('nav.faq') %></a>
+  <a href="<%= locals.langPrefix || '' %>/blog" class="mobile-cat-link"><i class="ti ti-file-text"></i> <%= t('nav.blog') %></a>
+  <a href="<%= locals.langPrefix || '' %>/contact" class="mobile-cat-link"><i class="ti ti-mail"></i> <%= t('nav.contact') %></a>
   <div class="mobile-menu-group open">
     <button type="button" class="mobile-menu-group-toggle" aria-expanded="true">
-      <span><i class="ti ti-files"></i> <span id="mobile-legal-menu-label">Legal</span></span>
+      <span><i class="ti ti-files"></i> <span id="mobile-legal-menu-label"><%= t('nav.legal') %></span></span>
       <i class="ti ti-chevron-down"></i>
     </button>
     <div class="mobile-menu-sub">
-      <a href="/privacy-policy" class="mobile-cat-link mobile-cat-link--sub"><i class="ti ti-shield-lock"></i> Privacy Policy</a>
-      <a href="/terms-and-conditions" class="mobile-cat-link mobile-cat-link--sub"><i class="ti ti-file-text"></i> Terms &amp; Conditions</a>
-      <a href="/return-policy" class="mobile-cat-link mobile-cat-link--sub"><i class="ti ti-refresh"></i> Return Policy</a>
-      <a href="/pre-order-policy" class="mobile-cat-link mobile-cat-link--sub"><i class="ti ti-clock-hour-4"></i> Pre-Order Policy</a>
-      <a href="/reward-point-policy" class="mobile-cat-link mobile-cat-link--sub"><i class="ti ti-award"></i> Reward Point Policy</a>
+      <a href="<%= locals.langPrefix || '' %>/privacy-policy" class="mobile-cat-link mobile-cat-link--sub"><i class="ti ti-shield-lock"></i> <%= t('nav.privacy') %></a>
+      <a href="<%= locals.langPrefix || '' %>/terms-and-conditions" class="mobile-cat-link mobile-cat-link--sub"><i class="ti ti-file-text"></i> <%= t('nav.terms') %></a>
+      <a href="<%= locals.langPrefix || '' %>/return-policy" class="mobile-cat-link mobile-cat-link--sub"><i class="ti ti-refresh"></i> <%= t('nav.return') %></a>
+      <a href="<%= locals.langPrefix || '' %>/pre-order-policy" class="mobile-cat-link mobile-cat-link--sub"><i class="ti ti-clock-hour-4"></i> <%= t('nav.preorder') %></a>
+      <a href="<%= locals.langPrefix || '' %>/reward-point-policy" class="mobile-cat-link mobile-cat-link--sub"><i class="ti ti-award"></i> <%= t('nav.points') %></a>
     </div>
   </div>
  </nav>

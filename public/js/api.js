@@ -218,7 +218,7 @@
   async function apiFetch(url, options) {
     try {
       const res = await fetch(API + url, {
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...(window.rakuLang ? { 'X-Lang': window.rakuLang } : {}) },
         credentials: 'same-origin',
         ...options,
       });
@@ -439,7 +439,7 @@
   function openCartPage(cartData) {
     if (cartData?.ok) window._rakuPendingCartPaint = cartData;
     if (window.showPage) window.showPage('cart');
-    else window.location.href = '/cart';
+    else window.location.href = (window.rakuPath || String)('/cart');
   }
 
   function applyCartButtonsUI() {
@@ -2381,7 +2381,7 @@
             if (url.startsWith('#/')) url = url.slice(1);
             else if (url.startsWith('#')) url = '/' + url.slice(1);
             if (url.startsWith('/')) {
-              history.pushState(null, '', url);
+              history.pushState(null, '', (window.rakuPath || String)(url));
               if (window._rakuRestoreRoute) window._rakuRestoreRoute();
             } else {
               window.location.href = url;
@@ -2459,7 +2459,7 @@
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         if (window.RAKU_STANDALONE || !window.showPage) {
-          window.location.href = '/account';
+          window.location.href = (window.rakuPath || String)('/account');
           return;
         }
         window.showPage('account');
@@ -3360,7 +3360,7 @@
       return false;
     }
     if (window.RAKU_STANDALONE) {
-      window.location.href = '/checkout';
+      window.location.href = (window.rakuPath || String)('/checkout');
       return true;
     }
     if (window.showPage) {
@@ -3368,7 +3368,7 @@
       await renderCheckout();
       return true;
     }
-    window.location.href = '/checkout';
+    window.location.href = (window.rakuPath || String)('/checkout');
     return true;
   }
 
@@ -3411,7 +3411,7 @@
     if (backBtn && !backBtn._rakuBound) {
       backBtn._rakuBound = true;
       backBtn.onclick = () => {
-        if (window.RAKU_STANDALONE) window.location.href = '/cart';
+        if (window.RAKU_STANDALONE) window.location.href = (window.rakuPath || String)('/cart');
         else if (window.showPage) window.showPage('cart');
       };
     }
@@ -3670,7 +3670,7 @@
       }
       return;
     }
-    window.location.href = id ? `/track?id=${encodeURIComponent(id)}` : '/track';
+    window.location.href = (window.rakuPath || String)(id ? `/track?id=${encodeURIComponent(id)}` : '/track');
   }
 
   window._rakuOpenTrackOrder = () => {
@@ -4174,10 +4174,10 @@
     bindRewardRedeemApply();
     hookNavigation();
 
-    const pathParts = (location.pathname || '/').split('/').filter(Boolean);
+    const pathParts = ((window.rakuCurPath ? window.rakuCurPath() : location.pathname) || '/').split('/').filter(Boolean);
     const isHome = pathParts.length === 0;
-    const onCart = /^\/cart\/?$/.test(location.pathname);
-    const onCheckout = /^\/checkout\/?$/.test(location.pathname);
+    const onCart = /^\/cart\/?$/.test((window.rakuCurPath ? window.rakuCurPath() : location.pathname));
+    const onCheckout = /^\/checkout\/?$/.test((window.rakuCurPath ? window.rakuCurPath() : location.pathname));
 
     const scheduleSessionSync = () => {
       const run = () => {

@@ -964,7 +964,7 @@
   function matchPreloadedProduct() {
     const pre = window.__RAKU_PRELOAD_PRODUCT;
     if (!pre?.ok || !pre.product) return null;
-    const m = (location.pathname || '').match(/^\/product\/([^/]+)\/?$/);
+    const m = ((window.rakuCurPath ? window.rakuCurPath() : location.pathname) || '').match(/^\/product\/([^/]+)\/?$/);
     if (!m) return null;
     const ref = decodeURIComponent(m[1]);
     const p = pre.product;

@@ -107,7 +107,7 @@
   }
 
   function isHomeRoute() {
-    const parts = (location.pathname || '/').split('/').filter(Boolean);
+    const parts = ((window.rakuCurPath ? window.rakuCurPath() : location.pathname) || '/').split('/').filter(Boolean);
     if (parts.length > 0) return false;
     if (window._rakuVisiblePage && window._rakuVisiblePage !== 'home') return false;
     return isHomePageVisible();

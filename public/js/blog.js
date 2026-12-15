@@ -49,7 +49,7 @@
   }
 
   function currentBlogSlug() {
-    const parts = (location.pathname || '').split('/').filter(Boolean);
+    const parts = ((window.rakuCurPath ? window.rakuCurPath() : location.pathname) || '').split('/').filter(Boolean);
     if (parts[0] === 'blog' && parts[1]) return decodeURIComponent(parts[1]);
     // Only trust SSR slug when URL is still a single-post path.
     if (parts[0] === 'blog' && !parts[1] && window.__RAKU_BLOG_SLUG) {

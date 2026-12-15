@@ -217,6 +217,6 @@
   });
 
   document.addEventListener('raku:ready', () => {
-    if (/^\/appointment\/?$/.test(location.pathname)) initAppointmentPage();
+    if (/^\/appointment\/?$/.test((window.rakuCurPath ? window.rakuCurPath() : location.pathname))) initAppointmentPage();
   });
 })();

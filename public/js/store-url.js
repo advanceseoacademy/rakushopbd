@@ -35,8 +35,9 @@
 
   function withShopOrigin(path) {
     const p = String(path || '').trim();
-    if (!p || !p.startsWith('/') || !shopOrigin()) return p;
-    return shopOrigin() + p;
+    if (!p || !p.startsWith('/')) return p;
+    const lp = global.rakuPath ? global.rakuPath(p) : p;
+    return shopOrigin() ? shopOrigin() + lp : lp;
   }
 
   function rakuShopUrl(input) {
@@ -77,7 +78,8 @@
   }
 
   function pageFromPath(path) {
-    const clean = String(path || '').trim().replace(/\/+$/, '') || '/';
+    const stripped = global.rakuStripLang ? global.rakuStripLang(String(path || '')) : String(path || '');
+    const clean = stripped.trim().replace(/\/+$/, '') || '/';
     return INTERNAL_PATH_PAGES[clean] || null;
   }
 

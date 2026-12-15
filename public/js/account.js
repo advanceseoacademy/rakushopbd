@@ -1458,7 +1458,7 @@
   function openTrackPanel(orderNumber) {
     if (!switchPanel('track')) {
       const id = encodeURIComponent(String(orderNumber || '').trim());
-      window.location.href = id ? `/track?id=${id}` : '/track';
+      window.location.href = (window.rakuPath || String)(id ? `/track?id=${id}` : '/track');
       return;
     }
     const input = document.getElementById('acc-track-order-id');

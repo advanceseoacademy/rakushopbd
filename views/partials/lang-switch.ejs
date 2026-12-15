@@ -1,0 +1,7 @@
+<%# Language pill "বাংলা | EN". Both links point at the SAME page in the other language (crawlable). Rendered only when ENABLE_I18N=1 and the page has a language prefix. %>
+<% if (locals.i18nEnabled && locals.langUrls) { var _cur = locals.lang || 'en'; var _v = locals.variant || 'bar'; %>
+<div class="lang-switch lang-switch--<%= _v %>" role="group" aria-label="<%= t('common.lang_switch_label') %>">
+ <a lang="bn" hreflang="bn" data-lang="bn" href="<%= langUrls.bn %>" class="<%= _cur === 'bn' ? 'on' : '' %>" aria-label="<%= t('common.lang_switch_to_bn') %>"<%- _cur === 'bn' ? ' aria-current="true"' : '' %>><%= t('common.lang_bn') %></a>
+ <a lang="en" hreflang="en" data-lang="en" href="<%= langUrls.en %>" class="<%= _cur === 'en' ? 'on' : '' %>" aria-label="<%= t('common.lang_switch_to_en') %>"<%- _cur === 'en' ? ' aria-current="true"' : '' %>><%= t('common.lang_en') %></a>
+</div>
+<% } %>

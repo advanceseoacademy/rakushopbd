@@ -1130,5 +1130,9 @@
   "vb.track_help3": "এই পেজে পেস্ট করে “ট্র্যাক” চাপুন।",
   "vb.track_help4": "স্ট্যাটাস দেখুন: পেন্ডিং / কনফার্মড / শিপড / ডেলিভার্ড।",
   "vb.lang_aria": "/ ভাষা",
-  "cart.empty_perk": "৳২,৫০০-এর উপরে ফ্রি ডেলিভারি"
+  "cart.empty_perk": "৳২,৫০০-এর উপরে ফ্রি ডেলিভারি",
+  "product.free_delivery_over": "৳{{amt}}-এর বেশি অর্ডারে ফ্রি ডেলিভারি",
+  "product.earn_pre": "পাবেন",
+  "product.earn_post": "রিওয়ার্ড পয়েন্ট",
+  "product.after_delivery": "ডেলিভারির পর"
 }

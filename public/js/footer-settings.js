@@ -171,8 +171,33 @@
     return window.rakuShopUrl ? window.rakuShopUrl(p) : p;
   }
 
+  // Admin-editable labels are stored in English; the stock defaults get their Bengali text on /bn/ (custom wording stays as typed).
+  function localizeFooterLabel(label) {
+    const map = {
+      'About Us': rakuT('footer.about_us', null, 'About Us'),
+      'Home': rakuT('footer.home', null, 'Home'),
+      'All Categories': rakuT('footer.all_categories', null, 'All Categories'),
+      'My Cart': rakuT('footer.my_cart', null, 'My Cart'),
+      'My Account': rakuT('footer.my_account', null, 'My Account'),
+      'Track Order': rakuT('footer.track_order', null, 'Track Order'),
+      'Book Appointment': rakuT('footer.book_appointment', null, 'Book Appointment'),
+      'Shipping Info': rakuT('footer.shipping_info', null, 'Shipping Info'),
+      'FAQ': rakuT('footer.faq', null, 'FAQ'),
+      'Contact Us': rakuT('footer.contact_us', null, 'Contact Us'),
+      'Reseller': rakuT('footer.reseller', null, 'Reseller'),
+      'Legal': rakuT('footer.legal', null, 'Legal'),
+      'Privacy Policy': rakuT('nav.privacy', null, 'Privacy Policy'),
+      'Terms & Conditions': rakuT('nav.terms', null, 'Terms & Conditions'),
+      'Return Policy': rakuT('nav.return', null, 'Return Policy'),
+      'Pre-Order Policy': rakuT('nav.preorder', null, 'Pre-Order Policy'),
+      'Reward Point Policy': rakuT('nav.points', null, 'Reward Point Policy'),
+    };
+    const key = String(label || '').trim();
+    return Object.prototype.hasOwnProperty.call(map, key) ? map[key] : label;
+  }
+
   function linkHtml(link, usePageRoutes) {
-    const label = escapeHtml(link.label || 'Link');
+    const label = escapeHtml(localizeFooterLabel(link.label || 'Link'));
     if (link.page) {
       if (usePageRoutes) {
         const href = escapeHtml(shopHref(PAGE_HREFS[link.page] || '/'));
@@ -333,11 +358,11 @@
 
     const legalHeading = document.getElementById('footer-legal-heading');
     if (legalHeading) {
-      legalHeading.textContent = (settings.footer_legal_heading || '').trim() || 'Legal';
+      legalHeading.textContent = localizeFooterLabel((settings.footer_legal_heading || '').trim() || 'Legal');
     }
     const mobileLegalLabel = document.getElementById('mobile-legal-menu-label');
     if (mobileLegalLabel) {
-      mobileLegalLabel.textContent = (settings.footer_legal_heading || '').trim() || 'Legal';
+      mobileLegalLabel.textContent = localizeFooterLabel((settings.footer_legal_heading || '').trim() || 'Legal');
     }
 
     const legalLinks = [

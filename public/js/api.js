@@ -453,9 +453,9 @@
       btn.classList.toggle('in-cart', inCart);
       btn.disabled = false;
       if (inCart) {
-        btn.innerHTML = '<i class="ti ti-shopping-cart"></i> View Cart';
+        btn.innerHTML = '<i class="ti ti-shopping-cart"></i> ' + rakuT('product.view_cart', null, 'View Cart');
       } else if (!btn.classList.contains('added')) {
-        btn.innerHTML = '<i class="ti ti-shopping-cart-plus"></i> Add to Cart';
+        btn.innerHTML = '<i class="ti ti-shopping-cart-plus"></i> ' + rakuT('product.add_to_cart', null, 'Add to Cart');
       }
     });
   }
@@ -468,9 +468,9 @@
     btn.disabled = false;
     btn.classList.toggle('in-cart', inCart);
     if (inCart) {
-      btn.innerHTML = '<i class="ti ti-shopping-cart"></i> View Cart';
+      btn.innerHTML = '<i class="ti ti-shopping-cart"></i> ' + rakuT('product.view_cart', null, 'View Cart');
     } else {
-      btn.innerHTML = '<i class="ti ti-shopping-cart-plus"></i> Add to Cart';
+      btn.innerHTML = '<i class="ti ti-shopping-cart-plus"></i> ' + rakuT('product.add_to_cart', null, 'Add to Cart');
     }
   }
 
@@ -2290,7 +2290,7 @@
     const starsEl = document.querySelector('#page-product .pv-stars');
     const rNum = document.querySelector('#page-product .pv-rating-num');
     const countLabel = n ? `(${n} Review${n !== 1 ? 's' : ''})` : rakuT('product.no_reviews_yet', null, '(No reviews yet)');
-    if (tabBtn) tabBtn.textContent = n ? `Reviews (${n})` : rakuT('product.tab_reviews', null, 'Reviews');
+    if (tabBtn) tabBtn.textContent = n ? rakuT('product.tab_reviews', null, 'Reviews') + ' (' + n + ')' : rakuT('product.tab_reviews', null, 'Reviews');
     if (pvRev) pvRev.textContent = countLabel;
     if (starsEl) starsEl.textContent = n ? stars(avg) : '☆☆☆☆☆';
     if (rNum) {

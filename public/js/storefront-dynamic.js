@@ -167,7 +167,7 @@
       delBox.innerHTML = `
         <div class="pv-delivery-item"><i class="ti ti-circle-check-filled"></i> ${rakuT('product.delivery_dhaka', null, 'Delivery in 1–2 days within Dhaka')}</div>
         <div class="pv-delivery-item"><i class="ti ti-circle-check-filled"></i> ${rakuT('product.delivery_nationwide', null, 'Nationwide delivery in 3–5 days')}</div>
-        <div class="pv-delivery-item"><i class="ti ti-circle-check-filled"></i> Free delivery on orders over ৳${escapeHtml(freeMinLabel)}</div>
+        <div class="pv-delivery-item"><i class="ti ti-circle-check-filled"></i> ${escapeHtml(rakuT('product.free_delivery_over', { amt: freeMinLabel }, 'Free delivery on orders over ৳{{amt}}'))}</div>
         <div class="pv-delivery-item"><i class="ti ti-circle-check-filled"></i> ${rakuT('product.return_7_days', null, '7-day return policy')}</div>`;
     }
   }
@@ -872,7 +872,9 @@
     const rev = document.querySelector('#page-product .pv-reviews');
     if (rev) {
       rev.textContent = reviewCount
-        ? `(${reviewCount} Review${reviewCount !== 1 ? 's' : ''})`
+        ? (reviewCount === 1
+          ? rakuT('product.reviews_paren_one', { count: reviewCount }, '({{count}} Review)')
+          : rakuT('product.reviews_paren_many', { count: reviewCount }, '({{count}} Reviews)'))
         : rakuT('product.no_reviews_yet', null, '(No reviews yet)');
     }
     const sold = document.querySelector('#page-product .pv-sold');
@@ -918,8 +920,8 @@
       const s = Number(p.stock) || 0;
       stock.innerHTML =
         s > 0
-          ? `<i class="ti ti-circle-check-filled"></i> In stock`
-          : `<i class="ti ti-alert-circle"></i> Out of stock`;
+          ? `<i class="ti ti-circle-check-filled"></i> ${rakuT('product.in_stock', null, 'In stock')}`
+          : `<i class="ti ti-alert-circle"></i> ${rakuT('product.out_of_stock', null, 'Out of stock')}`;
       stock.style.color = s > 0 ? 'var(--green)' : 'var(--accent)';
     }
 

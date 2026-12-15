@@ -17,7 +17,7 @@
           </div>
           <button type="button" class="trk-btn" id="trk-submit"><i class="ti ti-search"></i> <%= t('track.button') %></button>
         </form>
-        <div class="trk-hint">Tip: Order ID Success page‑এ থাকে; ফোন নম্বর অর্ডারের সময় যেটা দিয়েছিলেন।</div>
+        <div class="trk-hint"><%- t('vb.track_tip') %></div>
         <div class="trk-result" id="trk-result" hidden></div>
       </div>
     </div>
@@ -25,7 +25,7 @@
     <div class="trk-card">
       <div class="trk-head">
         <h2 class="trk-title"><i class="ti ti-info-circle"></i> <%= t('appt.how_title') %></h2>
-        <p class="trk-sub">Order ID দিয়ে track করলে আপনি status, items এবং total দেখতে পারবেন।</p>
+        <p class="trk-sub"><%- t('vb.track_help1') %></p>
       </div>
       <div class="trk-body">
         <div class="trk-step"><i class="ti ti-receipt"></i><div><b><%= t('track.step1') %></b><span><%- t('vb.track_help2') %></span></div></div>

@@ -103,12 +103,12 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
    <article class="trust-section-card trust-section-card--pink">
     <div class="trust-section-icon" aria-hidden="true"><i class="ti ti-shield-check"></i></div>
     <h3 class="trust-section-title"><%- t('vb.trust_authentic_title') %></h3>
-    <p class="trust-section-text">নকল প্রমাণে সম্পূর্ণ টাকা ফেরতের নিশ্চয়তা।</p>
+    <p class="trust-section-text"><%- t('vb.trust_authentic_text') %></p>
    </article>
    <article class="trust-section-card trust-section-card--amber">
     <div class="trust-section-icon" aria-hidden="true"><i class="ti ti-truck-delivery"></i></div>
     <h3 class="trust-section-title"><%- t('vb.trust_fast_title') %></h3>
-    <p class="trust-section-text">সারাদেশে ৬৪ জেলায় নিরাপদ ও দ্রুত ডেলিভারি।</p>
+    <p class="trust-section-text"><%- t('vb.trust_fast_text') %></p>
    </article>
   </div>
  </section>
@@ -651,7 +651,7 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
  </div>
  <div class="pv-reward-points" id="pv-reward-points" hidden>
    <i class="ti ti-award"></i>
-   <span>Earn <strong id="pv-reward-points-num">0</strong> Reward Points <small style="font-weight:500;opacity:.85;">(after delivery)</small></span>
+   <span><%= t('product.earn_pre') %> <strong id="pv-reward-points-num">0</strong> <%= t('product.earn_post') %> <small style="font-weight:500;opacity:.85;">(<%= t('product.after_delivery') %>)</small></span>
  </div>
 
  <!-- Qty -->
@@ -2093,10 +2093,10 @@ html.account-auth-pending #page-account .acc-user-only { display: none !importan
 <script src="/js/home-hero-slider.js?v=13" defer></script>
 <script src="/js/home-today-deals.js?v=10" defer></script>
 <script src="/js/image-delivery.js?v=3" defer></script>
-<script src="/js/storefront-dynamic.js?v=73" defer></script>
+<script src="/js/storefront-dynamic.js?v=74" defer></script>
 <script src="/js/checkout-config.js?v=1" defer></script>
-<script src="/js/api.js?v=166" defer></script>
-<script src="/js/footer-settings.js?v=20" defer></script>
+<script src="/js/api.js?v=168" defer></script>
+<script src="/js/footer-settings.js?v=21" defer></script>
 <script src="/js/search.js?v=14" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {

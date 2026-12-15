@@ -1130,5 +1130,9 @@
   "vb.track_help3": "Paste it on this page and press “Track”.",
   "vb.track_help4": "See the status: Pending / Confirmed / Shipped / Delivered.",
   "vb.lang_aria": "/ Language",
-  "cart.empty_perk": "Free delivery over ৳2,500"
+  "cart.empty_perk": "Free delivery over ৳2,500",
+  "product.free_delivery_over": "Free delivery on orders over ৳{{amt}}",
+  "product.earn_pre": "Earn",
+  "product.earn_post": "Reward Points",
+  "product.after_delivery": "after delivery"
 }

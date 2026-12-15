@@ -32,7 +32,7 @@
       applyMeta(data);
     } catch (_) {
       applyMeta({
-        serviceTypes: [{ value: 'consultation', label: 'Product Consultation' }],
+        serviceTypes: [{ value: 'consultation', label: rakuT('appt.service_consultation', null, 'Product Consultation') }],
         timeSlots: ['10:00 AM – 11:00 AM'],
       });
     }
@@ -45,7 +45,7 @@
       .map((s) => `<option value="${escapeAttr(s.value)}">${escapeHtml(s.label)}</option>`)
       .join('');
     timeSel.innerHTML =
-      '<option value="">Select time</option>' +
+      '<option value="">' + rakuT('appt.select_time', null, 'Select time') + '</option>' +
       (data.timeSlots || [])
         .map((t) => `<option value="${escapeAttr(t)}">${escapeHtml(t)}</option>`)
         .join('');
@@ -116,7 +116,7 @@
       });
       const data = await res.json();
       if (!data.ok) {
-        showErr(errEl, data.error || 'Could not book appointment');
+        showErr(errEl, data.error || rakuT('appt.err_failed', null, 'Could not book appointment'));
         return;
       }
       okEl.innerHTML = `
@@ -133,7 +133,7 @@
         document.getElementById('appt-lookup-phone').value = payload.phone;
       }
     } catch (_) {
-      showErr(errEl, 'Network error. Please try again.');
+      showErr(errEl, rakuT('common.network_error_retry', null, 'Network error. Please try again.'));
     } finally {
       btn.disabled = false;
     }
@@ -155,7 +155,7 @@
       const res = await fetch(API + '/appointments/lookup?' + q.toString());
       const data = await res.json();
       if (!data.ok) {
-        showErr(errEl, data.error || 'Appointment not found');
+        showErr(errEl, data.error || rakuT('appt.err_not_found', null, 'Appointment not found'));
         return;
       }
       const a = data.appointment;
@@ -176,7 +176,7 @@
         </div>`;
       resultEl.hidden = false;
     } catch (_) {
-      showErr(errEl, 'Network error. Please try again.');
+      showErr(errEl, rakuT('common.network_error_retry', null, 'Network error. Please try again.'));
     } finally {
       btn.disabled = false;
     }

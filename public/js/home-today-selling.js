@@ -145,7 +145,7 @@
     const meta = boot?.todaySellingMeta || {};
     const enabled = meta.enabled !== false;
     const products = boot?.todaySelling || [];
-    const title = meta.title || 'Today Selling';
+    const title = meta.title || rakuT('home.today_selling', null, 'Today Selling');
     const featured = products.find((p) => Number(p.today_selling_slot) === 1) || products[0];
 
     if (!enabled || !featured) {

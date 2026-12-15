@@ -61,7 +61,7 @@
       ${imgBlock}
       <div class="home-blog-card-body">
         <div class="home-blog-card-meta">${escapeHtml(date)} · ${mins} min read</div>
-        <h3 class="home-blog-card-title"><a href="${escapeHtml(href)}">${escapeHtml(post.title || 'Untitled')}</a></h3>
+        <h3 class="home-blog-card-title"><a href="${escapeHtml(href)}">${escapeHtml(post.title || rakuT('blog.untitled', null, 'Untitled'))}</a></h3>
         <p class="home-blog-card-excerpt">${escapeHtml(excerptText(post))}</p>
         <a class="home-blog-card-more" href="${escapeHtml(href)}">Read more <i class="ti ti-arrow-right"></i></a>
       </div>

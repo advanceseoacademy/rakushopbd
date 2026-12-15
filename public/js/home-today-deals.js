@@ -304,7 +304,7 @@
     const meta = boot?.todayDealsMeta || boot?.meta || {};
     const products = boot?.todayDeals || boot?.products || [];
     const enabled = meta.enabled !== false;
-    const title = meta.title || 'Hot Deals';
+    const title = meta.title || rakuT('home.hot_deals', null, 'Hot Deals');
 
     if (titleEl) titleEl.textContent = title;
     window._rakuSetHomeCollectionLabel?.('today-deals', title);

@@ -33,6 +33,23 @@
     for (var i = 0; i < nodes.length; i++) nodes[i].setAttribute('href', hrefFor(nodes[i].getAttribute('data-lang')));
   }
 
+  /**
+   * rakuT('key', params, 'English fallback'). window.RAKU_I18N is the per-language bundle
+   * (/js/i18n-<lang>.js, only loaded when ENABLE_I18N=1). Without it the fallback is returned,
+   * so with the flag off the site's text is exactly what the code always contained.
+   */
+  function interp(str, params) {
+    if (!params) return str;
+    return String(str).replace(/\{\{\s*(\w+)\s*\}\}/g, function (m, k) {
+      return params[k] != null ? String(params[k]) : m;
+    });
+  }
+  w.rakuT = function (key, params, fallback) {
+    var d = w.RAKU_I18N;
+    var s = d && d[key] != null ? d[key] : fallback != null ? fallback : key;
+    return interp(s, params);
+  };
+
   w.rakuLang = L;
   w.rakuPath = path;
   w.rakuStripLang = strip;

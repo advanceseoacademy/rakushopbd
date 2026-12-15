@@ -105,14 +105,14 @@
     if (mode === 'single') {
       list.hidden = true;
       single.hidden = false;
-      if (heroTitle) heroTitle.textContent = 'Article';
+      if (heroTitle) heroTitle.textContent = rakuT('blog.article', null, 'Article');
       if (heroSub) heroSub.textContent = 'RakuShopBD blog';
       bindReadProgress();
     } else {
       list.hidden = false;
       single.hidden = true;
       if (heroTitle) heroTitle.textContent = 'Blog';
-      if (heroSub) heroSub.textContent = 'Tips, guides and updates from RakuShopBD.';
+      if (heroSub) heroSub.textContent = rakuT('blog.sub', null, 'Tips, guides and updates from RakuShopBD.');
       const bar = document.getElementById('blog-read-progress-bar');
       if (bar) bar.style.width = '0';
     }
@@ -125,7 +125,7 @@
 
     if (!posts.length) {
       grid.innerHTML =
-        '<p class="blog-empty">No articles published yet. Check back soon.</p>';
+        '<p class="blog-empty">' + rakuT('blog.empty', null, 'No articles published yet. Check back soon.') + '</p>';
       if (pagEl) pagEl.hidden = true;
       return;
     }
@@ -239,7 +239,7 @@
     if (cached?.ok) {
       renderList(cached.posts || [], cached.pagination);
     } else if (grid && !grid.querySelector('.blog-card')) {
-      grid.innerHTML = '<p class="blog-loading">Loading articles…</p>';
+      grid.innerHTML = '<p class="blog-loading">' + rakuT('blog.loading', null, 'Loading articles…') + '</p>';
     }
 
     try {
@@ -250,7 +250,7 @@
       }
     } catch (_) {}
     if (grid && !grid.querySelector('.blog-card')) {
-      grid.innerHTML = '<p class="blog-empty">Could not load articles. Please try again later.</p>';
+      grid.innerHTML = '<p class="blog-empty">' + rakuT('blog.error', null, 'Could not load articles. Please try again later.') + '</p>';
     }
   }
 
@@ -268,7 +268,7 @@
     const cached = postCache.get(String(slug || ''));
     const hasFresh = cached && Date.now() - cached.at < POST_CACHE_MS && cached.data?.post;
     if (!hasFresh) {
-      if (titleEl) titleEl.textContent = 'Loading…';
+      if (titleEl) titleEl.textContent = rakuT('common.loading', null, 'Loading…');
       if (contentEl) contentEl.innerHTML = '';
       if (excerptEl) excerptEl.hidden = true;
       if (heroWrap) heroWrap.hidden = true;
@@ -277,14 +277,14 @@
     try {
       const data = await fetchBlogPost(slug);
       if (!data.ok || !data.post) {
-        if (titleEl) titleEl.textContent = 'Article not found';
+        if (titleEl) titleEl.textContent = rakuT('blog.not_found', null, 'Article not found');
         if (contentEl) {
           contentEl.innerHTML =
-            '<p>This article may have been removed or is not published yet. <a href="/blog">Back to blog</a>.</p>';
+            '<p>This article may have been removed or is not published yet. <a href="/blog">' + rakuT('blog.back', null, 'Back to blog') + '</a>.</p>';
         }
         if (imgEl) imgEl.hidden = true;
         if (heroWrap) heroWrap.hidden = true;
-        if (breadcrumbEl) breadcrumbEl.textContent = 'Not found';
+        if (breadcrumbEl) breadcrumbEl.textContent = rakuT('blog.not_found_short', null, 'Not found');
         return;
       }
 
@@ -293,7 +293,7 @@
       const mins = estimateReadMinutes(p.content);
 
       if (titleEl) titleEl.textContent = p.title || '';
-      if (breadcrumbEl) breadcrumbEl.textContent = p.title || 'Article';
+      if (breadcrumbEl) breadcrumbEl.textContent = p.title || rakuT('blog.article', null, 'Article');
       if (metaEl) {
         metaEl.textContent = formatDate(published);
         if (published) metaEl.setAttribute('datetime', String(published));
@@ -340,7 +340,7 @@
         window.dispatchEvent(new Event('scroll'));
       });
     } catch (_) {
-      if (titleEl) titleEl.textContent = 'Could not load article';
+      if (titleEl) titleEl.textContent = rakuT('blog.load_failed', null, 'Could not load article');
     }
   }
 

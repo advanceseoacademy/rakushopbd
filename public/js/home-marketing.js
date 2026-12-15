@@ -9,16 +9,16 @@
 
   const MARKETING_DEFAULTS = {
     marketing_enabled: '1',
-    marketing_card1_title: 'Save More with Group Shopping!',
+    marketing_card1_title: rakuT('home.group_title', null, 'Save More with Group Shopping!'),
     marketing_card1_desc:
       'Join friends and family to unlock amazing discounts on our selected popular products. Our group shopping feature lets you enjoy bulk savings while shopping together.',
-    marketing_card1_btn: 'Start Group Shopping',
+    marketing_card1_btn: rakuT('home.group_cta', null, 'Start Group Shopping'),
     marketing_card1_link: '#products',
     marketing_card1_image: '/uploads/1780840201419-groupshopping.webp',
     marketing_card1_bg: '#FDE8EF',
-    marketing_card2_title: 'Get Surprise gift',
+    marketing_card2_title: rakuT('home.gift_title', null, 'Get Surprise gift'),
     marketing_card2_desc:
-      'Subscribe with your phone number to get new gifts and updates about our new products and offers',
+      rakuT('home.gift_body', null, 'Subscribe with your phone number to get new gifts and updates about our new products and offers'),
     marketing_card2_btn: 'Submit',
     marketing_card2_image: '/uploads/1780840201433-surprise-banner.webp',
     marketing_card2_bg: '#E8F3EA',
@@ -231,8 +231,8 @@
     const badgeIcon = document.getElementById('gift-popup-badge-icon');
 
     const t = activeTemplate || {};
-    if (kicker) kicker.textContent = String(t.kicker || 'Exclusive offer');
-    if (badge) badge.textContent = String(t.badge || 'Surprise gift');
+    if (kicker) kicker.textContent = String(t.kicker || rakuT('home.gift_badge_exclusive', null, 'Exclusive offer'));
+    if (badge) badge.textContent = String(t.badge || rakuT('home.gift_badge_surprise', null, 'Surprise gift'));
     if (badgeIcon) badgeIcon.className = String(t.icon || 'ti ti-gift');
     if (title) title.textContent = String(t.title || marketingValue(settings, 'marketing_card2_title'));
     if (desc) desc.textContent = String(t.desc || marketingValue(settings, 'marketing_card2_desc'));
@@ -299,7 +299,7 @@
           ...t,
           mode: 'link',
           link: String(t.link || '/account?signup=1').trim() || '/account?signup=1',
-          button: String(t.button || 'Sign up now').trim() || 'Sign up now',
+          button: String(t.button || rakuT('home.gift_sign_up_now', null, 'Sign up now')).trim() || rakuT('home.gift_sign_up_now', null, 'Sign up now'),
         };
       }
       return t;
@@ -414,10 +414,10 @@
       btn.disabled = true;
       if (isPopup) {
         const label = btn.querySelector('span');
-        if (label) label.textContent = 'Submitting…';
+        if (label) label.textContent = rakuT('home.gift_submitting', null, 'Submitting…');
       } else {
         btn.dataset.prevText = btn.textContent;
-        btn.textContent = 'Submitting…';
+        btn.textContent = rakuT('home.gift_submitting', null, 'Submitting…');
       }
     }
 
@@ -432,19 +432,19 @@
       if (msg) {
         msg.hidden = false;
         if (data.ok) {
-          msg.textContent = data.message || 'Thank you for subscribing!';
+          msg.textContent = data.message || rakuT('home.gift_thanks', null, 'Thank you for subscribing!');
           msg.classList.add('ok');
           input.value = '';
           if (isPopup) setTimeout(dismissPopup, 1800);
         } else {
-          msg.textContent = data.error || 'Could not subscribe. Please try again.';
+          msg.textContent = data.error || rakuT('home.gift_failed', null, 'Could not subscribe. Please try again.');
           msg.classList.add('err');
         }
       }
     } catch (_) {
       if (msg) {
         msg.hidden = false;
-        msg.textContent = 'Network error. Please try again.';
+        msg.textContent = rakuT('common.network_error_retry', null, 'Network error. Please try again.');
         msg.classList.add('err');
       }
     } finally {

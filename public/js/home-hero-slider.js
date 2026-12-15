@@ -24,7 +24,7 @@
   }
 
   function slideHtml(slide, i) {
-    const alt = esc(slide.alt || 'Homepage banner');
+    const alt = esc(slide.alt || rakuT('home.banner_alt_homepage', null, 'Homepage banner'));
     const link = String(slide.link || '').trim();
     const attrs = window.rakuImageAttrs
       ? window.rakuImageAttrs(slide.image, {
@@ -46,16 +46,16 @@
   function sliderMarkup() {
     return `<div class="hero-banner-slider">
       <div class="hero-banner-slider-track" id="hero-banner-slider-track"></div>
-      <button type="button" class="hero-banner-slider-nav hero-banner-slider-nav--prev" aria-label="Previous slide"><i class="ti ti-chevron-left"></i></button>
-      <button type="button" class="hero-banner-slider-nav hero-banner-slider-nav--next" aria-label="Next slide"><i class="ti ti-chevron-right"></i></button>
-      <div class="hero-banner-slider-dots" id="hero-banner-slider-dots" role="tablist" aria-label="Banner slides"></div>
+      <button type="button" class="hero-banner-slider-nav hero-banner-slider-nav--prev" aria-label=${rakuT('home.slider_prev', null, 'Previous slide')}e"><i class="ti ti-chevron-left"></i></button>
+      <button type="button" class="hero-banner-slider-nav hero-banner-slider-nav--next" aria-label=${rakuT('home.slider_next', null, 'Next slide')}e"><i class="ti ti-chevron-right"></i></button>
+      <div class="hero-banner-slider-dots" id="hero-banner-slider-dots" role="tablist" aria-label=${rakuT('home.slider_aria', null, 'Banner slides')}s"></div>
     </div>`;
   }
 
   function configureDotsContainer(dotsEl) {
     if (!dotsEl) return;
     dotsEl.setAttribute('role', 'tablist');
-    dotsEl.setAttribute('aria-label', 'Banner slides');
+    dotsEl.setAttribute('aria-label', rakuT('home.slider_aria', null, 'Banner slides'));
   }
 
   function bindSlideLinks(root) {

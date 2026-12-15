@@ -37,14 +37,14 @@
     if (city) return city;
     const productName = String(review.product_name || review.productName || '').trim();
     if (productName) return productName.length > 42 ? productName.slice(0, 39) + '…' : productName;
-    return 'Verified buyer';
+    return rakuT('home.verified_buyer', null, 'Verified buyer');
   }
 
   function avatarHtml(review, index) {
     const url = String(review.reviewer_avatar_url || review.avatarUrl || '').trim();
     const avClass = AVATAR_CLASSES[index % AVATAR_CLASSES.length];
     const avatarCls = avClass ? ` home-review-avatar ${avClass}` : ' home-review-avatar';
-    const name = review.customer_name || review.customerName || 'Customer';
+    const name = review.customer_name || review.customerName || rakuT('common.customer', null, 'Customer');
     if (url) {
       return `<div class="home-review-avatar-wrap"><img class="home-review-avatar-img" src="${escapeHtml(url)}" alt="" width="52" height="52" loading="lazy" decoding="async" onerror="this.hidden=true"><div class="${avatarCls.trim()}" aria-hidden="true">${escapeHtml(initials(name))}</div></div>`;
     }
@@ -54,7 +54,7 @@
   function reviewCardHtml(review, index) {
     const productId = review.product_id || review.productId;
     const dataId = productId ? ` data-product-id="${productId}"` : '';
-    const name = review.customer_name || review.customerName || 'Customer';
+    const name = review.customer_name || review.customerName || rakuT('common.customer', null, 'Customer');
     const text = review.comment || '';
     const rating = review.rating || 5;
 
@@ -103,7 +103,7 @@
     const reviews = await fetchHomeReviews();
     if (!reviews.length) {
       track.innerHTML =
-        '<p class="home-scroll-empty">Customer reviews will appear when products are available.</p>';
+        '<p class="home-scroll-empty">' + rakuT('home.reviews_empty', null, 'Customer reviews will appear when products are available.') + '</p>';
       track._rakuReviewsPainted = true;
       return;
     }

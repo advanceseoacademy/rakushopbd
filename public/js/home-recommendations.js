@@ -80,7 +80,7 @@
         ok: true,
         products,
         reason: 'popular',
-        reasonLabel: 'Trending picks — browse more for personal recommendations',
+        reasonLabel: rakuT('home.reco_trending', null, 'Trending picks — browse more for personal recommendations'),
         personalized: false,
       };
     } catch (_) {
@@ -109,7 +109,7 @@
       ok: true,
       products,
       reason: 'popular',
-      reasonLabel: 'Trending picks — browse more for personal recommendations',
+      reasonLabel: rakuT('home.reco_trending', null, 'Trending picks — browse more for personal recommendations'),
       personalized: false,
     };
   }

@@ -81,7 +81,7 @@
     const page = document.getElementById('page-account');
     if (page) page.classList.add('logged-in');
 
-    setNavAccountLabels('My Account');
+    setNavAccountLabels(rakuT('header.my_account', null, 'My Account'));
 
     const initials = (user.fullName || 'U')
       .split(' ')
@@ -96,9 +96,9 @@
       const el = document.getElementById(id);
       if (el) el.textContent = text;
     };
-    set('acc-sidebar-name', user.fullName || 'Member');
+    set('acc-sidebar-name', user.fullName || rakuT('common.member', null, 'Member'));
     set('acc-sidebar-email', user.email || '—');
-    set('acc-dash-name', String(user.fullName || 'Member').split(' ')[0]);
+    set('acc-dash-name', String(user.fullName || rakuT('common.member', null, 'Member')).split(' ')[0]);
     set('acc-stat-points', String(user.rewardPoints || 0));
   }
 
@@ -140,7 +140,7 @@
   }
 
   function itemLineName(it) {
-    return it.product_name || it.productName || 'Item';
+    return it.product_name || it.productName || rakuT('common.item', null, 'Item');
   }
 
   const ordersByNumber = new Map();
@@ -203,9 +203,9 @@
   }
 
   const ORDER_STEPS = [
-    { key: 'pending', label: 'Order placed', icon: 'ti-receipt' },
-    { key: 'confirmed', label: 'Confirmed', icon: 'ti-circle-check' },
-    { key: 'shipped', label: 'Shipped', icon: 'ti-truck-delivery' },
+    { key: 'pending', label: rakuT('order.step_placed', null, 'Order placed'), icon: 'ti-receipt' },
+    { key: 'confirmed', label: rakuT('order.status_confirmed', null, 'Confirmed'), icon: 'ti-circle-check' },
+    { key: 'shipped', label: rakuT('order.status_shipped', null, 'Shipped'), icon: 'ti-truck-delivery' },
     { key: 'delivered', label: 'Delivered', icon: 'ti-package' },
   ];
 
@@ -239,7 +239,7 @@
           <div class="acc-od-block">
             <h4>Payment summary</h4>
             <div class="acc-od-row"><span>Items</span><span>${formatPrice(o.subtotal)}</span></div>
-            <div class="acc-od-row"><span>Delivery</span><span>${Number(o.deliveryFee) > 0 ? formatPrice(o.deliveryFee) : 'Free'}</span></div>
+            <div class="acc-od-row"><span>Delivery</span><span>${Number(o.deliveryFee) > 0 ? formatPrice(o.deliveryFee) : rakuT('common.free', null, 'Free')}</span></div>
             ${discountRow}
             <div class="acc-od-row acc-od-total"><span>Total</span><span>${formatPrice(o.total)}</span></div>
           </div>
@@ -268,22 +268,22 @@
     if (elPending) elPending.textContent = pending;
     if (elDelivered) elDelivered.textContent = delivered;
 
-    renderOrders(orders.slice(0, 3), 'acc-recent-orders', 'No orders yet. Start shopping!');
-    renderOrders(orders, 'acc-orders-list', 'You have not placed any orders yet.');
+    renderOrders(orders.slice(0, 3), 'acc-recent-orders', rakuT('dash.no_orders', null, 'No orders yet. Start shopping!'));
+    renderOrders(orders, 'acc-orders-list', rakuT('dash.no_orders_sub', null, 'You have not placed any orders yet.'));
   }
 
   function renderAddresses(addresses) {
     const el = document.getElementById('acc-addresses-list');
     if (!el) return;
     if (!addresses.length) {
-      el.innerHTML = '<div class="acc-empty"><i class="ti ti-map-pin"></i>No saved addresses yet.</div>';
+      el.innerHTML = '<div class="acc-empty"><i class="ti ti-map-pin"></i>' + rakuT('address.none', null, 'No saved addresses yet.') + '</div>';
       return;
     }
     el.innerHTML = addresses
       .map(
         (a) => `
       <div class="acc-address-card ${a.is_default ? 'default' : ''}">
-        ${a.is_default ? '<div class="acc-address-label">Default</div>' : ''}
+        ${a.is_default ? '<div class="acc-address-label">' + rakuT('address.default', null, 'Default') + '</div>' : ''}
         <div class="acc-address-text">
           <strong>${a.label}</strong> — ${a.full_name}<br>
           ${a.address_line}, ${a.thana ? a.thana + ', ' : ''}${a.district}<br>
@@ -298,7 +298,7 @@
 
     el.querySelectorAll('[data-delete-addr]').forEach((btn) => {
       btn.onclick = async () => {
-        if (!confirm('Delete this address?')) return;
+        if (!confirm(rakuT('address.confirm_delete', null, 'Delete this address?'))) return;
         await authFetch(`/addresses/${btn.dataset.deleteAddr}`, { method: 'DELETE' });
         loadAddresses();
       };
@@ -439,7 +439,7 @@
   }
 
   function updateNavAccountLabel() {
-    setNavAccountLabels(currentUser ? 'My Account' : 'Sign Up');
+    setNavAccountLabels(currentUser ? rakuT('header.my_account', null, 'My Account') : 'Sign Up');
   }
 
   function setLoggedInUI(user) {
@@ -541,9 +541,9 @@
 
   function reviewVideoStatusLabel(status) {
     const s = String(status || '').toLowerCase();
-    if (s === 'approved') return 'Approved';
-    if (s === 'rejected') return 'Rejected';
-    return 'Under review';
+    if (s === 'approved') return rakuT('acc_reviews.status_approved', null, 'Approved');
+    if (s === 'rejected') return rakuT('acc_reviews.status_rejected', null, 'Rejected');
+    return rakuT('acc_reviews.status_pending', null, 'Under review');
   }
 
   function reviewVideoStatusClass(status) {
@@ -557,7 +557,7 @@
     const el = document.getElementById('acc-rv-list');
     if (!el) return;
     if (!videos.length) {
-      el.innerHTML = '<div class="acc-empty"><i class="ti ti-video"></i>No review videos yet.</div>';
+      el.innerHTML = '<div class="acc-empty"><i class="ti ti-video"></i>' + rakuT('acc_reviews.no_videos', null, 'No review videos yet.') + '</div>';
       return;
     }
     el.innerHTML = videos
@@ -595,14 +595,14 @@
     const sel = document.getElementById('acc-rv-product');
     if (!sel) return;
     if (!eligible.length) {
-      sel.innerHTML = '<option value="">No delivered products available for video review</option>';
+      sel.innerHTML = '<option value="">' + rakuT('acc_reviews.none_for_video', null, 'No delivered products available for video review') + '</option>';
       sel.disabled = true;
       syncReviewSelectState();
       return;
     }
     sel.disabled = false;
     sel.innerHTML =
-      '<option value="">Select a product…</option>' +
+      '<option value="">' + rakuT('acc_reviews.select_product', null, 'Select a product…') + '</option>' +
       eligible
         .map((item) => {
           const key = `${item.orderId}:${item.productId}`;
@@ -649,7 +649,7 @@
     if (!el) return;
     if (!videos.length) {
       el.innerHTML =
-        '<div class="acc-empty"><i class="ti ti-video"></i>No contest videos yet. Submit your first review video above.</div>';
+        '<div class="acc-empty"><i class="ti ti-video"></i>' + rakuT('contest.none', null, 'No contest videos yet. Submit your first review video above.') + '</div>';
       return;
     }
     el.innerHTML = videos
@@ -760,12 +760,12 @@
           data = null;
         }
         if (data) return resolve(data);
-        if (xhr.status === 413) return resolve({ ok: false, error: 'Video is too large. Maximum size is 1 GB.' });
-        if (xhr.status === 401) return resolve({ ok: false, error: 'Your session expired. Please log in again.' });
+        if (xhr.status === 413) return resolve({ ok: false, error: rakuT('acc_reviews.err_video_large', null, 'Video is too large. Maximum size is 1 GB.') });
+        if (xhr.status === 401) return resolve({ ok: false, error: rakuT('auth.err_session_expired', null, 'Your session expired. Please log in again.') });
         resolve({ ok: false, error: `Upload failed (server error ${xhr.status}). Please try again.` });
       };
-      xhr.onerror = () => resolve({ ok: false, error: 'Network error — check your internet connection and try again.' });
-      xhr.ontimeout = () => resolve({ ok: false, error: 'Upload timed out. Please try again on a faster connection.' });
+      xhr.onerror = () => resolve({ ok: false, error: rakuT('acc_reviews.err_network', null, 'Network error — check your internet connection and try again.') });
+      xhr.ontimeout = () => resolve({ ok: false, error: rakuT('acc_reviews.err_timeout', null, 'Upload timed out. Please try again on a faster connection.') });
       const fd = new FormData();
       fd.append('video', file);
       xhr.send(fd);
@@ -788,7 +788,7 @@
       const fileLabel = document.getElementById('acc-rv-file-label');
       if (!f) {
         drop?.classList.remove('is-filled');
-        if (fileLabel) fileLabel.textContent = 'Tap to choose video';
+        if (fileLabel) fileLabel.textContent = rakuT('acc_reviews.tap_video', null, 'Tap to choose video');
         return setRvProgress('hidden');
       }
       drop?.classList.add('is-filled');
@@ -796,7 +796,7 @@
       if (f.size > RV_MAX_BYTES) {
         setRvProgress('error', {
           pct: 0,
-          label: 'Video is too large',
+          label: rakuT('acc_reviews.err_video_large_short', null, 'Video is too large'),
           size: `Your file is ${formatBytes(f.size)} — maximum allowed is 1 GB.`,
         });
       } else {
@@ -813,20 +813,20 @@
       const file = fileInput?.files?.[0];
       const [orderId, productId] = productKey.split(':').map(Number);
       if (!orderId || !productId) {
-        showAlert(alertEl, 'Please select a delivered product.');
+        showAlert(alertEl, rakuT('acc_reviews.err_select_product', null, 'Please select a delivered product.'));
         return;
       }
       if (!file) {
-        showAlert(alertEl, 'Please choose a video file.');
+        showAlert(alertEl, rakuT('acc_reviews.err_choose_video', null, 'Please choose a video file.'));
         return;
       }
       if (file.size > RV_MAX_BYTES) {
         setRvProgress('error', {
           pct: 0,
-          label: 'Video is too large',
+          label: rakuT('acc_reviews.err_video_large_short', null, 'Video is too large'),
           size: `Your file is ${formatBytes(file.size)} — maximum allowed is 1 GB.`,
         });
-        showAlert(alertEl, 'Video is too large. Maximum size is 1 GB.');
+        showAlert(alertEl, rakuT('acc_reviews.err_video_large', null, 'Video is too large. Maximum size is 1 GB.'));
         return;
       }
       if (submitBtn) submitBtn.disabled = true;
@@ -835,24 +835,24 @@
         showAlert(alertEl, escapeHtml(msg));
       };
       try {
-        setRvProgress('uploading', { pct: 0, label: 'Uploading video…', size: `0 MB of ${formatBytes(file.size)}` });
+        setRvProgress('uploading', { pct: 0, label: rakuT('acc_reviews.uploading_video', null, 'Uploading video…'), size: `0 MB of ${formatBytes(file.size)}` });
         const upData = await uploadReviewVideoWithProgress(file, (loaded, total) => {
           const pct = (loaded / total) * 100;
           if (pct >= 100) {
-            setRvProgress('processing', { pct: 100, label: 'Saving video on server…', size: formatBytes(total) });
+            setRvProgress('processing', { pct: 100, label: rakuT('acc_reviews.saving_video', null, 'Saving video on server…'), size: formatBytes(total) });
           } else {
             setRvProgress('uploading', {
               pct,
-              label: 'Uploading video…',
+              label: rakuT('acc_reviews.uploading_video', null, 'Uploading video…'),
               size: `${formatBytes(loaded)} of ${formatBytes(total)}`,
             });
           }
         });
         if (!upData.ok) {
-          fail(upData.error || 'Video upload failed');
+          fail(upData.error || rakuT('acc_reviews.err_video_upload', null, 'Video upload failed'));
           return;
         }
-        setRvProgress('processing', { pct: 100, label: 'Sending to review section…' });
+        setRvProgress('processing', { pct: 100, label: rakuT('acc_reviews.sending_review', null, 'Sending to review section…') });
         const data = await authFetch('/review-videos', {
           method: 'POST',
           body: JSON.stringify({
@@ -862,33 +862,33 @@
           }),
         });
         if (!data.ok) {
-          fail(data.error || 'Could not submit review video');
+          fail(data.error || rakuT('acc_reviews.err_video_submit', null, 'Could not submit review video'));
           return;
         }
         const newId = data.video?.id;
         form.reset();
         form.querySelector('.acc-rv-drop')?.classList.remove('is-filled');
         const fileLabel = document.getElementById('acc-rv-file-label');
-        if (fileLabel) fileLabel.textContent = 'Tap to choose video';
+        if (fileLabel) fileLabel.textContent = rakuT('acc_reviews.tap_video', null, 'Tap to choose video');
         syncReviewSelectState();
         const videos = await loadReviewVideosPanel(newId);
         const confirmed = Array.isArray(videos) && videos.some((v) => Number(v.id) === Number(newId));
         if (confirmed) {
           setRvProgress('done', {
             pct: 100,
-            label: '✓ Video sent to the review section — status: Under review',
-            size: 'Admin will check it soon. You will get reward points after approval.',
+            label: rakuT('acc_reviews.video_sent', null, '✓ Video sent to the review section — status: Under review'),
+            size: rakuT('acc_reviews.video_sent_sub', null, 'Admin will check it soon. You will get reward points after approval.'),
           });
-          showAlert(alertEl, 'Review video submitted — status: Under review.', 'success');
+          showAlert(alertEl, rakuT('acc_reviews.video_toast', null, 'Review video submitted — status: Under review.'), 'success');
         } else {
           setRvProgress('done', {
             pct: 100,
-            label: '✓ Video submitted for review',
-            size: 'Refresh this page if it does not appear in “Your submissions” yet.',
+            label: rakuT('acc_reviews.video_done', null, '✓ Video submitted for review'),
+            size: rakuT('acc_reviews.refresh_hint', null, 'Refresh this page if it does not appear in “Your submissions” yet.'),
           });
         }
       } catch (_) {
-        fail('Upload failed. Please try again.');
+        fail(rakuT('acc_reviews.err_upload_failed', null, 'Upload failed. Please try again.'));
       } finally {
         if (submitBtn) submitBtn.disabled = false;
       }
@@ -941,7 +941,7 @@
       const fileLabel = document.getElementById('acc-vc-file-label');
       if (!f) {
         drop?.classList.remove('is-filled');
-        if (fileLabel) fileLabel.textContent = 'Tap to choose video';
+        if (fileLabel) fileLabel.textContent = rakuT('acc_reviews.tap_video', null, 'Tap to choose video');
         return setVcProgress('hidden');
       }
       drop?.classList.add('is-filled');
@@ -949,7 +949,7 @@
       if (f.size > RV_MAX_BYTES) {
         setVcProgress('error', {
           pct: 0,
-          label: 'Video is too large',
+          label: rakuT('acc_reviews.err_video_large_short', null, 'Video is too large'),
           size: `Your file is ${formatBytes(f.size)} — maximum allowed is 1 GB.`,
         });
       } else {
@@ -966,20 +966,20 @@
       const file = fileInput?.files?.[0];
       const [orderId, productId] = productKey.split(':').map(Number);
       if (!orderId || !productId) {
-        showAlert(alertEl, 'Please select a delivered product.');
+        showAlert(alertEl, rakuT('acc_reviews.err_select_product', null, 'Please select a delivered product.'));
         return;
       }
       if (!file) {
-        showAlert(alertEl, 'Please choose a video file.');
+        showAlert(alertEl, rakuT('acc_reviews.err_choose_video', null, 'Please choose a video file.'));
         return;
       }
       if (file.size > RV_MAX_BYTES) {
         setVcProgress('error', {
           pct: 0,
-          label: 'Video is too large',
+          label: rakuT('acc_reviews.err_video_large_short', null, 'Video is too large'),
           size: `Your file is ${formatBytes(file.size)} — maximum allowed is 1 GB.`,
         });
-        showAlert(alertEl, 'Video is too large. Maximum size is 1 GB.');
+        showAlert(alertEl, rakuT('acc_reviews.err_video_large', null, 'Video is too large. Maximum size is 1 GB.'));
         return;
       }
       if (submitBtn) submitBtn.disabled = true;
@@ -988,24 +988,24 @@
         showAlert(alertEl, escapeHtml(msg));
       };
       try {
-        setVcProgress('uploading', { pct: 0, label: 'Uploading video…', size: `0 MB of ${formatBytes(file.size)}` });
+        setVcProgress('uploading', { pct: 0, label: rakuT('acc_reviews.uploading_video', null, 'Uploading video…'), size: `0 MB of ${formatBytes(file.size)}` });
         const upData = await uploadReviewVideoWithProgress(file, (loaded, total) => {
           const pct = (loaded / total) * 100;
           if (pct >= 100) {
-            setVcProgress('processing', { pct: 100, label: 'Saving video on server…', size: formatBytes(total) });
+            setVcProgress('processing', { pct: 100, label: rakuT('acc_reviews.saving_video', null, 'Saving video on server…'), size: formatBytes(total) });
           } else {
             setVcProgress('uploading', {
               pct,
-              label: 'Uploading video…',
+              label: rakuT('acc_reviews.uploading_video', null, 'Uploading video…'),
               size: `${formatBytes(loaded)} of ${formatBytes(total)}`,
             });
           }
         });
         if (!upData.ok) {
-          fail(upData.error || 'Video upload failed');
+          fail(upData.error || rakuT('acc_reviews.err_video_upload', null, 'Video upload failed'));
           return;
         }
-        setVcProgress('processing', { pct: 100, label: 'Submitting to contest…' });
+        setVcProgress('processing', { pct: 100, label: rakuT('contest.submitting', null, 'Submitting to contest…') });
         const data = await authFetch('/review-videos', {
           method: 'POST',
           body: JSON.stringify({
@@ -1015,14 +1015,14 @@
           }),
         });
         if (!data.ok) {
-          fail(data.error || 'Could not submit contest video');
+          fail(data.error || rakuT('contest.err_submit', null, 'Could not submit contest video'));
           return;
         }
         const newId = data.video?.id;
         form.reset();
         form.querySelector('.acc-rv-drop')?.classList.remove('is-filled');
         const fileLabel = document.getElementById('acc-vc-file-label');
-        if (fileLabel) fileLabel.textContent = 'Tap to choose video';
+        if (fileLabel) fileLabel.textContent = rakuT('acc_reviews.tap_video', null, 'Tap to choose video');
         syncContestSelectState();
         const videos = await loadVideoContestPanel(newId);
         const confirmed = Array.isArray(videos) && videos.some((v) => Number(v.id) === Number(newId));
@@ -1034,18 +1034,18 @@
           });
           showAlert(
             alertEl,
-            'Contest video submitted — Under review. Selected winners get up to ৳2,000 bonus.',
+            rakuT('contest.toast', null, 'Contest video submitted — Under review. Selected winners get up to ৳2,000 bonus.'),
             'success'
           );
         } else {
           setVcProgress('done', {
             pct: 100,
-            label: '✓ Contest video submitted',
-            size: 'Refresh this page if it does not appear in “Your contest submissions” yet.',
+            label: rakuT('contest.done', null, '✓ Contest video submitted'),
+            size: rakuT('contest.refresh_hint', null, 'Refresh this page if it does not appear in “Your contest submissions” yet.'),
           });
         }
       } catch (_) {
-        fail('Upload failed. Please try again.');
+        fail(rakuT('acc_reviews.err_upload_failed', null, 'Upload failed. Please try again.'));
       } finally {
         if (submitBtn) submitBtn.disabled = false;
       }
@@ -1109,7 +1109,7 @@
     const el = document.getElementById('acc-pr-list');
     if (!el) return;
     if (!reviews.length) {
-      el.innerHTML = '<div class="acc-empty"><i class="ti ti-photo"></i>No photo reviews yet.</div>';
+      el.innerHTML = '<div class="acc-empty"><i class="ti ti-photo"></i>' + rakuT('acc_reviews.no_photo_reviews', null, 'No photo reviews yet.') + '</div>';
       return;
     }
     el.innerHTML = reviews
@@ -1150,14 +1150,14 @@
     const sel = document.getElementById('acc-pr-product');
     if (!sel) return;
     if (!eligible.length) {
-      sel.innerHTML = '<option value="">No delivered products waiting for a photo review</option>';
+      sel.innerHTML = '<option value="">' + rakuT('acc_reviews.none_for_photo', null, 'No delivered products waiting for a photo review') + '</option>';
       sel.disabled = true;
       syncPhotoSelectState();
       return;
     }
     sel.disabled = false;
     sel.innerHTML =
-      '<option value="">Select a product…</option>' +
+      '<option value="">' + rakuT('acc_reviews.select_product', null, 'Select a product…') + '</option>' +
       eligible
         .map(
           (item) =>
@@ -1229,11 +1229,11 @@
           data = null;
         }
         if (data) return resolve(data);
-        if (xhr.status === 413) return resolve({ ok: false, error: 'Photo is too large. Maximum size is 5 MB.' });
-        if (xhr.status === 401) return resolve({ ok: false, error: 'Your session expired. Please log in again.' });
+        if (xhr.status === 413) return resolve({ ok: false, error: rakuT('acc_reviews.err_photo_large', null, 'Photo is too large. Maximum size is 5 MB.') });
+        if (xhr.status === 401) return resolve({ ok: false, error: rakuT('auth.err_session_expired', null, 'Your session expired. Please log in again.') });
         resolve({ ok: false, error: `Upload failed (server error ${xhr.status}). Please try again.` });
       };
-      xhr.onerror = () => resolve({ ok: false, error: 'Network error — check your internet connection and try again.' });
+      xhr.onerror = () => resolve({ ok: false, error: rakuT('acc_reviews.err_network', null, 'Network error — check your internet connection and try again.') });
       const fd = new FormData();
       fd.append('image', file);
       xhr.send(fd);
@@ -1268,7 +1268,7 @@
       previewUrl = null;
       if (preview) preview.hidden = true;
       drop?.classList.remove('is-filled');
-      if (fileLabel) fileLabel.textContent = 'Tap to choose photo';
+      if (fileLabel) fileLabel.textContent = rakuT('acc_reviews.tap_photo', null, 'Tap to choose photo');
     };
     document.getElementById('acc-pr-image')?.addEventListener('change', (e) => {
       const f = e.target.files?.[0];
@@ -1276,7 +1276,7 @@
       clearPreview();
       if (!f) return;
       if (!/^image\//i.test(f.type)) {
-        setPrProgress('error', { pct: 0, label: 'Please choose an image file (JPG, PNG or WebP).' });
+        setPrProgress('error', { pct: 0, label: rakuT('product.review_err_image', null, 'Please choose an image file (JPG, PNG or WebP).') });
         return;
       }
       drop?.classList.add('is-filled');
@@ -1295,10 +1295,10 @@
       const [orderId, productId] = (document.getElementById('acc-pr-product')?.value || '').split(':').map(Number);
       const comment = document.getElementById('acc-pr-comment')?.value.trim() || '';
       const original = document.getElementById('acc-pr-image')?.files?.[0];
-      if (!orderId || !productId) return showAlert(alertEl, 'Please select a delivered product.');
-      if (!prRating) return showAlert(alertEl, 'Please choose a star rating.');
-      if (!original) return showAlert(alertEl, 'Please choose a photo.');
-      if (!/^image\//i.test(original.type)) return showAlert(alertEl, 'Please choose an image file (JPG, PNG or WebP).');
+      if (!orderId || !productId) return showAlert(alertEl, rakuT('acc_reviews.err_select_product', null, 'Please select a delivered product.'));
+      if (!prRating) return showAlert(alertEl, rakuT('acc_reviews.err_choose_rating', null, 'Please choose a star rating.'));
+      if (!original) return showAlert(alertEl, rakuT('acc_reviews.err_choose_photo', null, 'Please choose a photo.'));
+      if (!/^image\//i.test(original.type)) return showAlert(alertEl, rakuT('product.review_err_image', null, 'Please choose an image file (JPG, PNG or WebP).'));
 
       if (submitBtn) submitBtn.disabled = true;
       const fail = (msg) => {
@@ -1306,29 +1306,29 @@
         showAlert(alertEl, escapeHtml(msg));
       };
       try {
-        setPrProgress('processing', { pct: 0, label: 'Preparing photo…' });
+        setPrProgress('processing', { pct: 0, label: rakuT('acc_reviews.preparing_photo', null, 'Preparing photo…') });
         const file = await compressReviewImage(original);
         if (file.size > PR_MAX_UPLOAD_BYTES) {
           fail(`Photo is too large (${formatBytes(file.size)}). Maximum size is 5 MB.`);
           return;
         }
-        setPrProgress('uploading', { pct: 0, label: 'Uploading photo…' });
+        setPrProgress('uploading', { pct: 0, label: rakuT('acc_reviews.uploading_photo', null, 'Uploading photo…') });
         const upData = await uploadReviewImageWithProgress(file, (loaded, total) => {
           const pct = (loaded / total) * 100;
-          if (pct >= 100) setPrProgress('processing', { pct: 100, label: 'Saving photo…' });
-          else setPrProgress('uploading', { pct, label: 'Uploading photo…' });
+          if (pct >= 100) setPrProgress('processing', { pct: 100, label: rakuT('acc_reviews.saving_photo', null, 'Saving photo…') });
+          else setPrProgress('uploading', { pct, label: rakuT('acc_reviews.uploading_photo', null, 'Uploading photo…') });
         });
         if (!upData.ok || !upData.url) {
-          fail(upData.error || 'Photo upload failed');
+          fail(upData.error || rakuT('acc_reviews.err_photo_upload', null, 'Photo upload failed'));
           return;
         }
-        setPrProgress('processing', { pct: 100, label: 'Sending to review section…' });
+        setPrProgress('processing', { pct: 100, label: rakuT('acc_reviews.sending_review', null, 'Sending to review section…') });
         const data = await authFetch('/photo-reviews', {
           method: 'POST',
           body: JSON.stringify({ orderId, productId, rating: prRating, comment, imageUrl: upData.url }),
         });
         if (!data.ok) {
-          fail(data.error || 'Could not submit photo review');
+          fail(data.error || rakuT('acc_reviews.err_photo_submit', null, 'Could not submit photo review'));
           return;
         }
         form.reset();
@@ -1336,10 +1336,10 @@
         clearPreview();
         syncPhotoSelectState();
         await loadPhotoReviewPanel(data.id);
-        setPrProgress('done', { pct: 100, label: '✓ Photo review sent — status: Under review' });
-        showAlert(alertEl, 'Photo review submitted. It will appear on the product page after admin approval.', 'success');
+        setPrProgress('done', { pct: 100, label: rakuT('acc_reviews.photo_sent', null, '✓ Photo review sent — status: Under review') });
+        showAlert(alertEl, rakuT('acc_reviews.photo_sent_sub', null, 'Photo review submitted. It will appear on the product page after admin approval.'), 'success');
       } catch (_) {
-        fail('Upload failed. Please try again.');
+        fail(rakuT('acc_reviews.err_upload_failed', null, 'Upload failed. Please try again.'));
       } finally {
         if (submitBtn) submitBtn.disabled = false;
       }
@@ -1348,7 +1348,7 @@
 
   function buildTrackResultHtml(data) {
     if (!data?.ok || !data.order) {
-      return `<div class="acc-trk-err">${escapeHtml(data?.error || 'Order not found')}</div>`;
+      return `<div class="acc-trk-err">${escapeHtml(data?.error || rakuT('track.err_not_found', null, 'Order not found'))}</div>`;
     }
 
     const o = data.order;
@@ -1393,7 +1393,7 @@
 
   async function fetchOrderTrack(orderNumber, phone) {
     const id = String(orderNumber || '').trim();
-    if (!id) return { ok: false, error: 'Please enter your Order ID' };
+    if (!id) return { ok: false, error: rakuT('account.err_order_id', null, 'Please enter your Order ID') };
     const q = new URLSearchParams({ orderNumber: id });
     const phoneVal = String(phone || '').trim();
     if (phoneVal) q.set('phone', phoneVal);
@@ -1401,7 +1401,7 @@
     try {
       return await res.json();
     } catch {
-      return { ok: false, error: 'Could not load tracking info' };
+      return { ok: false, error: rakuT('account.err_tracking', null, 'Could not load tracking info') };
     }
   }
 
@@ -1412,7 +1412,7 @@
     const q = orderNumber != null ? String(orderNumber).trim() : input?.value.trim();
     if (input && orderNumber != null) input.value = q;
     if (!q) {
-      renderTrackResult({ ok: false, error: 'Please enter your Order ID' });
+      renderTrackResult({ ok: false, error: rakuT('account.err_order_id', null, 'Please enter your Order ID') });
       return;
     }
     if (submit) submit.disabled = true;
@@ -1494,12 +1494,12 @@
 
   const AUTH_COPY = {
     login: {
-      heading: 'Welcome back',
-      subheading: 'Sign in to continue shopping',
+      heading: rakuT('auth.welcome_back', null, 'Welcome back'),
+      subheading: rakuT('auth.signin_sub', null, 'Sign in to continue shopping'),
     },
     register: {
-      heading: 'Create your account',
-      subheading: 'Join Raku Shop BD — get 100 reward points (150 with a referral link)',
+      heading: rakuT('auth.create_title', null, 'Create your account'),
+      subheading: rakuT('auth.create_sub', null, 'Join Raku Shop BD — get 100 reward points (150 with a referral link)'),
     },
   };
 
@@ -1546,7 +1546,7 @@
           switchPanel('dashboard');
           window.rakuSyncCart?.();
         } else {
-          showAlert(document.getElementById('acc-auth-alert'), data.error || 'Login failed');
+          showAlert(document.getElementById('acc-auth-alert'), data.error || rakuT('auth.login_failed', null, 'Login failed'));
         }
       };
     }
@@ -1576,7 +1576,7 @@
             showAlert(document.getElementById('acc-profile-alert'), data.message, 'success');
           }
         } else {
-          showAlert(document.getElementById('acc-auth-alert'), data.error || 'Registration failed');
+          showAlert(document.getElementById('acc-auth-alert'), data.error || rakuT('auth.register_failed', null, 'Registration failed'));
         }
       };
     }
@@ -1595,9 +1595,9 @@
         });
         if (data.ok) {
           setLoggedInUI(data.user);
-          showAlert(document.getElementById('acc-profile-alert'), 'Profile updated successfully.', 'success');
+          showAlert(document.getElementById('acc-profile-alert'), rakuT('profile.updated', null, 'Profile updated successfully.'), 'success');
         } else {
-          showAlert(document.getElementById('acc-profile-alert'), data.error || 'Update failed');
+          showAlert(document.getElementById('acc-profile-alert'), data.error || rakuT('profile.update_failed', null, 'Update failed'));
         }
       };
     }
@@ -1616,9 +1616,9 @@
         });
         if (data.ok) {
           passForm.reset();
-          showAlert(document.getElementById('acc-password-alert'), 'Password updated.', 'success');
+          showAlert(document.getElementById('acc-password-alert'), rakuT('password.updated', null, 'Password updated.'), 'success');
         } else {
-          showAlert(document.getElementById('acc-password-alert'), data.error || 'Could not update password');
+          showAlert(document.getElementById('acc-password-alert'), data.error || rakuT('password.update_failed', null, 'Could not update password'));
         }
       };
     }
@@ -1643,10 +1643,10 @@
         });
         if (data.ok) {
           addrForm.reset();
-          showAlert(document.getElementById('acc-address-alert'), 'Address saved.', 'success');
+          showAlert(document.getElementById('acc-address-alert'), rakuT('address.saved', null, 'Address saved.'), 'success');
           loadAddresses();
         } else {
-          showAlert(document.getElementById('acc-address-alert'), data.error || 'Could not save address');
+          showAlert(document.getElementById('acc-address-alert'), data.error || rakuT('address.save_failed', null, 'Could not save address'));
         }
       };
     }
@@ -1670,8 +1670,8 @@
       const reveal = inp.getAttribute('type') === 'password';
       inp.setAttribute('type', reveal ? 'text' : 'password');
       icon.className = reveal ? 'ti ti-eye-off' : 'ti ti-eye';
-      btn.setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
-      btn.title = reveal ? 'Hide password' : 'Show password';
+      btn.setAttribute('aria-label', reveal ? rakuT('auth.hide_password', null, 'Hide password') : rakuT('auth.show_password', null, 'Show password'));
+      btn.title = reveal ? rakuT('auth.hide_password', null, 'Hide password') : rakuT('auth.show_password', null, 'Show password');
       inp.focus();
     });
   }

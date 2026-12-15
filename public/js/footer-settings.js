@@ -28,12 +28,12 @@
       return { label: 'Contact Us', href: '/contact' };
     }
     if (link.page === 'faq') return { label: label || 'FAQ', href: '/faq' };
-    if (link.page === 'about') return { label: label || 'About Us', href: '/about' };
+    if (link.page === 'about') return { label: label || rakuT('nav.about', null, 'About Us'), href: '/about' };
     if (link.page === 'contact') return { label: label || 'Contact Us', href: '/contact' };
     if (link.page === 'privacy') return { label: label || 'Privacy Policy', href: '/privacy-policy' };
-    if (link.page === 'terms') return { label: label || 'Terms & Conditions', href: '/terms-and-conditions' };
+    if (link.page === 'terms') return { label: label || rakuT('nav.terms', null, 'Terms & Conditions'), href: '/terms-and-conditions' };
     if (link.page === 'return') return { label: label || 'Return Policy', href: '/return-policy' };
-    if (link.page === 'points') return { label: label || 'Reward Point Policy', href: '/reward-point-policy' };
+    if (link.page === 'points') return { label: label || rakuT('nav.points', null, 'Reward Point Policy'), href: '/reward-point-policy' };
     if (href && href !== link.href) return { ...link, href };
     return link;
   }
@@ -258,7 +258,7 @@
       fd.textContent =
         settings.footer_desc ||
         settings.site_tagline ||
-        "Bangladesh's trusted online shopping platform. Huge selection, great prices, and fast delivery.";
+        rakuT('footer.desc', null, "Bangladesh's trusted online shopping platform. Huge selection, great prices, and fast delivery.");
     }
 
     const phone = document.getElementById('footer-phone');
@@ -346,7 +346,7 @@
         href: '/privacy-policy',
       },
       {
-        label: (settings.legal_terms_title || '').trim() || 'Terms & Conditions',
+        label: (settings.legal_terms_title || '').trim() || rakuT('nav.terms', null, 'Terms & Conditions'),
         href: '/terms-and-conditions',
       },
       {
@@ -354,11 +354,11 @@
         href: '/return-policy',
       },
       {
-        label: (settings.legal_preorder_title || '').trim() || 'Pre-Order Policy',
+        label: (settings.legal_preorder_title || '').trim() || rakuT('nav.preorder', null, 'Pre-Order Policy'),
         href: '/pre-order-policy',
       },
       {
-        label: 'Reward Point Policy',
+        label: rakuT('nav.points', null, 'Reward Point Policy'),
         href: '/reward-point-policy',
       },
     ];

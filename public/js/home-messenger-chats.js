@@ -28,7 +28,7 @@
   }
 
   function chatCardHtml(chat) {
-    const name = String(chat.customer_name || chat.customerName || '').trim() || 'Happy Customer';
+    const name = String(chat.customer_name || chat.customerName || '').trim() || rakuT('home.happy_customer', null, 'Happy Customer');
     const caption = String(chat.caption || '').trim();
     const src = String(chat.image_url || chat.imageUrl || '').trim();
     const alt = `${name} — Messenger chat screenshot`;

@@ -227,7 +227,7 @@
       try {
         data = text ? JSON.parse(text) : {};
       } catch {
-        return { ok: false, error: res.ok ? 'Invalid response' : `Request failed (${res.status})` };
+        return { ok: false, error: res.ok ? rakuT('common.invalid_response', null, 'Invalid response') : `Request failed (${res.status})` };
       }
       if (!res.ok && data.ok !== false) {
         data.ok = false;
@@ -235,7 +235,7 @@
       }
       return data;
     } catch {
-      return { ok: false, error: 'Network error' };
+      return { ok: false, error: rakuT('common.network_error', null, 'Network error') };
     }
   }
 
@@ -341,7 +341,7 @@
       const data = await apiFetch(`/products/home-sections?limit=${lim}`);
       if (data?.ok && (data.bestSelling?.length || data.newArrivals?.length)) return data;
     } catch (e) {
-      console.warn('Home sections unavailable', e);
+      console.warn(rakuT('misc.home_sections_unavailable', null, 'Home sections unavailable'), e);
     }
     try {
       const [bestRes, newRes] = await Promise.all([
@@ -644,7 +644,7 @@
   async function addToCart(productId, qty = 1) {
     const pid = Number(productId);
     if (cartProductIds.has(pid)) {
-      return { ok: false, alreadyInCart: true, error: 'This product is already in your cart' };
+      return { ok: false, alreadyInCart: true, error: rakuT('cart.already_in_cart', null, 'This product is already in your cart') };
     }
     cartRequestSeq++;
     const data = await apiFetch('/cart/add', {
@@ -943,21 +943,21 @@
   window._rakuSyncHomeScrollCardWidths = queueSyncAllHomeScrollCardWidths;
 
   const CATEGORY_LABELS = {
-    all: 'All Products',
-    'best-selling': 'Best Selling Products',
-    'new-arrivals': 'New Arrivals',
-    'today-deals': 'Hot Deals',
+    all: rakuT('header.search_all_products', null, 'All Products'),
+    'best-selling': rakuT('home.best_selling', null, 'Best Selling Products'),
+    'new-arrivals': rakuT('home.new_arrivals', null, 'New Arrivals'),
+    'today-deals': rakuT('home.hot_deals', null, 'Hot Deals'),
   };
 
   const HOME_COLLECTIONS = {
-    all: { title: 'All Products', api: '/products?category=all&limit=200' },
+    all: { title: rakuT('header.search_all_products', null, 'All Products'), api: '/products?category=all&limit=200' },
     'best-selling': {
-      title: 'Best Selling Products',
+      title: rakuT('home.best_selling', null, 'Best Selling Products'),
       api: '/collections/best-selling?limit=100',
       preserveOrder: true,
     },
-    'new-arrivals': { title: 'New Arrivals', api: '/collections/new-arrivals?limit=100', preserveOrder: true },
-    'today-deals': { title: 'Hot Deals', api: '/today-deals', preserveOrder: true },
+    'new-arrivals': { title: rakuT('home.new_arrivals', null, 'New Arrivals'), api: '/collections/new-arrivals?limit=100', preserveOrder: true },
+    'today-deals': { title: rakuT('home.hot_deals', null, 'Hot Deals'), api: '/today-deals', preserveOrder: true },
   };
 
   const HOME_COLLECTION_SLUGS = new Set(Object.keys(HOME_COLLECTIONS));
@@ -1127,7 +1127,7 @@
     }
 
     if (!n) {
-      grid.innerHTML = '<p class="cat-empty">No products match your filters. Try adjusting filters.</p>';
+      grid.innerHTML = '<p class="cat-empty">' + rakuT('category.no_match', null, 'No products match your filters. Try adjusting filters.') + '</p>';
       return;
     }
 
@@ -1162,7 +1162,7 @@
     if (!list) return;
     const brands = deriveBrandsFromProducts(categoryState.items);
     if (!brands.length) {
-      list.innerHTML = '<p style="font-size:12px;color:var(--text-muted);">No brand filters</p>';
+      list.innerHTML = '<p style="font-size:12px;color:var(--text-muted);">' + rakuT('category.no_brand_filters', null, 'No brand filters') + '</p>';
       return;
     }
     list.innerHTML = brands
@@ -1311,7 +1311,7 @@
     });
 
     const grid = document.getElementById('category-product-grid');
-    if (grid) grid.innerHTML = '<p class="cat-loading">Loading products...</p>';
+    if (grid) grid.innerHTML = '<p class="cat-loading">' + rakuT('common.loading_products', null, 'Loading products...') + '</p>';
 
     if (window.showPage) {
       window.showPage('category', {
@@ -1765,10 +1765,10 @@
     }
     if (btn) {
       const prevLabel = btn.getAttribute('aria-label') || '';
-      btn.setAttribute('aria-label', 'Link copied! Paste in Instagram');
+      btn.setAttribute('aria-label', rakuT('product.link_copied_instagram', null, 'Link copied! Paste in Instagram'));
       btn.classList.add('pv-share-copied');
       setTimeout(() => {
-        btn.setAttribute('aria-label', prevLabel || 'Copy link for Instagram');
+        btn.setAttribute('aria-label', prevLabel || rakuT('product.share_instagram', null, 'Copy link for Instagram'));
         btn.classList.remove('pv-share-copied');
       }, 1800);
     }
@@ -1951,10 +1951,10 @@
     }
     if (!p) {
       paintProductCore({
-        name_bn: 'Product not found',
+        name_bn: rakuT('product.not_found', null, 'Product not found'),
         price: 0,
         bg_color: '#f5f5f5',
-        description_bn: 'This product may have been removed. Please browse our catalog.',
+        description_bn: rakuT('product.not_found_sub', null, 'This product may have been removed. Please browse our catalog.'),
       });
       return;
     }
@@ -2066,7 +2066,7 @@
       preview.hidden = true;
     }
     drop?.classList.remove('is-filled');
-    if (label) label.textContent = 'Add a product photo';
+    if (label) label.textContent = rakuT('product.add_photo', null, 'Add a product photo');
   }
 
   function bindReviewPhotoPicker() {
@@ -2085,7 +2085,7 @@
       }
       if (!/^image\//i.test(file.type)) {
         clearReviewPhotoPreview();
-        showReviewMsg('Please choose an image file (JPG, PNG or WebP).', 'error');
+        showReviewMsg(rakuT('product.review_err_image', null, 'Please choose an image file (JPG, PNG or WebP).'), 'error');
         return;
       }
       drop?.classList.add('is-filled');
@@ -2120,15 +2120,15 @@
       const comment = document.getElementById('review-comment')?.value?.trim();
       const photoInput = document.getElementById('review-photo');
       if (nameVisible && !customerName) {
-        showReviewMsg('Please enter your name.', 'error');
+        showReviewMsg(rakuT('product.review_err_name', null, 'Please enter your name.'), 'error');
         return;
       }
       if (!comment) {
-        showReviewMsg('Please write a few words about the product.', 'error');
+        showReviewMsg(rakuT('product.review_err_text', null, 'Please write a few words about the product.'), 'error');
         return;
       }
       btn.disabled = true;
-      showReviewMsg('Submitting your review…', '');
+      showReviewMsg(rakuT('product.review_submitting', null, 'Submitting your review…'), '');
       let imageUrl = null;
       const photoFile = photoInput?.files?.[0];
       if (photoFile) {
@@ -2143,13 +2143,13 @@
           const upData = await upRes.json().catch(() => null);
           if (!upData?.ok) {
             btn.disabled = false;
-            showReviewMsg(upData?.error || 'Could not upload photo', 'error');
+            showReviewMsg(upData?.error || rakuT('product.review_photo_failed', null, 'Could not upload photo'), 'error');
             return;
           }
           imageUrl = upData.url;
         } catch (_) {
           btn.disabled = false;
-          showReviewMsg('Could not upload photo. You can submit without a photo.', 'error');
+          showReviewMsg(rakuT('product.review_photo_failed_continue', null, 'Could not upload photo. You can submit without a photo.'), 'error');
           return;
         }
       }
@@ -2169,7 +2169,7 @@
         }
         if (data.status === 'approved') loadProductReviews(productId);
       } else {
-        showReviewMsg(data.error || 'Could not submit', 'error');
+        showReviewMsg(data.error || rakuT('product.review_failed', null, 'Could not submit'), 'error');
       }
     };
   }
@@ -2232,7 +2232,7 @@
   }
 
   function reviewAvatarHtml(r) {
-    const name = r.customer_name || r.customerName || 'Customer';
+    const name = r.customer_name || r.customerName || rakuT('common.customer', null, 'Customer');
     const initials = name
       .split(/\s+/)
       .filter(Boolean)
@@ -2257,7 +2257,7 @@
         })
       : r.reviewer_city || r.city
         ? escapeHtml(String(r.reviewer_city || r.city).trim())
-        : 'Verified purchase';
+        : rakuT('product.verified_purchase', null, 'Verified purchase');
     const comment = escapeHtml(r.comment || '');
     const photoUrl = String(r.image_url || r.imageUrl || '').trim();
     const photoHtml = photoUrl
@@ -2267,7 +2267,7 @@
       <div class="review-head">
         ${reviewAvatarHtml(r)}
         <div class="reviewer-meta">
-          <div class="reviewer-name">${escapeHtml(r.customer_name || r.customerName || 'Customer')}</div>
+          <div class="reviewer-name">${escapeHtml(r.customer_name || r.customerName || rakuT('common.customer', null, 'Customer'))}</div>
           <div class="reviewer-date">${date}</div>
         </div>
         ${renderStarIcons(Number(r.rating))}
@@ -2285,8 +2285,8 @@
     const pvRev = document.querySelector('.pv-reviews');
     const starsEl = document.querySelector('#page-product .pv-stars');
     const rNum = document.querySelector('#page-product .pv-rating-num');
-    const countLabel = n ? `(${n} Review${n !== 1 ? 's' : ''})` : '(No reviews yet)';
-    if (tabBtn) tabBtn.textContent = n ? `Reviews (${n})` : 'Reviews';
+    const countLabel = n ? `(${n} Review${n !== 1 ? 's' : ''})` : rakuT('product.no_reviews_yet', null, '(No reviews yet)');
+    if (tabBtn) tabBtn.textContent = n ? `Reviews (${n})` : rakuT('product.tab_reviews', null, 'Reviews');
     if (pvRev) pvRev.textContent = countLabel;
     if (starsEl) starsEl.textContent = n ? stars(avg) : '☆☆☆☆☆';
     if (rNum) {
@@ -2311,7 +2311,7 @@
         list.innerHTML = `
           <div class="reviews-empty">
             <i class="ti ti-message-circle"></i>
-            <p>No reviews yet. Be the first to share your experience!</p>
+            <p>${rakuT('product.no_reviews_cta', null, 'No reviews yet. Be the first to share your experience!')}</p>
           </div>`;
         return;
       }
@@ -2355,7 +2355,7 @@
       };
       imgEl.onload = null;
       imgEl.src = src;
-      imgEl.alt = banner?.title || 'Homepage banner';
+      imgEl.alt = banner?.title || rakuT('home.banner_alt_homepage', null, 'Homepage banner');
     } else {
       heroMain.classList.remove('hero-main--has-bg-photo');
       heroMain.style.removeProperty('--hero-bg-photo');
@@ -2893,7 +2893,7 @@
     if (input) {
       input.min = String(minRedeem);
       input.max = String(Math.max(minRedeem, maxUsable));
-      input.placeholder = maxUsable > 0 ? `Up to ${maxUsable} points` : 'Points to use';
+      input.placeholder = maxUsable > 0 ? `Up to ${maxUsable} points` : rakuT('cart.points_placeholder', null, 'Points to use');
       input.value = applied > 0 ? String(applied) : '';
       input.readOnly = applied > 0;
     }
@@ -2972,12 +2972,12 @@
 
   function discountRowHtml(delRow) {
     if (delRow.classList.contains('summary-row')) {
-      return '<span class="summary-row-label">Discount</span><span class="summary-discount" style="color:var(--green);"></span>';
+      return '<span class="summary-row-label">' + rakuT('common.discount', null, 'Discount') + '</span><span class="summary-discount" style="color:var(--green);"></span>';
     }
     if (delRow.classList.contains('cm-summary-row')) {
-      return '<span>Discount</span><span class="summary-discount" style="color:var(--green);"></span>';
+      return '<span>' + rakuT('common.discount', null, 'Discount') + '</span><span class="summary-discount" style="color:var(--green);"></span>';
     }
-    return '<span class="c-summary-label">Discount</span><span class="c-summary-val summary-discount" style="color:var(--green);"></span>';
+    return '<span class="c-summary-label">' + rakuT('common.discount', null, 'Discount') + '</span><span class="c-summary-val summary-discount" style="color:var(--green);"></span>';
   }
 
   /**
@@ -3356,7 +3356,7 @@
   async function proceedToCheckoutFromCart() {
     const data = await apiFetch('/cart');
     if (!data.ok || !data.cart.length) {
-      alert('Your cart is empty. Add products before checkout.');
+      alert(rakuT('cart.empty_before_checkout', null, 'Your cart is empty. Add products before checkout.'));
       return false;
     }
     if (window.RAKU_STANDALONE) {
@@ -3477,14 +3477,14 @@
       btnCartCheckout.addEventListener('click', async (e) => {
         e.preventDefault();
         if (btnCartCheckout.disabled) {
-          alert('Your cart is empty. Add products first.');
+          alert(rakuT('cart.empty_add_first', null, 'Your cart is empty. Add products first.'));
           return;
         }
         try {
           await proceedToCheckoutFromCart();
         } catch (err) {
-          console.error('Checkout failed', err);
-          alert('Could not open checkout. Please try again.');
+          console.error(rakuT('checkout.err_open', null, 'Checkout failed'), err);
+          alert(rakuT('checkout.err_open_sub', null, 'Could not open checkout. Please try again.'));
         }
       });
     }
@@ -3566,7 +3566,7 @@
     const id = String(orderNumber || '').trim();
     const phoneVal = String(phone || '').trim();
     if (!id) return { ok: false, error: 'Enter your Order ID' };
-    if (!phoneVal) return { ok: false, error: 'Enter the phone used for this order' };
+    if (!phoneVal) return { ok: false, error: rakuT('track.err_phone', null, 'Enter the phone used for this order') };
     const q = new URLSearchParams({ orderNumber: id, phone: phoneVal });
     return await apiFetch(`/orders/track?${q.toString()}`);
   }
@@ -3578,7 +3578,7 @@
     if (!data?.ok || !data.order) {
       box.hidden = false;
       box.innerHTML = `<div class="trk-r-body" style="color:var(--accent-dark);font-weight:800;">${escapeHtml(
-        data?.error || 'Order not found'
+        data?.error || rakuT('track.err_not_found', null, 'Order not found')
       )}</div>`;
       return;
     }
@@ -3917,7 +3917,7 @@
     }
     if (!list?.length) {
       if (skeletonOnly) return;
-      track.innerHTML = '<p class="home-scroll-empty">No products in this section yet.</p>';
+      track.innerHTML = '<p class="home-scroll-empty">' + rakuT('home.no_products_section', null, 'No products in this section yet.') + '</p>';
       return;
     }
     track.innerHTML = list.map(productCardHtml).join('');
@@ -4078,7 +4078,7 @@
         const card = btn.closest('.savings-card--coupon');
         const input = card?.querySelector('.js-coupon-input');
         const code = input?.value?.trim();
-        if (!code) return alert('Enter a coupon code');
+        if (!code) return alert(rakuT('cart.coupon_enter', null, 'Enter a coupon code'));
         const data = await apiFetch('/cart/coupon', { method: 'POST', body: JSON.stringify({ code }) });
         if (data.ok) {
           await refreshSummariesAfterCoupon();
@@ -4089,7 +4089,7 @@
               : `Coupon ${data.code} applied!`
           );
         } else {
-          alert(data.error || 'Invalid coupon');
+          alert(data.error || rakuT('cart.coupon_invalid', null, 'Invalid coupon'));
         }
       };
     });
@@ -4116,9 +4116,9 @@
         const maxUsable = Math.max(0, Number(snap.maxUsable) || 0);
         const maxPct = Math.min(100, Math.max(1, Number(snap.maxBalancePercent) || 50));
         const points = Math.max(0, Math.floor(Number(input?.value) || 0)) || maxUsable;
-        if (!snap.loggedIn) return alert('Please log in to use reward points.');
+        if (!snap.loggedIn) return alert(rakuT('cart.points_login', null, 'Please log in to use reward points.'));
         if (snap.firstOrderLocked) {
-          return alert('Reward points can be used from your 2nd order. Place your first order to unlock them.');
+          return alert(rakuT('cart.points_second_order', null, 'Reward points can be used from your 2nd order. Place your first order to unlock them.'));
         }
         if (maxUsable < minRedeem) {
           return alert(`You can use at most ${maxPct}% of your ${balance} points on this order.`);
@@ -4140,7 +4140,7 @@
         if (data.ok) {
           await refreshSummariesAfterCoupon();
         } else {
-          alert(data.error || 'Could not apply reward points');
+          alert(data.error || rakuT('cart.points_apply_failed', null, 'Could not apply reward points'));
         }
       };
     });
@@ -4209,7 +4209,7 @@
       try {
         await window._rakuRestoreRoute();
       } catch (err) {
-        console.warn('Route restore failed', err);
+        console.warn(rakuT('misc.route_restore_failed', null, 'Route restore failed'), err);
       }
     }
 

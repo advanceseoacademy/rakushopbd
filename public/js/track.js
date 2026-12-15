@@ -33,8 +33,8 @@
   async function track(orderNumber, phone) {
     const id = String(orderNumber || '').trim();
     const phoneVal = String(phone || '').trim();
-    if (!id) return { ok: false, error: 'Please enter your Order ID' };
-    if (!phoneVal) return { ok: false, error: 'Please enter the phone used for this order' };
+    if (!id) return { ok: false, error: rakuT('account.err_order_id', null, 'Please enter your Order ID') };
+    if (!phoneVal) return { ok: false, error: rakuT('track.err_phone_short', null, 'Please enter the phone used for this order') };
     const q = new URLSearchParams({ orderNumber: id, phone: phoneVal });
     const res = await fetch(`${API}/orders/track?${q.toString()}`, {
       credentials: 'same-origin',
@@ -42,7 +42,7 @@
     try {
       return await res.json();
     } catch {
-      return { ok: false, error: 'Invalid server response' };
+      return { ok: false, error: rakuT('track.err_invalid_response', null, 'Invalid server response') };
     }
   }
 
@@ -52,7 +52,7 @@
     box.hidden = false;
 
     if (!data?.ok || !data.order) {
-      box.innerHTML = `<div class="trk-err">${escapeHtml(data?.error || 'Order not found')}</div>`;
+      box.innerHTML = `<div class="trk-err">${escapeHtml(data?.error || rakuT('track.err_not_found', null, 'Order not found'))}</div>`;
       return;
     }
 

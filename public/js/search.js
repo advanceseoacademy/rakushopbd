@@ -72,7 +72,7 @@
       return;
     }
     if (!list.length) {
-      dropdown.innerHTML = '<div class="search-suggest-empty">No products found</div>';
+      dropdown.innerHTML = '<div class="search-suggest-empty">' + rakuT('search.no_products', null, 'No products found') + '</div>';
       showSuggest();
       return;
     }
@@ -205,12 +205,12 @@
       if (!data.ok || !grid) return;
 
       if (titleEl) {
-        titleEl.textContent = q ? `Results for “${q}”` : 'Popular Products';
+        titleEl.textContent = q ? `Results for “${q}”` : rakuT('category.popular_products', null, 'Popular Products');
       }
 
       if (!data.products.length) {
         grid.innerHTML =
-          '<p style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted);">No products found. Try another keyword.</p>';
+          '<p style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted);">' + rakuT('search.no_products_try', null, 'No products found. Try another keyword.') + '</p>';
         return;
       }
 

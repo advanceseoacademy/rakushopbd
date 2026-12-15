@@ -81,13 +81,13 @@
         });
         const data = await res.json();
         if (data.ok) {
-          showAlert('success', data.message || 'Message sent successfully. We will reply soon.');
+          showAlert('success', data.message || rakuT('contact.sent', null, 'Message sent successfully. We will reply soon.'));
           form.reset();
         } else {
-          showAlert('error', data.error || 'Could not send message. Please try again.');
+          showAlert('error', data.error || rakuT('contact.err_send', null, 'Could not send message. Please try again.'));
         }
       } catch (_) {
-        showAlert('error', 'Network error. Please try again.');
+        showAlert('error', rakuT('common.network_error_retry', null, 'Network error. Please try again.'));
       } finally {
         if (submitBtn) submitBtn.disabled = false;
       }

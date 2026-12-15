@@ -121,29 +121,29 @@
         icon: 'ti-truck-delivery',
         color: '#2D6B32',
         bg: '#E8F3EA',
-        title: settings.trust_1_title || 'Free & fast delivery',
+        title: settings.trust_1_title || rakuT('home.trust_free_fast', null, 'Free & fast delivery'),
         sub: trust1Sub,
       },
       {
         icon: 'ti-shield-check',
         color: '#E91E8C',
         bg: '#FDE8EF',
-        title: settings.trust_2_title || '100% authentic products',
-        sub: settings.trust_2_sub || 'Full refund on counterfeit items',
+        title: settings.trust_2_title || rakuT('home.trust_authentic', null, '100% authentic products'),
+        sub: settings.trust_2_sub || rakuT('home.trust_authentic_sub', null, 'Full refund on counterfeit items'),
       },
       {
         icon: 'ti-refresh',
         color: '#B45309',
         bg: '#FEF3C7',
-        title: settings.trust_3_title || 'Easy returns policy',
-        sub: settings.trust_3_sub || 'No-questions return within 7 days',
+        title: settings.trust_3_title || rakuT('home.trust_returns', null, 'Easy returns policy'),
+        sub: settings.trust_3_sub || rakuT('home.trust_returns_sub', null, 'No-questions return within 7 days'),
       },
       {
         icon: 'ti-headset',
         color: '#2563EB',
         bg: '#DBEAFE',
-        title: settings.trust_4_title || '24/7 customer support',
-        sub: settings.trust_4_sub || 'Call or chat anytime',
+        title: settings.trust_4_title || rakuT('home.trust_support', null, '24/7 customer support'),
+        sub: settings.trust_4_sub || rakuT('home.trust_support_sub', null, 'Call or chat anytime'),
       },
     ];
     const trustBar = document.getElementById('trust-bar');
@@ -182,10 +182,10 @@
       return `${x}+`;
     };
     const items = [
-      { icon: 'ti-box', bg: '#E8F3EA', color: '#2D6B32', num: `${stats.productCount}+`, label: 'Total Products' },
-      { icon: 'ti-users', bg: '#FDE8EF', color: '#E91E8C', num: '500+', label: 'Happy Customers' },
-      { icon: 'ti-truck', bg: '#FDE8EF', color: '#E91E8C', num: `${stats.districts} Districts`, label: 'Delivery Coverage' },
-      { icon: 'ti-star', bg: '#E8F3EA', color: '#1E4620', num: `${stats.avgRating} ⭐`, label: 'Average Rating' },
+      { icon: 'ti-box', bg: '#E8F3EA', color: '#2D6B32', num: `${stats.productCount}+`, label: rakuT('home.stat_total_products', null, 'Total Products') },
+      { icon: 'ti-users', bg: '#FDE8EF', color: '#E91E8C', num: '500+', label: rakuT('home.stat_happy_customers', null, 'Happy Customers') },
+      { icon: 'ti-truck', bg: '#FDE8EF', color: '#E91E8C', num: `${stats.districts} Districts`, label: rakuT('home.stat_delivery_coverage', null, 'Delivery Coverage') },
+      { icon: 'ti-star', bg: '#E8F3EA', color: '#1E4620', num: `${stats.avgRating} ⭐`, label: rakuT('home.stat_avg_rating', null, 'Average Rating') },
     ];
     grid.innerHTML = items
       .map(
@@ -312,7 +312,7 @@
       </a>`;
           })
           .join('')
-      : '<p class="category-scroll-empty">No categories yet.</p>';
+      : '<p class="category-scroll-empty">' + rakuT('home.no_categories', null, 'No categories yet.') + '</p>';
 
     track.querySelectorAll('.cat-card').forEach((card) => {
       card.onclick = (e) => {
@@ -331,7 +331,7 @@
 
     const titleEl = document.getElementById('categories-section-title');
     if (titleEl) {
-      titleEl.textContent = categoriesShowAll ? 'All Categories' : 'Shop by Category';
+      titleEl.textContent = categoriesShowAll ? rakuT('footer.all_categories', null, 'All Categories') : rakuT('home.shop_by_category', null, 'Shop by Category');
     }
 
     const seeAll = document.getElementById('see-all-categories');
@@ -468,7 +468,7 @@
     const tabs = document.getElementById('cat-filter-tabs');
     if (!tabs) return;
     const { topLevel, childrenOf } = partitionCategories(categories);
-    let html = `<button class="cat-filter-btn active" data-cat="all" type="button">All Products</button>`;
+    let html = `<button class="cat-filter-btn active" data-cat="all" type="button">${rakuT('header.search_all_products', null, 'All Products')}</button>`;
     topLevel.forEach((c) => {
       html += `<button class="cat-filter-btn" data-cat="${escapeHtml(c.slug)}" type="button">${escapeHtml(c.name_bn)}</button>`;
       childrenOf(c.id).forEach((sub) => {
@@ -491,7 +491,7 @@
           card.classList.toggle('hidden', cat !== 'all' && card.dataset.cat !== cat);
         });
         const titleEl = document.getElementById('products-section-title');
-        if (titleEl) titleEl.textContent = cat === 'all' ? 'Popular Products' : this.textContent.trim();
+        if (titleEl) titleEl.textContent = cat === 'all' ? rakuT('category.popular_products', null, 'Popular Products') : this.textContent.trim();
       });
     });
   }
@@ -500,7 +500,7 @@
     const sel = document.getElementById('search-category');
     if (!sel) return;
     const { topLevel, childrenOf } = partitionCategories(categories);
-    sel.innerHTML = '<option value="all">All Products</option>';
+    sel.innerHTML = '<option value="all">' + rakuT('header.search_all_products', null, 'All Products') + '</option>';
     topLevel.forEach((c) => {
       const opt = document.createElement('option');
       opt.value = c.slug;
@@ -859,7 +859,7 @@
     if (rev) {
       rev.textContent = reviewCount
         ? `(${reviewCount} Review${reviewCount !== 1 ? 's' : ''})`
-        : '(No reviews yet)';
+        : rakuT('product.no_reviews_yet', null, '(No reviews yet)');
     }
     const sold = document.querySelector('#page-product .pv-sold');
     if (sold) sold.style.display = 'none';
@@ -935,7 +935,7 @@
     const catSlug = p.category_slug || p.categorySlug;
     if (!catSlug) {
       grid.innerHTML =
-        '<p style="grid-column:1/-1;color:var(--text-muted);text-align:center;padding:24px;">No related products.</p>';
+        '<p style="grid-column:1/-1;color:var(--text-muted);text-align:center;padding:24px;">' + rakuT('product.related_none', null, 'No related products.') + '</p>';
       return;
     }
     grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);">Loading...</p>';
@@ -947,7 +947,7 @@
         grid.innerHTML = data.products.map((rp) => window.productCardHtml(rp)).join('');
         window.bindProductGridEvents();
       } else {
-        grid.innerHTML = '<p style="grid-column:1/-1;color:var(--text-muted);">No related products.</p>';
+        grid.innerHTML = '<p style="grid-column:1/-1;color:var(--text-muted);">' + rakuT('product.related_none', null, 'No related products.') + '</p>';
       }
     } catch {
       grid.innerHTML = '';

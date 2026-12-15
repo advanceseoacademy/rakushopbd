@@ -505,7 +505,7 @@ document.addEventListener('DOMContentLoaded', function() {
         window._rakuInitTrackPage();
       }
     } catch (err) {
-      console.warn('Route restore failed', err);
+      console.warn(rakuT('misc.route_restore_failed', null, 'Route restore failed'), err);
     }
     window._rakuRestoreScrollPosition?.();
   }
@@ -547,7 +547,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     const titleMap = {
-      all: 'Popular Products',
+      all: rakuT('category.popular_products', null, 'Popular Products'),
       electronics: '📱 Electronics',
       fashion: '👗 Fashion',
       beauty: '💄 Beauty & Care',

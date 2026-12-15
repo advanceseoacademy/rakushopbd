@@ -50,23 +50,23 @@
   const DEFAULTS = {
     privacy: {
       title: 'Privacy Policy',
-      sub: 'How we collect and use your information.',
+      sub: rakuT('legal.privacy_sub', null, 'How we collect and use your information.'),
     },
     terms: {
       title: 'Terms & Conditions',
-      sub: 'Rules for using our store and placing orders.',
+      sub: rakuT('legal.terms_sub', null, 'Rules for using our store and placing orders.'),
     },
     return: {
       title: 'Return Policy',
-      sub: 'Returns within 7 days — eligibility and how to apply.',
+      sub: rakuT('legal.return_sub', null, 'Returns within 7 days — eligibility and how to apply.'),
     },
     preorder: {
       title: 'Pre-Order Policy',
-      sub: 'How pre-orders work for authentic Japanese skincare and beauty products.',
+      sub: rakuT('legal.preorder_sub', null, 'How pre-orders work for authentic Japanese skincare and beauty products.'),
     },
     points: {
       title: 'Reward Point Policy',
-      sub: 'Earn points on every purchase and redeem them on your next order.',
+      sub: rakuT('legal.points_sub', null, 'Earn points on every purchase and redeem them on your next order.'),
     },
   };
 

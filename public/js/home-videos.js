@@ -25,7 +25,7 @@
   function videoCardHtml(v) {
     const id = videoIdOf(v);
     if (!id) return '';
-    const title = String(v.title || '').trim() || 'Watch video';
+    const title = String(v.title || '').trim() || rakuT('home.watch_video', null, 'Watch video');
     const watchUrl = String(v.youtube_url || v.youtubeUrl || `https://youtu.be/${id}`).trim();
     return `<article class="home-video-card" data-youtube-id="${escapeHtml(id)}">
       <div class="home-video-media">

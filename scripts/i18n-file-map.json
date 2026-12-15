@@ -1,0 +1,1696 @@
+{
+"common.comfort_your_life_lower": [
+"public/js/maintenance-view.js"
+],
+"common.loading": [
+"public/js/blog.js"
+],
+"common.loading_products": [
+"public/js/api.js"
+],
+"common.close": [
+"public/js/app.js"
+],
+"common.view_all_lower": [
+"public/js/search.js"
+],
+"common.read_more": [
+"public/js/blog.js",
+"public/js/home-blog.js"
+],
+"common.prev": [
+"public/js/blog.js"
+],
+"common.next": [
+"public/js/blog.js"
+],
+"common.save": [
+"public/js/app.js"
+],
+"common.submit": [
+"public/js/account.js",
+"public/js/api.js"
+],
+"common.apply": [
+"public/js/api.js",
+"public/js/footer-settings.js"
+],
+"common.applied": [
+"routes/api.js"
+],
+"common.remove": [
+"public/js/api.js",
+"public/js/home-videos.js"
+],
+"common.delete": [
+"public/js/account.js"
+],
+"common.free": [
+"public/js/account.js"
+],
+"common.total": [
+"public/js/account.js"
+],
+"common.subtotal": [
+"lib/emailNotify.js"
+],
+"common.discount": [
+"public/js/account.js",
+"public/js/api.js",
+"public/js/home-today-selling.js"
+],
+"common.items": [
+"public/js/account.js",
+"public/js/api.js"
+],
+"common.item": [
+"public/js/account.js",
+"public/js/api.js"
+],
+"common.customer": [
+"public/js/api.js",
+"public/js/home-customer-reviews.js"
+],
+"common.member": [
+"public/js/account.js"
+],
+"common.sku": [
+"public/js/contact.js"
+],
+"common.yes": [
+"lib/faqs.js"
+],
+"common.network_error": [
+"public/js/account.js",
+"public/js/api.js",
+"public/js/appointment.js"
+],
+"common.network_error_retry": [
+"public/js/appointment.js",
+"public/js/contact.js",
+"public/js/home-marketing.js"
+],
+"common.invalid_response": [
+"public/js/api.js"
+],
+"common.server_error": [
+"routes/api.js"
+],
+"common.too_many_requests": [
+"lib/simpleRateLimit.js",
+"routes/api.js"
+],
+"common.lang_switch_label": [
+"lib/seo.js"
+],
+"common.lang_en": [
+"public/js/api.js",
+"public/js/app.js"
+],
+"header.announcement_default": [
+"routes/api.js"
+],
+"header.announcement_coupon_label": [
+"public/js/account.js",
+"routes/api.js"
+],
+"header.my_account": [
+"public/js/account.js"
+],
+"header.support": [
+"lib/appointments.js"
+],
+"header.search_category_aria": [
+"public/js/api.js"
+],
+"header.search_button": [
+"public/js/account.js",
+"public/js/api.js"
+],
+"header.search_all_products": [
+"public/js/api.js",
+"public/js/seo.js"
+],
+"nav.legal": [
+"public/js/app.js"
+],
+"nav.terms": [
+"public/js/footer-settings.js"
+],
+"nav.preorder": [
+"public/js/footer-settings.js"
+],
+"nav.points": [
+"public/js/footer-settings.js"
+],
+"nav.sale_offers": [
+"public/js/storefront-dynamic.js"
+],
+"nav.about": [
+"public/js/footer-settings.js"
+],
+"footer.desc": [
+"public/js/footer-settings.js"
+],
+"footer.about_us": [
+"public/js/footer-settings.js"
+],
+"footer.all_categories": [
+"public/js/storefront-dynamic.js"
+],
+"footer.my_cart": [
+"lib/ensureFooterSettings.js"
+],
+"footer.my_account": [
+"public/js/account.js"
+],
+"footer.help": [
+"lib/ensureFooterSettings.js"
+],
+"footer.book_appointment": [
+"public/js/seo.js"
+],
+"footer.shipping_info": [
+"lib/ensureFooterSettings.js"
+],
+"footer.reseller": [
+"lib/ensureFooterSettings.js"
+],
+"footer.legal": [
+"public/js/app.js"
+],
+"footer.payment": [
+"public/js/account.js",
+"public/js/api.js"
+],
+"footer.instagram": [
+"public/js/api.js"
+],
+"footer.youtube": [
+"public/js/home-videos.js"
+],
+"footer.contact_appointment": [
+"lib/ensureFooterSettings.js",
+"public/js/footer-settings.js"
+],
+"home.shop_by_category": [
+"public/js/storefront-dynamic.js"
+],
+"home.all_categories": [
+"public/js/storefront-dynamic.js"
+],
+"home.show_less": [
+"public/js/storefront-dynamic.js"
+],
+"home.no_categories": [
+"public/js/storefront-dynamic.js"
+],
+"home.hot_deals": [
+"public/js/api.js",
+"public/js/home-today-deals.js"
+],
+"home.hot_deal_badge": [
+"public/js/api.js",
+"public/js/home-today-deals.js"
+],
+"home.today_selling": [
+"lib/ensureTodaySellingColumn.js",
+"lib/todaySelling.js",
+"public/js/home-today-selling.js"
+],
+"home.customer_videos": [
+"lib/ensureHomepageVideos.js"
+],
+"home.customer_videos_sub": [
+"lib/ensureHomepageVideos.js"
+],
+"home.watch_video": [
+"public/js/home-videos.js"
+],
+"home.youtube_video": [
+"public/js/home-videos.js"
+],
+"home.customers_say": [
+"lib/ensureMessengerChats.js",
+"public/js/home-videos.js"
+],
+"home.customers_say_sub": [
+"lib/ensureMessengerChats.js"
+],
+"home.happy_customer": [
+"lib/homePageSsr.js",
+"public/js/home-messenger-chats.js",
+"public/js/storefront-dynamic.js"
+],
+"home.verified_chat": [
+"public/js/home-messenger-chats.js"
+],
+"home.best_selling": [
+"public/js/api.js",
+"public/js/seo.js"
+],
+"home.new_arrivals": [
+"public/js/api.js",
+"public/js/seo.js"
+],
+"home.reco_cart": [
+"lib/productRecommendations.js"
+],
+"home.reco_wishlist": [
+"lib/productRecommendations.js"
+],
+"home.reco_orders": [
+"lib/productRecommendations.js"
+],
+"home.reco_viewed": [
+"lib/productRecommendations.js"
+],
+"home.reco_categories": [
+"lib/productRecommendations.js"
+],
+"home.reco_trending": [
+"lib/productRecommendations.js",
+"public/js/home-recommendations.js"
+],
+"home.customer_reviews": [
+"lib/ensureMessengerChats.js",
+"lib/productReviews.js"
+],
+"home.reviews_empty": [
+"public/js/home-customer-reviews.js"
+],
+"home.verified_buyer": [
+"public/js/api.js",
+"public/js/home-customer-reviews.js"
+],
+"home.verified": [
+"public/js/api.js",
+"public/js/home-customer-reviews.js"
+],
+"home.rating_out_of_5": [
+"public/js/home-customer-reviews.js"
+],
+"home.group_title": [
+"lib/marketingDefaults.js",
+"public/js/home-marketing.js"
+],
+"home.group_body": [
+"public/js/home-marketing.js"
+],
+"home.group_cta": [
+"lib/marketingDefaults.js",
+"public/js/home-marketing.js"
+],
+"home.gift_title": [
+"lib/marketingDefaults.js",
+"public/js/home-marketing.js"
+],
+"home.gift_body": [
+"lib/marketingDefaults.js",
+"public/js/home-marketing.js"
+],
+"home.gift_badge_surprise": [
+"lib/marketingDefaults.js",
+"public/js/home-marketing.js"
+],
+"home.gift_badge_exclusive": [
+"lib/marketingDefaults.js",
+"public/js/home-marketing.js"
+],
+"home.gift_sign_up_now": [
+"lib/marketingDefaults.js",
+"public/js/home-marketing.js"
+],
+"home.gift_phone_aria": [
+"routes/api.js"
+],
+"home.gift_submitting": [
+"public/js/home-marketing.js"
+],
+"home.gift_thanks": [
+"public/js/home-marketing.js"
+],
+"home.gift_thanks_api": [
+"routes/api.js"
+],
+"home.gift_already": [
+"routes/api.js"
+],
+"home.gift_failed": [
+"public/js/home-marketing.js",
+"routes/api.js"
+],
+"home.no_products_section": [
+"public/js/api.js"
+],
+"home.banner_alt_homepage": [
+"public/js/api.js",
+"public/js/home-hero-slider.js"
+],
+"home.slider_prev": [
+"public/js/home-hero-slider.js"
+],
+"home.slider_next": [
+"public/js/home-hero-slider.js"
+],
+"home.slider_aria": [
+"public/js/home-hero-slider.js"
+],
+"home.slider_n": [
+"public/js/api.js"
+],
+"home.countdown_days": [
+"public/js/home-today-deals.js"
+],
+"home.countdown_hours": [
+"public/js/home-marketing.js",
+"public/js/home-today-deals.js"
+],
+"home.countdown_mins": [
+"public/js/home-today-deals.js"
+],
+"home.countdown_secs": [
+"public/js/home-today-deals.js"
+],
+"home.countdown_minutes": [
+"public/js/blog.js",
+"public/js/home-blog.js"
+],
+"home.shop_now": [
+"public/js/home-today-selling.js"
+],
+"home.stat_total_products": [
+"lib/homePageSsr.js",
+"public/js/storefront-dynamic.js"
+],
+"home.stat_happy_customers": [
+"lib/homePageSsr.js",
+"public/js/storefront-dynamic.js"
+],
+"home.stat_delivery_coverage": [
+"lib/homePageSsr.js",
+"public/js/storefront-dynamic.js"
+],
+"home.stat_avg_rating": [
+"lib/homePageSsr.js",
+"public/js/storefront-dynamic.js"
+],
+"home.trust_free_fast": [
+"lib/homePageSsr.js",
+"public/js/storefront-dynamic.js"
+],
+"home.trust_free_fast_sub": [
+"lib/ensureFreeDeliveryMin.js",
+"lib/homePageSsr.js",
+"public/js/storefront-dynamic.js"
+],
+"home.trust_authentic": [
+"lib/homePageSsr.js",
+"public/js/storefront-dynamic.js"
+],
+"home.trust_authentic_sub": [
+"lib/homePageSsr.js",
+"public/js/storefront-dynamic.js"
+],
+"home.trust_returns": [
+"lib/homePageSsr.js",
+"public/js/storefront-dynamic.js"
+],
+"home.trust_returns_sub": [
+"lib/homePageSsr.js",
+"public/js/storefront-dynamic.js"
+],
+"home.trust_support": [
+"lib/homePageSsr.js",
+"public/js/storefront-dynamic.js"
+],
+"home.trust_support_sub": [
+"lib/homePageSsr.js",
+"public/js/storefront-dynamic.js"
+],
+"category.all_prices": [
+"lib/legalPages.js"
+],
+"category.brand": [
+"public/js/api.js",
+"public/js/seo.js"
+],
+"category.no_brand_filters": [
+"public/js/api.js"
+],
+"category.sort_best_selling": [
+"public/js/api.js",
+"public/js/seo.js"
+],
+"category.no_match": [
+"public/js/api.js"
+],
+"category.popular_products": [
+"public/js/app.js",
+"public/js/search.js",
+"public/js/storefront-dynamic.js"
+],
+"category.all_products": [
+"public/js/api.js",
+"public/js/seo.js"
+],
+"category.best_selling": [
+"public/js/api.js",
+"public/js/seo.js"
+],
+"category.new_arrivals": [
+"public/js/api.js",
+"public/js/seo.js"
+],
+"category.hot_deals": [
+"public/js/api.js",
+"public/js/home-today-deals.js"
+],
+"search.no_products": [
+"public/js/search.js"
+],
+"search.no_products_try": [
+"public/js/search.js"
+],
+"search.view_all_results": [
+"public/js/search.js"
+],
+"search.view_all_results_aria": [
+"public/js/search.js"
+],
+"product.add_to_cart": [
+"lib/faqs.js",
+"public/js/api.js"
+],
+"product.add_to_cart_title": [
+"public/js/home-today-deals.js"
+],
+"product.buy_now": [
+"public/js/home-today-selling.js"
+],
+"product.preorder": [
+"public/js/api.js"
+],
+"product.out_of_stock": [
+"lib/productPageSsr.js",
+"public/js/storefront-dynamic.js"
+],
+"product.in_stock": [
+"lib/productPageSsr.js",
+"public/js/storefront-dynamic.js"
+],
+"product.view_product": [
+"public/js/api.js"
+],
+"product.add_wishlist": [
+"lib/homePageSsr.js",
+"public/js/api.js"
+],
+"product.remove_wishlist": [
+"public/js/api.js"
+],
+"product.added": [
+"lib/ensureAppointmentsTable.js",
+"lib/ensureContactMessagesTable.js",
+"public/js/api.js"
+],
+"product.sold_count": [
+"public/js/api.js",
+"public/js/storefront-dynamic.js"
+],
+"product.earn_points": [
+"lib/legalPages.js",
+"public/js/legal-pages.js"
+],
+"product.share_instagram": [
+"public/js/api.js"
+],
+"product.link_copied_instagram": [
+"public/js/api.js"
+],
+"product.delivery_dhaka": [
+"public/js/storefront-dynamic.js"
+],
+"product.delivery_nationwide": [
+"public/js/storefront-dynamic.js"
+],
+"product.return_7_days": [
+"public/js/storefront-dynamic.js"
+],
+"product.info_aria": [
+"lib/legalPages.js"
+],
+"product.tab_details": [
+"lib/productPageSsr.js"
+],
+"product.tab_reviews": [
+"public/js/account.js",
+"public/js/api.js"
+],
+"product.details_heading": [
+"public/js/storefront-dynamic.js"
+],
+"product.additional_details": [
+"lib/productPageSsr.js",
+"public/js/storefront-dynamic.js"
+],
+"product.reviews_count": [
+"lib/productReviews.js",
+"public/js/api.js"
+],
+"product.no_reviews_yet": [
+"lib/productPageSsr.js",
+"public/js/api.js",
+"public/js/storefront-dynamic.js"
+],
+"product.no_reviews_cta": [
+"public/js/api.js"
+],
+"product.verified_purchase": [
+"public/js/api.js"
+],
+"product.review_photo_alt": [
+"public/js/api.js"
+],
+"product.star_4": [
+"lib/customerReviews.js"
+],
+"product.star_5": [
+"lib/customerReviews.js",
+"public/js/home-customer-reviews.js"
+],
+"product.your_review": [
+"routes/api.js"
+],
+"product.photo": [
+"public/js/account.js",
+"public/js/api.js"
+],
+"product.add_photo": [
+"public/js/api.js"
+],
+"product.review_err_image": [
+"public/js/account.js",
+"public/js/api.js"
+],
+"product.review_err_name": [
+"public/js/api.js"
+],
+"product.review_err_text": [
+"public/js/api.js"
+],
+"product.review_submitting": [
+"public/js/api.js"
+],
+"product.review_photo_failed": [
+"public/js/api.js"
+],
+"product.review_photo_failed_continue": [
+"public/js/api.js"
+],
+"product.review_failed": [
+"public/js/account.js",
+"public/js/api.js",
+"routes/api.js"
+],
+"product.review_published": [
+"routes/api.js"
+],
+"product.review_pending": [
+"routes/api.js"
+],
+"product.review_rate_limit_photo": [
+"routes/api.js"
+],
+"product.review_rate_limit": [
+"routes/api.js"
+],
+"product.review_rating_required": [
+"routes/api.js"
+],
+"product.review_name_required": [
+"routes/api.js"
+],
+"product.related_none": [
+"public/js/storefront-dynamic.js"
+],
+"product.not_found": [
+"public/js/api.js",
+"routes/api.js"
+],
+"product.not_found_sub": [
+"public/js/api.js"
+],
+"product.invalid": [
+"routes/api.js"
+],
+"product.spec_brand": [
+"public/js/api.js",
+"public/js/seo.js"
+],
+"product.spec_item_weight": [
+"public/js/storefront-dynamic.js"
+],
+"product.spec_scent": [
+"public/js/storefront-dynamic.js"
+],
+"product.spec_age_range": [
+"public/js/storefront-dynamic.js"
+],
+"product.spec_skin_type": [
+"public/js/storefront-dynamic.js"
+],
+"product.spec_benefits": [
+"public/js/storefront-dynamic.js"
+],
+"product.spec_special_feature": [
+"public/js/storefront-dynamic.js"
+],
+"product.spec_item_form": [
+"public/js/storefront-dynamic.js"
+],
+"wishlist.update_failed": [
+"routes/api.js"
+],
+"cart.empty_title": [
+"public/js/api.js"
+],
+"cart.trust_returns": [
+"lib/homePageSsr.js",
+"public/js/storefront-dynamic.js"
+],
+"cart.total": [
+"public/js/account.js"
+],
+"cart.remove_item": [
+"public/js/api.js"
+],
+"cart.already_in_cart": [
+"public/js/api.js",
+"routes/api.js"
+],
+"cart.is_empty": [
+"routes/api.js"
+],
+"cart.empty_before_checkout": [
+"public/js/api.js"
+],
+"cart.empty_add_first": [
+"public/js/api.js"
+],
+"cart.out_of_stock_preorder": [
+"routes/api.js"
+],
+"cart.add_failed": [
+"public/js/offer-dr-hancy.js",
+"routes/api.js"
+],
+"cart.item_not_found": [
+"routes/api.js"
+],
+"cart.payment_icons_cod": [
+"lib/customerReviews.js"
+],
+"cart.coupon_label": [
+"routes/api.js"
+],
+"cart.coupon_enter": [
+"public/js/api.js"
+],
+"cart.coupon_required": [
+"routes/api.js"
+],
+"cart.coupon_invalid": [
+"public/js/api.js",
+"routes/api.js"
+],
+"cart.coupon_validate_failed": [
+"routes/api.js"
+],
+"cart.coupon_apply_failed": [
+"routes/api.js"
+],
+"cart.coupon_not_discounted": [
+"routes/api.js"
+],
+"cart.coupon_limit": [
+"routes/api.js"
+],
+"cart.coupon_discount_free_delivery": [
+"routes/api.js"
+],
+"cart.coupon_free_delivery": [
+"public/js/api.js",
+"public/js/storefront-dynamic.js"
+],
+"cart.coupon_only_non_discounted": [
+"routes/api.js"
+],
+"cart.coupon_applied_discount_free": [
+"routes/api.js"
+],
+"cart.coupon_applied_free": [
+"routes/api.js"
+],
+"cart.points_label": [
+"lib/marketingDefaults.js",
+"public/js/api.js"
+],
+"cart.points_placeholder": [
+"public/js/api.js"
+],
+"cart.points_login": [
+"public/js/api.js"
+],
+"cart.points_login_api": [
+"public/js/api.js",
+"routes/api.js"
+],
+"cart.points_second_order": [
+"public/js/api.js",
+"routes/api.js"
+],
+"cart.points_disabled": [
+"routes/api.js"
+],
+"cart.points_apply_failed": [
+"public/js/api.js",
+"routes/api.js"
+],
+"checkout.title": [
+"public/js/api.js",
+"public/js/app.js"
+],
+"checkout.inside_dhaka": [
+"public/js/api.js"
+],
+"checkout.outside_dhaka": [
+"public/js/api.js"
+],
+"checkout.payment_aria": [
+"public/js/app.js"
+],
+"checkout.trx_instruction": [
+"public/js/api.js"
+],
+"checkout.cod_instruction": [
+"public/js/api.js"
+],
+"checkout.cod_instruction_2": [
+"public/js/api.js"
+],
+"checkout.notes_short": [
+"public/js/api.js"
+],
+"checkout.subtotal": [
+"lib/emailNotify.js"
+],
+"checkout.free": [
+"public/js/account.js"
+],
+"checkout.place_order": [
+"public/js/offer-dr-hancy.js"
+],
+"checkout.purchase": [
+"public/js/api.js",
+"public/js/storefront-dynamic.js"
+],
+"checkout.err_payment": [
+"public/js/api.js"
+],
+"checkout.err_details": [
+"public/js/api.js"
+],
+"checkout.err_area": [
+"public/js/api.js"
+],
+"checkout.err_trx": [
+"public/js/api.js"
+],
+"checkout.err_failed": [
+"public/js/api.js"
+],
+"checkout.err_open": [
+"public/js/api.js"
+],
+"checkout.err_open_sub": [
+"public/js/api.js"
+],
+"checkout.err_required_api": [
+"routes/api.js"
+],
+"checkout.err_place_failed": [
+"routes/api.js"
+],
+"success.order_id": [
+"public/js/offer-dr-hancy.js",
+"public/js/storefront-dynamic.js"
+],
+"success.step_packaging": [
+"lib/customerReviews.js"
+],
+"success.step_packaging_sub": [
+"public/js/storefront-dynamic.js"
+],
+"track.err_phone": [
+"public/js/api.js"
+],
+"track.err_phone_short": [
+"public/js/track.js"
+],
+"track.err_not_found": [
+"public/js/account.js",
+"public/js/api.js",
+"public/js/track.js"
+],
+"track.err_invalid_response": [
+"public/js/track.js"
+],
+"track.err_order_id_required": [
+"routes/api.js"
+],
+"track.err_phone_required": [
+"routes/api.js"
+],
+"track.err_failed": [
+"routes/api.js"
+],
+"track.loading": [
+"public/js/account.js"
+],
+"order.status_pending": [
+"public/js/account.js"
+],
+"order.status_confirmed": [
+"public/js/account.js"
+],
+"order.status_shipped": [
+"public/js/account.js"
+],
+"order.status_cancelled": [
+"public/js/account.js"
+],
+"order.step_placed": [
+"public/js/account.js"
+],
+"order.cancelled_note": [
+"public/js/account.js"
+],
+"order.payment_summary": [
+"public/js/account.js"
+],
+"order.items": [
+"public/js/account.js",
+"public/js/api.js"
+],
+"order.details": [
+"public/js/account.js",
+"public/js/storefront-dynamic.js"
+],
+"account.title": [
+"public/js/account.js"
+],
+"auth.welcome_back": [
+"public/js/account.js"
+],
+"auth.signin_sub": [
+"public/js/account.js"
+],
+"auth.create_title": [
+"public/js/account.js"
+],
+"auth.create_sub": [
+"public/js/account.js"
+],
+"auth.tab_register": [
+"routes/auth.js"
+],
+"auth.password": [
+"public/js/account.js",
+"routes/auth.js"
+],
+"auth.show_password": [
+"public/js/account.js"
+],
+"auth.hide_password": [
+"public/js/account.js"
+],
+"auth.login_failed": [
+"lib/registerAdminAuth.js",
+"public/js/account.js",
+"routes/auth.js"
+],
+"auth.register_failed": [
+"public/js/account.js",
+"routes/auth.js"
+],
+"auth.err_login_required": [
+"routes/auth.js"
+],
+"auth.err_too_many_login": [
+"lib/registerAdminAuth.js",
+"routes/auth.js"
+],
+"auth.err_too_many_register": [
+"routes/auth.js"
+],
+"auth.err_register_fields": [
+"routes/auth.js"
+],
+"auth.err_password_min": [
+"routes/auth.js"
+],
+"auth.err_email_exists": [
+"routes/auth.js"
+],
+"auth.err_session": [
+"routes/auth.js"
+],
+"auth.welcome_new": [
+"routes/auth.js"
+],
+"auth.err_login_fields": [
+"routes/auth.js"
+],
+"auth.err_invalid_credentials": [
+"routes/auth.js"
+],
+"auth.err_account_not_found": [
+"routes/auth.js"
+],
+"auth.err_load_account": [
+"routes/auth.js"
+],
+"auth.err_session_expired": [
+"public/js/account.js"
+],
+"dash.member": [
+"public/js/account.js"
+],
+"dash.menu": [
+"public/js/app.js",
+"public/js/mobile-menu.js"
+],
+"dash.dashboard": [
+"public/js/account.js"
+],
+"dash.reviews": [
+"public/js/account.js",
+"public/js/api.js"
+],
+"dash.profile": [
+"public/js/account.js"
+],
+"dash.addresses": [
+"public/js/account.js"
+],
+"dash.promo_hot": [
+"public/js/api.js",
+"public/js/home-today-deals.js"
+],
+"dash.view_all": [
+"public/js/search.js"
+],
+"dash.no_orders": [
+"public/js/account.js"
+],
+"dash.no_orders_sub": [
+"public/js/account.js"
+],
+"referral.err_load": [
+"routes/auth.js"
+],
+"acc_reviews.tab_video": [
+"lib/rewardPoints.js"
+],
+"acc_reviews.tab_photo": [
+"lib/rewardPoints.js",
+"public/js/account.js"
+],
+"acc_reviews.select_product": [
+"public/js/account.js"
+],
+"acc_reviews.none_for_video": [
+"public/js/account.js"
+],
+"acc_reviews.tap_video": [
+"public/js/account.js"
+],
+"acc_reviews.uploading_video": [
+"public/js/account.js"
+],
+"acc_reviews.saving_video": [
+"public/js/account.js"
+],
+"acc_reviews.sending_review": [
+"public/js/account.js"
+],
+"acc_reviews.your_submissions": [
+"public/js/account.js"
+],
+"acc_reviews.no_videos": [
+"public/js/account.js"
+],
+"acc_reviews.rating_aria": [
+"public/js/account.js",
+"public/js/api.js"
+],
+"acc_reviews.tap_photo": [
+"public/js/account.js"
+],
+"acc_reviews.uploading_photo": [
+"public/js/account.js"
+],
+"acc_reviews.preparing_photo": [
+"public/js/account.js"
+],
+"acc_reviews.saving_photo": [
+"public/js/account.js"
+],
+"acc_reviews.no_photo_reviews": [
+"public/js/account.js"
+],
+"acc_reviews.none_for_photo": [
+"public/js/account.js"
+],
+"acc_reviews.status_approved": [
+"lib/legalPages.js",
+"lib/productReviews.js",
+"public/js/account.js"
+],
+"acc_reviews.status_rejected": [
+"public/js/account.js"
+],
+"acc_reviews.status_pending": [
+"public/js/account.js"
+],
+"acc_reviews.err_video_large": [
+"public/js/account.js",
+"routes/auth.js"
+],
+"acc_reviews.err_video_large_short": [
+"public/js/account.js",
+"routes/auth.js"
+],
+"acc_reviews.err_network": [
+"public/js/account.js"
+],
+"acc_reviews.err_timeout": [
+"public/js/account.js"
+],
+"acc_reviews.err_select_product": [
+"public/js/account.js"
+],
+"acc_reviews.err_choose_video": [
+"public/js/account.js"
+],
+"acc_reviews.err_video_upload": [
+"public/js/account.js"
+],
+"acc_reviews.err_video_submit": [
+"public/js/account.js",
+"routes/auth.js"
+],
+"acc_reviews.video_sent": [
+"public/js/account.js"
+],
+"acc_reviews.video_sent_sub": [
+"public/js/account.js"
+],
+"acc_reviews.video_toast": [
+"public/js/account.js"
+],
+"acc_reviews.video_done": [
+"public/js/account.js"
+],
+"acc_reviews.refresh_hint": [
+"public/js/account.js"
+],
+"acc_reviews.err_upload_failed": [
+"public/js/account.js"
+],
+"acc_reviews.err_photo_large": [
+"public/js/account.js"
+],
+"acc_reviews.err_choose_rating": [
+"public/js/account.js"
+],
+"acc_reviews.err_choose_photo": [
+"public/js/account.js"
+],
+"acc_reviews.err_photo_upload": [
+"public/js/account.js"
+],
+"acc_reviews.err_photo_submit": [
+"public/js/account.js",
+"routes/auth.js"
+],
+"acc_reviews.photo_sent": [
+"public/js/account.js"
+],
+"acc_reviews.photo_sent_sub": [
+"public/js/account.js"
+],
+"acc_reviews.api_select_product": [
+"public/js/account.js",
+"routes/auth.js"
+],
+"acc_reviews.api_rating": [
+"routes/auth.js"
+],
+"acc_reviews.api_photo": [
+"routes/auth.js"
+],
+"acc_reviews.api_order_not_found": [
+"lib/reviewVideos.js",
+"routes/auth.js"
+],
+"acc_reviews.api_not_in_order": [
+"lib/reviewVideos.js",
+"routes/auth.js"
+],
+"acc_reviews.api_already": [
+"routes/auth.js"
+],
+"acc_reviews.api_invalid_image": [
+"routes/api.js"
+],
+"acc_reviews.api_no_image": [
+"routes/api.js"
+],
+"acc_reviews.api_image_failed": [
+"routes/api.js"
+],
+"acc_reviews.api_invalid_video": [
+"routes/auth.js"
+],
+"acc_reviews.api_no_video": [
+"routes/auth.js"
+],
+"acc_reviews.api_video_failed": [
+"routes/auth.js"
+],
+"acc_reviews.api_load_settings": [
+"routes/auth.js"
+],
+"acc_reviews.api_load_eligible": [
+"routes/auth.js"
+],
+"acc_reviews.api_load_videos": [
+"routes/auth.js"
+],
+"acc_reviews.api_load_photos": [
+"routes/auth.js"
+],
+"contest.your_submissions": [
+"public/js/account.js"
+],
+"contest.none": [
+"public/js/account.js"
+],
+"contest.submitting": [
+"public/js/account.js"
+],
+"contest.err_submit": [
+"public/js/account.js"
+],
+"contest.sent": [
+"public/js/account.js"
+],
+"contest.sent_sub": [
+"public/js/account.js"
+],
+"contest.toast": [
+"public/js/account.js"
+],
+"contest.done": [
+"public/js/account.js"
+],
+"contest.refresh_hint": [
+"public/js/account.js"
+],
+"contest.no_delivered": [
+"public/js/account.js"
+],
+"contest.select_product": [
+"public/js/account.js"
+],
+"profile.updated": [
+"public/js/account.js"
+],
+"profile.update_failed": [
+"public/js/account.js"
+],
+"profile.err_required": [
+"routes/auth.js"
+],
+"profile.err_update": [
+"routes/auth.js"
+],
+"address.label": [
+"public/js/account.js",
+"public/js/api.js"
+],
+"address.office": [
+"lib/customerReviews.js"
+],
+"address.other": [
+"public/js/api.js"
+],
+"address.district": [
+"public/js/account.js",
+"public/js/api.js"
+],
+"address.sylhet": [
+"lib/customerReviews.js"
+],
+"address.rajshahi": [
+"lib/customerReviews.js"
+],
+"address.khulna": [
+"lib/customerReviews.js"
+],
+"address.barishal": [
+"lib/customerReviews.js"
+],
+"address.rangpur": [
+"lib/customerReviews.js"
+],
+"address.mymensingh": [
+"lib/customerReviews.js"
+],
+"address.saved": [
+"public/js/account.js"
+],
+"address.save_failed": [
+"public/js/account.js",
+"routes/auth.js"
+],
+"address.none": [
+"public/js/account.js"
+],
+"address.default": [
+"public/js/account.js",
+"public/js/api.js"
+],
+"address.delete": [
+"public/js/account.js"
+],
+"address.confirm_delete": [
+"public/js/account.js"
+],
+"address.err_required": [
+"routes/auth.js"
+],
+"address.err_delete": [
+"routes/auth.js"
+],
+"address.err_load": [
+"routes/auth.js"
+],
+"password.current": [
+"routes/auth.js"
+],
+"password.new": [
+"routes/auth.js"
+],
+"password.updated": [
+"public/js/account.js"
+],
+"password.update_failed": [
+"public/js/account.js"
+],
+"password.err_required": [
+"routes/auth.js"
+],
+"password.err_min": [
+"routes/auth.js"
+],
+"password.err_incorrect": [
+"routes/auth.js"
+],
+"password.err_change": [
+"routes/auth.js"
+],
+"account.err_load_orders": [
+"routes/auth.js"
+],
+"account.err_tracking": [
+"public/js/account.js"
+],
+"account.err_order_id": [
+"public/js/account.js",
+"public/js/track.js"
+],
+"appt.service_consultation": [
+"lib/appointments.js",
+"public/js/appointment.js"
+],
+"appt.select_time": [
+"public/js/appointment.js"
+],
+"appt.booked": [
+"public/js/appointment.js"
+],
+"appt.your_reference": [
+"public/js/appointment.js"
+],
+"appt.save_number": [
+"public/js/appointment.js"
+],
+"appt.booked_api": [
+"routes/api.js"
+],
+"appt.err_failed": [
+"public/js/appointment.js",
+"routes/api.js"
+],
+"appt.err_failed_retry": [
+"routes/api.js"
+],
+"appt.err_not_found": [
+"public/js/appointment.js"
+],
+"appt.err_name": [
+"public/js/api.js",
+"routes/api.js"
+],
+"appt.err_phone": [
+"routes/api.js"
+],
+"appt.err_date": [
+"routes/api.js"
+],
+"appt.err_slot": [
+"routes/api.js"
+],
+"appt.err_service": [
+"routes/api.js"
+],
+"appt.err_date_range": [
+"routes/api.js"
+],
+"appt.err_friday": [
+"routes/api.js"
+],
+"appt.err_slot_taken": [
+"routes/api.js"
+],
+"appt.err_lookup_fields": [
+"routes/api.js"
+],
+"appt.err_lookup_none": [
+"routes/api.js"
+],
+"appt.err_lookup": [
+"routes/api.js"
+],
+"appt.err_options": [
+"routes/api.js"
+],
+"contact.topic_order": [
+"lib/contactMessages.js"
+],
+"contact.topic_delivery": [
+"lib/contactMessages.js"
+],
+"contact.topic_product": [
+"lib/contactMessages.js"
+],
+"contact.topic_return": [
+"lib/contactMessages.js"
+],
+"contact.get_in_touch": [
+"lib/legalPages.js"
+],
+"contact.address": [
+"public/js/account.js"
+],
+"contact.track_order": [
+"public/js/app.js"
+],
+"contact.sent": [
+"public/js/contact.js"
+],
+"contact.sent_api": [
+"routes/api.js"
+],
+"contact.err_send": [
+"public/js/contact.js",
+"routes/api.js"
+],
+"contact.err_subject": [
+"routes/api.js"
+],
+"contact.err_message_len": [
+"routes/api.js"
+],
+"contact.err_email": [
+"routes/api.js"
+],
+"faq.empty_html": [
+"public/js/faq.js"
+],
+"faq.error_html": [
+"public/js/faq.js"
+],
+"faq.err_load": [
+"public/js/faq.js",
+"routes/api.js"
+],
+"blog.sub": [
+"public/js/blog.js"
+],
+"blog.article": [
+"lib/seo.js",
+"public/js/blog.js"
+],
+"blog.breadcrumb": [
+"lib/seo.js",
+"public/js/api.js"
+],
+"blog.loading": [
+"public/js/app.js",
+"public/js/blog.js"
+],
+"blog.loading_short": [
+"public/js/blog.js"
+],
+"blog.empty": [
+"public/js/blog.js"
+],
+"blog.error": [
+"public/js/blog.js"
+],
+"blog.back": [
+"public/js/blog.js"
+],
+"blog.not_found": [
+"lib/seo.js",
+"public/js/blog.js"
+],
+"blog.not_found_short": [
+"lib/requestGuards.js",
+"public/js/blog.js"
+],
+"blog.not_found_sub": [
+"public/js/blog.js"
+],
+"blog.load_failed": [
+"public/js/blog.js"
+],
+"blog.untitled": [
+"public/js/home-blog.js"
+],
+"blog.err_posts": [
+"routes/api.js"
+],
+"blog.err_post": [
+"routes/api.js"
+],
+"blog.err_post_not_found": [
+"routes/api.js"
+],
+"blog.err_slug": [
+"routes/api.js"
+],
+"about.title": [
+"public/js/footer-settings.js"
+],
+"about.brand": [
+"public/js/account.js"
+],
+"legal.privacy_sub": [
+"public/js/legal-pages.js"
+],
+"legal.terms_sub": [
+"public/js/legal-pages.js"
+],
+"legal.return_sub": [
+"public/js/legal-pages.js"
+],
+"legal.preorder_sub": [
+"public/js/legal-pages.js"
+],
+"legal.points_sub": [
+"public/js/legal-pages.js"
+],
+"legal.load_failed_html": [
+"public/js/legal-pages.js"
+],
+"legal.page_not_found": [
+"routes/api.js"
+],
+"legal.err_load": [
+"routes/api.js"
+],
+"maintenance.title": [
+"public/js/maintenance-view.js"
+],
+"maintenance.back_soon": [
+"public/js/maintenance-view.js"
+],
+"seo.cart": [
+"lib/seo.js",
+"public/js/seo.js"
+],
+"seo.checkout": [
+"public/js/api.js",
+"public/js/app.js"
+],
+"seo.order_confirmed": [
+"lib/seo.js",
+"public/js/seo.js"
+],
+"seo.book_appointment": [
+"public/js/seo.js"
+],
+"seo.today_deals": [
+"public/js/home-today-deals.js",
+"public/js/seo.js"
+],
+"seo.offer": [
+"lib/legalPages.js",
+"public/js/seo.js",
+"public/js/storefront-dynamic.js"
+],
+"seo.og_locale": [
+"lib/seo.js",
+"public/js/seo.js"
+],
+"seo.html_lang": [
+"public/js/api.js"
+],
+"points.event_registration": [
+"lib/rewardPoints.js"
+],
+"points.event_referral": [
+"lib/rewardPoints.js"
+],
+"points.event_referral_signup": [
+"lib/legalPages.js",
+"lib/rewardPoints.js"
+],
+"points.event_first_order": [
+"lib/rewardPoints.js"
+],
+"points.event_review": [
+"lib/rewardPoints.js"
+],
+"points.event_photo": [
+"lib/rewardPoints.js"
+],
+"points.event_video": [
+"lib/rewardPoints.js"
+],
+"points.event_delivered": [
+"lib/rewardPoints.js"
+],
+"points.event_redeemed": [
+"lib/rewardPoints.js"
+],
+"points.event_admin": [
+"lib/rewardPoints.js"
+],
+"points.event_signup": [
+"lib/rewardPoints.js"
+],
+"points.event_manual": [
+"lib/rewardPoints.js"
+],
+"faq_default.q1": [
+"lib/faqs.js"
+],
+"faq_default.q2": [
+"lib/faqs.js"
+],
+"faq_default.q3": [
+"lib/faqs.js"
+],
+"faq_default.q4": [
+"lib/faqs.js"
+],
+"faq_default.q5": [
+"lib/faqs.js"
+],
+"faq_default.q6": [
+"lib/faqs.js"
+],
+"faq_default.q7": [
+"lib/faqs.js"
+],
+"faq_default.q8": [
+"lib/faqs.js"
+],
+"offer.trx": [
+"public/js/api.js"
+],
+"offer.fast_delivery": [
+"lib/customerReviews.js",
+"lib/marketingDefaults.js"
+],
+"offer.support": [
+"lib/appointments.js"
+],
+"offer.play": [
+"public/js/home-videos.js",
+"public/js/offer-dr-hancy.js"
+],
+"offer.image": [
+"public/js/account.js"
+],
+"misc.route_restore_failed": [
+"public/js/api.js",
+"public/js/app.js"
+],
+"misc.home_sections_unavailable": [
+"public/js/api.js"
+],
+"misc.err_categories": [
+"routes/api.js"
+],
+"misc.err_products": [
+"routes/api.js"
+],
+"misc.err_review_products": [
+"routes/api.js"
+],
+"misc.err_unknown_collection": [
+"routes/api.js"
+],
+"misc.err_collection": [
+"routes/api.js"
+],
+"misc.err_store_data": [
+"routes/api.js"
+],
+"misc.err_recommendations": [
+"routes/api.js"
+],
+"misc.err_page_not_found": [
+"routes/api.js"
+],
+"cart.delivery_hint": [
+"public/js/api.js"
+]
+}

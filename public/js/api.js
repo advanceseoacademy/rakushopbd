@@ -217,7 +217,11 @@
 
   async function apiFetch(url, options) {
     try {
-      const res = await fetch(API + url, {
+      // GET responses can be cached by CDN/LiteSpeed per URL: put the language in the URL too (server reads ?lang=)
+      const langQ = window.rakuLang && (!options || !options.method || options.method === 'GET')
+        ? (url.includes('?') ? '&' : '?') + 'lang=' + window.rakuLang
+        : '';
+      const res = await fetch(API + url + langQ, {
         headers: { 'Content-Type': 'application/json', ...(window.rakuLang ? { 'X-Lang': window.rakuLang } : {}) },
         credentials: 'same-origin',
         ...options,

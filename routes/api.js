@@ -808,6 +808,8 @@ router.get('/products', async (req, res) => {
     }
 
     const isSearch = Boolean(search && String(search).trim());
+    const searchBn = isSearch && req.lang === 'bn';
+    let searchFallback = null;
     let sql = `
       SELECT p.*, c.slug AS category_slug, c.name_bn AS category_name
       FROM products p
@@ -845,13 +847,39 @@ router.get('/products', async (req, res) => {
         .filter(Boolean)
         .slice(0, 8);
 
-      // Every search word must appear in the product title (name_bn).
+      // Every search word must appear in the product title (name_bn); on /bn/ the Bengali name (bn_name) matches too.
       if (tokens.length) {
-        const tokenClauses = tokens.map(() => `${likeFragment('p.name_bn')}`);
-        where.push(`(${tokenClauses.join(' AND ')})`);
-        tokens.forEach((tok) => {
-          params.push(`%${tok}%`);
-        });
+        const baseParams = params.slice();
+        const baseWhere = where.slice();
+        const mk = (withBn) => {
+          const w = baseWhere.slice();
+          const pr = baseParams.slice();
+          w.push(
+            '(' +
+              tokens
+                .map(() =>
+                  withBn
+                    ? `(${likeFragment('p.name_bn')} OR ${likeFragment('p.bn_name')})`
+                    : likeFragment('p.name_bn')
+                )
+                .join(' AND ') +
+              ')'
+          );
+          tokens.forEach((tok) => {
+            pr.push(`%${tok}%`);
+            if (withBn) pr.push(`%${tok}%`);
+          });
+          return { w, pr };
+        };
+        const main = mk(searchBn);
+        where.length = 0;
+        where.push(...main.w);
+        params.length = 0;
+        params.push(...main.pr);
+        if (searchBn) {
+          const fb = mk(false);
+          searchFallback = { where: fb.w, params: fb.pr };
+        }
       }
     }
     if (where.length) sql += ' WHERE ' + where.join(' AND ');
@@ -864,7 +892,16 @@ router.get('/products', async (req, res) => {
     );
     if (lim) sql += ` LIMIT ${lim}`;
 
-    const products = await publicProductList(await query(sql, params));
+    let rows;
+    try {
+      rows = await query(sql, params);
+    } catch (e) {
+      // pre-migration DB (no bn_name column): redo the search on the English name only
+      if (!searchFallback) throw e;
+      const sqlFb = sql.replace(/ WHERE .*? ORDER BY /s, ' WHERE ' + searchFallback.where.join(' AND ') + ' ORDER BY ');
+      rows = await query(sqlFb, searchFallback.params);
+    }
+    const products = await publicProductList(rows);
     cachePublic(res, 60);
     res.json({ ok: true, products });
   } catch (err) {

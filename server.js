@@ -60,7 +60,7 @@ const { ensureCategoryIconUrl } = require('./lib/ensureCategoryIconUrl');
 const { buildTrackingScripts } = require('./lib/trackingScripts');
 const { buildPageSeo, buildSitemapXml, robotsTxt, getSiteBaseUrl, absoluteUrl, getCategoryBySlug, resolvePageType } = require('./lib/seo');
 const { buildProductPageVm } = require('./lib/productPageSsr');
-const { localizeContent, loadContext } = require('./lib/i18nContent');
+const { localizeContent, loadContext, BN_SEO } = require('./lib/i18nContent');
 const { LEGAL_SLUGS, getLegalPageFromSettings } = require('./lib/legalPages');
 const { getPublishedBlogPost } = require('./lib/blogPosts');
 const pageRenderCache = require('./lib/pageRenderCache');
@@ -354,9 +354,10 @@ async function renderStorefront(req, res) {
       productVm = cached.productVm;
     } else {
       // SEO is always built from the ORIGINAL (English) data: Bengali SEO fields stay off until the Bengali SEO fix.
-      seo = await buildPageSeo(req, { bootstrap, product, category });
+      const useBn = req.lang === 'bn' && BN_SEO;
+      seo = await buildPageSeo(req, { bootstrap, product: useBn ? locProduct : product, category });
       if (product) {
-        productVm = buildProductPageVm(locProduct || product, locBootstrap?.settings || bootstrap?.settings || {});
+        productVm = buildProductPageVm(locProduct || product, locBootstrap?.settings || bootstrap?.settings || {}, res.locals.i18nEnabled ? res.locals.t : null);
         await pageRenderCache.set(cacheKey, { seo, productVm });
       }
     }
@@ -404,7 +405,7 @@ async function renderStorefront(req, res) {
       heroSideSlider = null;
     }
     const bootstrapJson = JSON.stringify(locBootstrap).replace(/</g, '\\u003c');
-    const homeSsr = includeHomeShell && bootstrap?.ok ? buildHomePageSsr(locBootstrap) : null;
+    const homeSsr = includeHomeShell && bootstrap?.ok ? buildHomePageSsr(locBootstrap, res.locals.i18nEnabled ? res.locals.t : null) : null;
     const productJson = product
       ? JSON.stringify({ ok: true, product: locProduct }).replace(/</g, '\\u003c')
       : null;

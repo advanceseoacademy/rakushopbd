@@ -586,10 +586,24 @@
       'Special Feature',
       'Item Form',
     ];
+    // Bengali spec labels (locales bn.json product.spec_*) are recognised too; they only differ from English on /bn/.
+    [
+      rakuT('product.spec_brand', null, ''),
+      rakuT('product.spec_item_weight', null, ''),
+      rakuT('product.spec_scent', null, ''),
+      rakuT('product.spec_age_range', null, ''),
+      rakuT('product.spec_skin_type', null, ''),
+      rakuT('product.spec_benefits', null, ''),
+      rakuT('product.spec_special_feature', null, ''),
+      rakuT('product.spec_item_form', null, ''),
+    ].forEach((l) => {
+      if (l && !knownLabels.includes(l)) knownLabels.push(l);
+    });
     const labelPattern = knownLabels
       .map((l) => l.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'))
       .join('|');
-    const rx = new RegExp(`\\b(${labelPattern})\\b`, 'gi');
+    // Unicode-aware boundaries (\b does not work for Bengali letters)
+    const rx = new RegExp(`(?<![\\p{L}\\p{M}])(${labelPattern})(?![\\p{L}\\p{M}])`, 'giu');
     const hits = [];
     let m;
     while ((m = rx.exec(raw))) {

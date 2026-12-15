@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="/css/category.css?v=4">
 <link rel="stylesheet" href="/css/responsive.css?v=21">
 <% if (locals.i18nEnabled) { %><link rel="stylesheet" href="/css/lang-switch.css?v=1"><% } %>
+<% if (locals.i18nEnabled && locals.lang === 'bn') { %><link rel="preload" href="/fonts/hind-siliguri-bengali-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/lang-bn.css?v=1"><% } %>
 <% if (typeof pagesCss !== 'undefined' && pagesCss) { %>
 <link rel="stylesheet" href="<%= pagesCss %>">
 <% } %>

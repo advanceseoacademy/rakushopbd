@@ -3233,7 +3233,7 @@
 
     if (cfg.needsTrx && numEl) {
       numEl.hidden = false;
-      const num = numbers[method] || numbers.bkash;
+      const num = numbers[method]; // never show another wallet's number
       numEl.classList.toggle('rk-num-missing', !num);
       numEl.textContent = num || 'নম্বর শিগগির যোগ হবে';
     } else if (numEl) {

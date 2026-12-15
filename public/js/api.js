@@ -3193,10 +3193,17 @@
     return String(raw || '').trim();
   }
 
-  /** Merchant number: config placeholder (public/js/checkout-config.js) or site_settings.payment_merchant_number. */
+  /** Merchant numbers: Admin → Settings (payment_bkash/nagad/rocket), else payment_merchant_number, else checkout-config.js. */
   function getMerchantNumbers() {
     const cfg = rkCfg();
-    const pick = (m) => formatMerchantPhone((cfg.merchantNumbers && cfg.merchantNumbers[m]) || cfg.merchantNumber);
+    const st = window._rakuStoreSettings || {};
+    // Admin → Settings → Payment numbers (payment_bkash / payment_nagad / payment_rocket) win;
+    // then the shared payment_merchant_number / checkout-config.js placeholder.
+    const fromAdmin = { bkash: st.payment_bkash, nagad: st.payment_nagad, rocket: st.payment_rocket };
+    const pick = (m) =>
+      formatMerchantPhone(
+        String(fromAdmin[m] || '').trim() || (cfg.merchantNumbers && cfg.merchantNumbers[m]) || cfg.merchantNumber
+      );
     return { bkash: pick('bkash'), nagad: pick('nagad'), rocket: pick('rocket') };
   }
 

@@ -904,5 +904,14 @@
   "misc.err_store_data": "স্টোরের তথ্য লোড করা যায়নি",
   "misc.err_recommendations": "সুপারিশ লোড করা যায়নি",
   "misc.err_page_not_found": "পেজটি পাওয়া যায়নি",
-  "cart.delivery_hint": "৳{{amount}}-এর বেশি অর্ডারে ডেলিভারি ফ্রি। এর কম হলে ডেলিভারি চার্জ ৳{{fee}}।"
+  "cart.delivery_hint": "৳{{amount}}-এর বেশি অর্ডারে ডেলিভারি ফ্রি। এর কম হলে ডেলিভারি চার্জ ৳{{fee}}।",
+  "home.stat_districts": "{{n}}টি জেলা",
+  "product.details_placeholder": "পণ্যের বিবরণ এখানে দেখা যাবে।",
+  "product.discount_off": "{{pct}}% ছাড়",
+  "product.reviews_paren_one": "({{count}}টি রিভিউ)",
+  "product.reviews_paren_many": "({{count}}টি রিভিউ)",
+  "points.detail_order": "অর্ডার #{{ref}}",
+  "points.detail_new_user": "নতুন ইউজার #{{ref}}",
+  "points.detail_review": "রিভিউ #{{ref}}",
+  "points.detail_video": "ভিডিও #{{ref}}"
 }

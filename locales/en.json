@@ -904,5 +904,14 @@
   "misc.err_store_data": "Could not load store data",
   "misc.err_recommendations": "Could not load recommendations",
   "misc.err_page_not_found": "Page not found",
-  "cart.delivery_hint": "Free delivery on orders over ৳{{amount}}. Otherwise ৳{{fee}} delivery charge applies."
+  "cart.delivery_hint": "Free delivery on orders over ৳{{amount}}. Otherwise ৳{{fee}} delivery charge applies.",
+  "home.stat_districts": "{{n}} Districts",
+  "product.details_placeholder": "Product details will appear here.",
+  "product.discount_off": "{{pct}}% OFF",
+  "product.reviews_paren_one": "({{count}} Review)",
+  "product.reviews_paren_many": "({{count}} Reviews)",
+  "points.detail_order": "Order #{{ref}}",
+  "points.detail_new_user": "New user #{{ref}}",
+  "points.detail_review": "Review #{{ref}}",
+  "points.detail_video": "Video #{{ref}}"
 }

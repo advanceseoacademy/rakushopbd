@@ -589,6 +589,10 @@
     set('pf-bn-name', p?.bn_name);
     set('pf-bn-short-desc', p?.bn_short_description);
     set('pf-bn-desc', p?.bn_description);
+    set('pf-bn-seo-title', p?.bn_seo_title);
+    set('pf-bn-seo-desc', p?.bn_seo_description);
+    set('pf-bn-seo-keywords', p?.bn_seo_keywords);
+    set('pf-bn-image-alt', p?.bn_image_alt);
     setPfLangTab('en');
     refreshPfBnBadge();
   }
@@ -4131,7 +4135,7 @@
     document.getElementById('pf-bg').value = '#E8F3EA';
     document.getElementById('pf-stock').value = 100;
     document.getElementById('pf-featured').checked = true;
-    ['pf-seo-title', 'pf-seo-desc', 'pf-seo-keywords', 'pf-image-alt', 'pf-og-image', 'pf-discount-percent', 'pf-buy-price', 'pf-bn-name', 'pf-bn-short-desc', 'pf-bn-desc'].forEach((id) => {
+    ['pf-seo-title', 'pf-seo-desc', 'pf-seo-keywords', 'pf-image-alt', 'pf-og-image', 'pf-discount-percent', 'pf-buy-price', 'pf-bn-name', 'pf-bn-short-desc', 'pf-bn-desc', 'pf-bn-seo-title', 'pf-bn-seo-desc', 'pf-bn-seo-keywords', 'pf-bn-image-alt'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.value = '';
     });
@@ -4260,9 +4264,13 @@
         name: document.getElementById('pf-bn-name')?.value?.trim() || '',
         description: (window.RakuRichEditor?.getContent('pf-bn-desc') || '').trim(),
         shortDescription: (window.RakuRichEditor?.getContent('pf-bn-short-desc') || '').trim(),
+        seoTitle: document.getElementById('pf-bn-seo-title')?.value?.trim() || '',
+        seoDescription: document.getElementById('pf-bn-seo-desc')?.value?.trim() || '',
+        seoKeywords: document.getElementById('pf-bn-seo-keywords')?.value?.trim() || '',
+        imageAlt: document.getElementById('pf-bn-image-alt')?.value?.trim() || '',
       };
       const savedId = id || data.id;
-      const hadBn = bnBody.name || bnBody.description || bnBody.shortDescription;
+      const hadBn = bnBody.name || bnBody.description || bnBody.shortDescription || bnBody.seoTitle || bnBody.seoDescription || bnBody.seoKeywords || bnBody.imageAlt;
       // Only touch bn_* when there is something to save, or when editing (so an emptied field is cleared).
       if (savedId && (hadBn || id)) {
         const bnRes = await api('/products/' + savedId + '/bn', { method: 'PUT', body: JSON.stringify(bnBody) });

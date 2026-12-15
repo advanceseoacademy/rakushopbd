@@ -1138,8 +1138,18 @@ router.put('/products/:id/bn', requireAdmin, async (req, res) => {
       return t ? (max ? t.slice(0, max) : t) : null;
     };
     await query(
-      'UPDATE products SET bn_name=?, bn_description=?, bn_short_description=? WHERE id=?',
-      [clean(req.body?.name, 255), clean(req.body?.description), clean(req.body?.shortDescription), id]
+      `UPDATE products SET bn_name=?, bn_description=?, bn_short_description=?,
+         bn_seo_title=?, bn_seo_description=?, bn_seo_keywords=?, bn_image_alt=? WHERE id=?`,
+      [
+        clean(req.body?.name, 255),
+        clean(req.body?.description),
+        clean(req.body?.shortDescription),
+        clean(req.body?.seoTitle, 255),
+        clean(req.body?.seoDescription, 1000),
+        clean(req.body?.seoKeywords, 255),
+        clean(req.body?.imageAlt, 255),
+        id,
+      ]
     );
     clearStoreBootstrapCache();
     res.json({ ok: true });

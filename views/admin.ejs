@@ -385,6 +385,16 @@
                 <div class="form-group"><label class="form-label">পণ্যের নাম (Bengali name)</label><input class="form-input" id="pf-bn-name" maxlength="255" lang="bn"></div>
                 <div class="form-group product-editor-group"><label class="form-label">পণ্যের স্পেসিফিকেশন (Bengali specifications)</label><textarea class="form-input form-textarea rich-editor-placeholder" id="pf-bn-short-desc" rows="3" placeholder="ব্র্যান্ড&#9;ব্র্যান্ডের নাম&#10;ওজন&#9;100g"></textarea><small class="form-hint">Tab-separated lines, English tab er moto.</small></div>
                 <div class="form-group product-editor-group"><label class="form-label">বিবরণ (Bengali description)</label><textarea class="form-input form-textarea rich-editor-placeholder" id="pf-bn-desc" rows="3"></textarea></div>
+                <details class="form-seo-panel">
+                  <summary class="form-seo-summary"><i class="ti ti-search"></i> বাংলা SEO (optional)</summary>
+                  <div class="form-seo-body">
+                    <small class="form-hint" style="display:block;margin-bottom:8px">Ei SEO ghor gula /bn/ page e tokhon-i use hobe jokhon server e <code>I18N_BN_SEO=1</code> on kora hobe. Tar age /bn/ page er SEO English-i thakbe.</small>
+                    <div class="form-group"><label class="form-label">SEO title (বাংলা)</label><input class="form-input" id="pf-bn-seo-title" maxlength="255" lang="bn"></div>
+                    <div class="form-group"><label class="form-label">SEO description (বাংলা)</label><textarea class="form-input form-textarea" id="pf-bn-seo-desc" rows="2" maxlength="320" lang="bn"></textarea></div>
+                    <div class="form-group"><label class="form-label">SEO keywords (বাংলা)</label><input class="form-input" id="pf-bn-seo-keywords" maxlength="255" lang="bn"></div>
+                    <div class="form-group"><label class="form-label">Image alt text (বাংলা)</label><input class="form-input" id="pf-bn-image-alt" maxlength="255" lang="bn"></div>
+                  </div>
+                </details>
               </div>
               <div class="product-form-actions">
                 <button type="submit" class="btn btn-primary"><i class="ti ti-device-floppy"></i> Save Product</button>
@@ -1727,6 +1737,6 @@
 <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
 <script src="/js/product-description-html.js?v=1"></script>
 <script src="/js/admin-rich-editor.js?v=16"></script>
-<script src="/js/admin.js?v=153"></script>
+<script src="/js/admin.js?v=154"></script>
 </body>
 </html>

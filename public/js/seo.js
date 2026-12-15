@@ -95,12 +95,36 @@
     return `${baseUrl()}${pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`}`;
   }
 
+  function stripHtmlText(html) {
+    return String(html || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  // Mirrors lib/seo.js truncate(): English unchanged; Bengali is cut on a grapheme boundary (never inside a conjunct).
+  var BN_RE = /[\u0980-\u09FF]/;
+  function graphemes(str) {
+    try {
+      if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+        var seg = new Intl.Segmenter('bn', { granularity: 'grapheme' });
+        return Array.from(seg.segment(str), function (x) { return x.segment; });
+      }
+    } catch (e) { /* fall through */ }
+    return Array.from(str);
+  }
   function truncate(text, max) {
     const s = String(text || '')
       .replace(/\s+/g, ' ')
       .trim();
-    if (s.length <= max) return s;
-    return `${s.slice(0, max - 1).trim()}…`;
+    if (!BN_RE.test(s)) {
+      if (s.length <= max) return s;
+      return `${s.slice(0, max - 1).trim()}…`;
+    }
+    var limit = Math.max(10, Math.round(max * 0.75));
+    var g = graphemes(s);
+    if (g.length <= limit) return s;
+    var cut = g.slice(0, limit - 1).join('');
+    var sp = cut.lastIndexOf(' ');
+    if (sp > cut.length * 0.6) cut = cut.slice(0, sp);
+    return cut.replace(/[\s,;:।-]+$/, '') + '…';
   }
 
   function siteName() {
@@ -121,7 +145,7 @@
   }
 
   function productDisplayName(p) {
-    return p?.name_bn || p?.name_en || p?.name || 'Product';
+    return p?.seo_name || p?.name_bn || p?.name_en || p?.name || 'Product';
   }
 
   function productOgImage(p) {
@@ -291,7 +315,8 @@
     const title = seoTitle || `${name} — Buy Online | ${sn}`;
     const description = truncate(
       seoDesc ||
-        p.description_bn ||
+        stripHtmlText(p.seo_desc) ||
+        stripHtmlText(p.description_bn) ||
         String(p.short_description || '')
           .replace(/<[^>]+>/g, ' ')
           .replace(/\s+/g, ' ')

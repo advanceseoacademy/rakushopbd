@@ -1,10 +1,62 @@
 (function () {
   const SCROLL_KEY = 'raku_scroll_pos';
 
+  // The page CSS sets html { scroll-behavior: smooth }, which turns even
+  // scrollTo({behavior:'auto'}) into a slow animated scroll. During an SPA page swap that
+  // animation runs while page heights change, so the new page could be left mid-way / near
+  // the footer. Navigation resets must therefore be INSTANT: we switch smooth scrolling off
+  // for the duration of the call (this also cancels any smooth scroll already in progress).
   function rakuScrollToTop(behavior) {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const mode = behavior || (reduce ? 'auto' : 'auto');
-    window.scrollTo({ top: 0, left: 0, behavior: mode });
+    const root = document.documentElement;
+    if (behavior === 'smooth') {
+      window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+      return;
+    }
+    window._rakuIgnoreScrollUntil = Date.now() + 200;
+    const prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    if (document.body) document.body.scrollTop = 0;
+    root.scrollTop = 0;
+    root.style.scrollBehavior = prev;
+  }
+
+  // Remember the scroll offset of each URL so the browser Back button can return to the same
+  // place on a listing page (history.scrollRestoration is 'manual' on this site).
+  const rakuScrollByUrl = {};
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (Date.now() < (window._rakuIgnoreScrollUntil || 0)) return;
+      rakuScrollByUrl[(location.pathname || '/') + (location.search || '')] =
+        window.scrollY || document.documentElement.scrollTop || 0;
+    },
+    { passive: true }
+  );
+
+  function rakuRestoreListingScroll(key) {
+    const y = Number(rakuScrollByUrl[key]) || 0;
+    if (y <= 0) return;
+    let stop = false;
+    const cancel = () => { stop = true; };
+    ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach((ev) =>
+      window.addEventListener(ev, cancel, { once: true, passive: true })
+    );
+    let tries = 0;
+    const tick = () => {
+      if (stop || tries++ > 20) return;
+      const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const target = Math.min(y, max);
+      const root = document.documentElement;
+      const prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      window._rakuIgnoreScrollUntil = Date.now() + 200;
+      window.scrollTo(0, target);
+      root.style.scrollBehavior = prev;
+      if (Math.abs((window.scrollY || 0) - y) < 4) return;
+      setTimeout(tick, 100);
+    };
+    tick();
   }
 
   function scrollStoragePath() {
@@ -80,6 +132,7 @@
   }
 
   window.rakuScrollToTop = rakuScrollToTop;
+  window._rakuRestoreListingScroll = rakuRestoreListingScroll;
   window._rakuSaveScrollPosition = saveScrollPosition;
   window._rakuRestoreScrollPosition = restoreScrollPosition;
 })();
@@ -384,7 +437,9 @@ document.addEventListener('DOMContentLoaded', function() {
       const catNav = document.getElementById('global-cat-nav');
       if (catNav) catNav.style.display = 'none';
       updateHeaderNavActive(name);
-      if (!opts.skipScroll) {
+      // scrollOnReveal: openProduct() hides/shows pages itself (skipScroll) but still wants the
+      // new page to start at the top once it is actually visible.
+      if (!opts.skipScroll || opts.scrollOnReveal) {
         rakuScrollToTop('auto');
       }
       void runPageInits(name);
@@ -449,7 +504,14 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   window.addEventListener('popstate', () => {
-    if (!routeRestoring) restoreFromUrl();
+    if (routeRestoring) return;
+    const key = (location.pathname || '/') + (location.search || '');
+    const isProduct = /^\/product\//.test(location.pathname || '');
+    Promise.resolve(restoreFromUrl()).then(() => {
+      // Back/forward: product pages always open at the top; listing pages get their old offset back.
+      if (isProduct) window.rakuScrollToTop('auto');
+      else window._rakuRestoreListingScroll?.(key);
+    });
   });
 
   // ===== HOME PAGE EVENTS =====

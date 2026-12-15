@@ -1904,7 +1904,7 @@
       (window.rakuScrollToTop || (() => window.scrollTo(0, 0)))('auto');
     }
     if (window.showPage && window._rakuVisiblePage !== 'product') {
-      window.showPage('product', { skipUrl: true, skipScroll: true });
+      window.showPage('product', { skipUrl: true, skipScroll: true, scrollOnReveal: !opts.skipScroll });
     }
 
     const preloaded =

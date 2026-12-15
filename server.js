@@ -70,6 +70,7 @@ const { imageVariantMiddleware } = require('./lib/imageVariantRoute');
 const { buildImgAttributes } = require('./lib/imageDelivery');
 const { expressStaticOptions, cacheControlPublic, applyStaticAssetCache, ONE_YEAR_SEC, ONE_MONTH_SEC } = require('./lib/httpCache');
 const { isStorefrontSpaPath, STOREFRONT_SPA_EXACT_PATHS } = require('./lib/storefrontSpa');
+const { langMiddleware } = require('./lib/lang');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const { legacyUploadWebpFallback } = require('./lib/legacyUploadWebp');
@@ -118,9 +119,11 @@ app.get('/robots.txt', async (req, res) => {
   }
 });
 
+const { I18N_ENABLED } = require('./lib/lang');
+const { buildSitemapIndexXml } = require('./lib/seo');
 app.get('/sitemap.xml', async (req, res) => {
   try {
-    const xml = await buildSitemapXml(req);
+    const xml = I18N_ENABLED ? await buildSitemapIndexXml(req) : await buildSitemapXml(req);
     res.type('application/xml').send(xml);
   } catch (err) {
     console.error('sitemap', err);
@@ -172,6 +175,18 @@ app.use('/uploads', legacyUploadWebpFallback);
 app.use('/uploads', express.static(path.join(publicDir, 'uploads'), expressStaticOptions(ONE_YEAR_SEC)));
 app.use(express.static(publicDir, expressStaticOptions(ONE_MONTH_SEC)));
 
+if (I18N_ENABLED) {
+  app.get(['/sitemap-bn.xml', '/sitemap-en.xml'], async (req, res) => {
+    try {
+      const lang = req.path.includes('-bn') ? 'bn' : 'en';
+      res.type('application/xml').send(await buildSitemapXml(req, lang));
+    } catch (err) {
+      console.error('sitemap', err);
+      res.status(500).type('text/plain').send('Sitemap unavailable');
+    }
+  });
+}
+
 const sessionMaxAge = 7 * 24 * 60 * 60 * 1000;
 const { resolveSessionSecret, cookiesShouldBeSecure } = require('./lib/securityConfig');
 const { requireAdminOrLocal } = require('./lib/requestGuards');
@@ -195,6 +210,9 @@ app.use((req, res, next) => {
     secure: cookieSecure,
   })(req, res, next);
 });
+
+// Bilingual routing (/bn, /en). No-op unless ENABLE_I18N=1. Must run before the page routes.
+app.use(langMiddleware);
 
 // Public utility pages — registered before maintenance gate (always reachable)
 
@@ -308,7 +326,7 @@ async function renderStorefront(req, res) {
     }
 
     if (product && productRef && isNumericProductRef(productRef) && product.slug) {
-      return res.redirect(301, `/product/${encodeURIComponent(product.slug)}`);
+      return res.redirect(301, `${req.langPrefix || ''}/product/${encodeURIComponent(product.slug)}`);
     }
 
     const initialPage = product
@@ -321,7 +339,7 @@ async function renderStorefront(req, res) {
 
     let seo;
     let productVm = null;
-    const cacheKey = product ? `ssr:product:${product.id}:${product.slug}` : null;
+    const cacheKey = product ? `ssr:product:${product.id}:${product.slug}:${req.lang || 'en'}` : null;
     const cached = cacheKey ? await pageRenderCache.get(cacheKey) : null;
     if (cached) {
       seo = cached.seo;

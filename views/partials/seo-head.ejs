@@ -4,6 +4,9 @@
 <meta name="keywords" content="<%= seo.keywords %>">
 <meta name="robots" content="<%= seo.robots %>">
 <link rel="canonical" href="<%= seo.canonical %>">
+<% if (seo.hreflang && seo.hreflang.length) { seo.hreflang.forEach(function(h) { %>
+<link rel="alternate" hreflang="<%= h.lang %>" href="<%= h.href %>">
+<% }); } %>
 <meta name="theme-color" content="#1E4620">
 <% if (seo.ogMeta && seo.ogMeta.length) { %>
 <% seo.ogMeta.forEach(function(m) { %>
@@ -20,7 +23,7 @@
 <meta property="og:description" content="<%= seo.ogDescription %>">
 <meta property="og:url" content="<%= seo.ogUrl %>">
 <meta property="og:image" content="<%= seo.ogImage %>">
-<meta property="og:locale" content="en_BD">
+<meta property="og:locale" content="<%= seo.htmlLang ? seo.htmlLang.replace('-', '_') : 'en_BD' %>">
 <% if (seo.ogImageAlt) { %>
 <meta property="og:image:alt" content="<%= seo.ogImageAlt %>">
 <% } %>

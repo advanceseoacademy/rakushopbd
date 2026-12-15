@@ -469,10 +469,11 @@ router.get('/stats', async (req, res) => {
 router.get('/banners', async (req, res) => {
   try {
     cachePublic(res, 120);
-    const banners = await query(
-      `SELECT id, title, position, link_url, image_url, bg_gradient FROM banners
+    const bannerSql = (cols) => `SELECT ${cols} FROM banners
        WHERE is_active=1 AND ${sqlDialect.curDateOrLater()}
-       ORDER BY sort_order`
+       ORDER BY sort_order`;
+    const banners = await query(bannerSql('id, title, position, link_url, image_url, bg_gradient, bn_title')).catch(() =>
+      query(bannerSql('id, title, position, link_url, image_url, bg_gradient'))
     );
     res.json({ ok: true, banners });
   } catch (err) {
@@ -1649,10 +1650,8 @@ router.get('/appointments/lookup', async (req, res) => {
 router.get('/faqs', async (req, res) => {
   try {
     await ensureFaqsTable();
-    const { faqToPublic } = require('../lib/faqs');
-    const rows = await query(
-      'SELECT id, question, answer, sort_order FROM faqs WHERE is_active = 1 ORDER BY sort_order ASC, id ASC'
-    );
+    const { faqToPublic, queryFaqRows } = require('../lib/faqs');
+    const rows = await queryFaqRows(query);
     cachePublic(res, 120);
     res.json({ ok: true, faqs: rows.map(faqToPublic) });
   } catch (err) {

@@ -955,6 +955,16 @@ module.exports = function registerExtendedAdminRoutes(router, deps) {
     }
   });
 
+  router.put('/banners/:id/bn', requireAdmin, async (req, res) => {
+    try {
+      const t = String(req.body?.title || '').trim().slice(0, 255) || null;
+      await query('UPDATE banners SET bn_title = ? WHERE id = ?', [t, req.params.id]);
+      res.json({ ok: true });
+    } catch (err) {
+      res.status(500).json({ ok: false, error: 'Bengali column missing — run database/i18n-migration.sql first' });
+    }
+  });
+
   router.delete('/banners/:id', requireAdmin, async (req, res) => {
     try {
       await query('DELETE FROM banners WHERE id = ?', [req.params.id]);
@@ -1250,6 +1260,20 @@ module.exports = function registerExtendedAdminRoutes(router, deps) {
     } catch (err) {
       console.error('admin faqs PUT', err);
       res.status(500).json({ ok: false, error: 'Could not update FAQ' });
+    }
+  });
+
+  // Bengali text for a FAQ (bn_question / bn_answer); separate so the English save works before the migration.
+  router.put('/faqs/:id/bn', requireAdmin, async (req, res) => {
+    try {
+      const q = String(req.body?.question || '').trim().slice(0, 500) || null;
+      let a = String(req.body?.answer || '').trim().slice(0, 8000);
+      if (a === '<p><br></p>') a = '';
+      await query('UPDATE faqs SET bn_question = ?, bn_answer = ? WHERE id = ?', [q, a || null, req.params.id]);
+      res.json({ ok: true });
+    } catch (err) {
+      console.error('admin faqs bn PUT', err);
+      res.status(500).json({ ok: false, error: 'Bengali columns missing — run database/i18n-migration.sql first' });
     }
   });
 

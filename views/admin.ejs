@@ -1476,6 +1476,14 @@
     </div>
     <form id="banner-form">
       <input type="hidden" id="bn-id" value="">
+      <div class="lang-tabs" id="bn-lang-tabs" role="tablist">
+        <button type="button" class="lang-tab is-active" data-bnr-lang="en" role="tab">English</button>
+        <button type="button" class="lang-tab" data-bnr-lang="bn" role="tab">বাংলা <span class="bn-badge bn-badge--no" id="bnr-bn-badge">Incomplete</span></button>
+      </div>
+      <div id="bnr-pane-bn" hidden>
+        <div class="form-group"><label class="form-label">বাংলা শিরোনাম (Bengali title)</label><input class="form-input" id="bn-bn-title" maxlength="255" lang="bn"><small class="form-hint">Shudhu Promo/Mid banner er text e lage. Hero banner image-only, tai tar text nei — hero te Bengali chhobi lagle alada banner banan.</small></div>
+      </div>
+      <div id="bnr-pane-en">
       <div class="form-2col">
         <div class="form-group"><label class="form-label">Position</label>
           <select class="form-input form-select" id="bn-position"><option value="hero">Homepage Hero (image only)</option><option value="promo">Promo Bar</option><option value="mid">Homepage Mid</option></select>
@@ -1495,6 +1503,7 @@
       </div>
       <div class="form-group"><label class="form-label">Expires</label><input class="form-input" id="bn-expires" type="date"></div>
       <div class="form-group"><label class="form-label"><input type="checkbox" id="bn-active" checked> Active on storefront</label></div>
+      </div>
       <div class="modal-form-actions">
         <button type="submit" class="btn btn-primary" id="bn-submit-btn"><i class="ti ti-device-floppy"></i> Save Banner</button>
         <button type="button" class="btn btn-outline" id="bn-reset">Clear</button>
@@ -1566,11 +1575,22 @@
     </div>
     <form id="faq-form">
       <input type="hidden" id="faq-id" value="">
+      <div class="lang-tabs" id="faq-lang-tabs" role="tablist">
+        <button type="button" class="lang-tab is-active" data-faq-lang="en" role="tab">English</button>
+        <button type="button" class="lang-tab" data-faq-lang="bn" role="tab">বাংলা <span class="bn-badge bn-badge--no" id="faq-bn-badge">Incomplete</span></button>
+      </div>
+      <div id="faq-pane-bn" hidden>
+        <small class="form-hint" style="display:block;margin-bottom:10px">Bengali khali rakhle /bn/ FAQ page e English dekhabe. Question + answer dui-i thakle "Complete".</small>
+        <div class="form-group"><label class="form-label">প্রশ্ন (Bengali question)</label><input class="form-input" id="faq-bn-question" maxlength="500" lang="bn"></div>
+        <div class="form-group"><label class="form-label">উত্তর (Bengali answer)</label><textarea class="form-input form-textarea" id="faq-bn-answer" rows="6"></textarea></div>
+      </div>
+      <div id="faq-pane-en">
       <div class="form-group"><label class="form-label">Question *</label><input class="form-input" id="faq-question" required maxlength="500" placeholder="How do I place an order?"></div>
       <div class="form-group"><label class="form-label">Answer *</label><textarea class="form-input form-textarea" id="faq-answer" rows="6" placeholder="Write the answer here…"></textarea><small class="form-hint">Format with the toolbar — add links, lists, and bold text easily.</small></div>
       <div class="form-2col">
         <div class="form-group"><label class="form-label">Sort order</label><input class="form-input" id="faq-sort" type="number" min="0" value="0"></div>
         <div class="form-group" style="display:flex;align-items:flex-end;padding-bottom:4px;"><label class="form-label"><input type="checkbox" id="faq-active" checked> Show on FAQ page</label></div>
+      </div>
       </div>
       <div class="modal-box-actions">
         <button type="submit" class="btn btn-primary"><i class="ti ti-device-floppy"></i> Save FAQ</button>
@@ -1706,7 +1726,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
 <script src="/js/product-description-html.js?v=1"></script>
-<script src="/js/admin-rich-editor.js?v=15"></script>
-<script src="/js/admin.js?v=152"></script>
+<script src="/js/admin-rich-editor.js?v=16"></script>
+<script src="/js/admin.js?v=153"></script>
 </body>
 </html>

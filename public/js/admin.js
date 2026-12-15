@@ -2554,6 +2554,45 @@
   document.getElementById('subscribers-status-filter')?.addEventListener('change', () => loadPhoneSubscribers(1));
   document.getElementById('subscribers-search')?.addEventListener('input', debounce(() => loadPhoneSubscribers(1), 400));
 
+  // ——— Bengali tabs for FAQ / banner modals ———
+  function bindLangTabs(tabsId, attr, panes, onSwitch) {
+    document.querySelectorAll(`#${tabsId} .lang-tab`).forEach((b) =>
+      b.addEventListener('click', () => {
+        const lang = b.dataset[attr];
+        document.querySelectorAll(`#${tabsId} .lang-tab`).forEach((x) => x.classList.toggle('is-active', x === b));
+        Object.entries(panes).forEach(([l, id]) => { const el = document.getElementById(id); if (el) el.hidden = l !== lang; });
+        if (onSwitch) onSwitch(lang);
+      })
+    );
+  }
+  function showLangTab(tabsId, panes, lang) {
+    document.querySelectorAll(`#${tabsId} .lang-tab`).forEach((x) => x.classList.toggle('is-active', (x.dataset.faqLang || x.dataset.bnrLang) === lang));
+    Object.entries(panes).forEach(([l, id]) => { const el = document.getElementById(id); if (el) el.hidden = l !== lang; });
+  }
+  function setBnBadge(id, ok) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = ok ? 'Complete' : 'Incomplete';
+    el.className = 'bn-badge ' + (ok ? 'bn-badge--ok' : 'bn-badge--no');
+  }
+  const FAQ_PANES = { en: 'faq-pane-en', bn: 'faq-pane-bn' };
+  const BNR_PANES = { en: 'bnr-pane-en', bn: 'bnr-pane-bn' };
+  const faqBnOk = () => {
+    window.RakuRichEditor?.sync('faq-bn-answer');
+    const a = (document.getElementById('faq-bn-answer')?.value || '').trim();
+    return !!document.getElementById('faq-bn-question')?.value.trim() && !!a && a !== '<p><br></p>';
+  };
+  bindLangTabs('faq-lang-tabs', 'faqLang', FAQ_PANES, () => setBnBadge('faq-bn-badge', faqBnOk()));
+  document.getElementById('faq-pane-bn')?.addEventListener('focusout', () => setBnBadge('faq-bn-badge', faqBnOk()));
+  bindLangTabs('bn-lang-tabs', 'bnrLang', BNR_PANES);
+  document.getElementById('bn-bn-title')?.addEventListener('input', (e) => setBnBadge('bnr-bn-badge', !!e.target.value.trim()));
+  function fillFaqBn(f) {
+    document.getElementById('faq-bn-question').value = f?.bn_question || '';
+    window.RakuRichEditor?.setContent('faq-bn-answer', f?.bn_answer || '');
+    showLangTab('faq-lang-tabs', FAQ_PANES, 'en');
+    setBnBadge('faq-bn-badge', !!(f?.bn_question && f?.bn_answer));
+  }
+
   function openFaqModal() {
     document.getElementById('faq-modal')?.classList.add('open');
   }
@@ -2567,6 +2606,7 @@
     document.getElementById('faq-id').value = '';
     document.getElementById('faq-question').value = '';
     window.RakuRichEditor?.setContent('faq-answer', '');
+    fillFaqBn(null);
     document.getElementById('faq-sort').value = '0';
     document.getElementById('faq-active').checked = true;
   }
@@ -2587,7 +2627,7 @@
         const preview = escHtml(String(f.answer || '').replace(/<[^>]+>/g, ' ').slice(0, 80));
         return `<tr>
         <td>${f.sortOrder ?? 0}</td>
-        <td><b>${escHtml(f.question)}</b></td>
+        <td><b>${escHtml(f.question)}</b> <span class="bn-badge ${f.bn_question && f.bn_answer ? 'bn-badge--ok' : 'bn-badge--no'}">বাংলা ${f.bn_question && f.bn_answer ? '✓' : '✗'}</span></td>
         <td>${preview}${String(f.answer || '').length > 80 ? '…' : ''}</td>
         <td><span class="badge badge-${f.isActive ? 'green' : 'gray'}">${f.isActive ? 'Active' : 'Hidden'}</span></td>
         <td>
@@ -2605,6 +2645,7 @@
         document.getElementById('faq-id').value = f.id;
         document.getElementById('faq-question').value = f.question || '';
         window.RakuRichEditor?.setContent('faq-answer', f.answer || '');
+        fillFaqBn(f);
         document.getElementById('faq-sort').value = f.sortOrder ?? 0;
         document.getElementById('faq-active').checked = !!f.isActive;
         openFaqModal();
@@ -2650,6 +2691,19 @@
       ? await api('/faqs/' + id, { method: 'PUT', body: JSON.stringify(body) })
       : await api('/faqs', { method: 'POST', body: JSON.stringify(body) });
     if (res.ok) {
+      window.RakuRichEditor?.sync('faq-bn-answer');
+      const bnQ = document.getElementById('faq-bn-question').value.trim();
+      let bnA = (document.getElementById('faq-bn-answer').value || '').trim();
+      if (bnA === '<p><br></p>') bnA = '';
+      let faqId = id;
+      if (!faqId && (bnQ || bnA)) {
+        const list = await api('/faqs');
+        faqId = (list.faqs || []).filter((x) => x.question === body.question).map((x) => x.id).sort((a, b) => b - a)[0];
+      }
+      if (faqId && (bnQ || bnA || id)) {
+        const r = await api('/faqs/' + faqId + '/bn', { method: 'PUT', body: JSON.stringify({ question: bnQ, answer: bnA }) });
+        if (!r.ok && (bnQ || bnA)) toast(r.error || 'Bengali FAQ not saved', 'error');
+      }
       toast(id ? 'FAQ updated' : 'FAQ created');
       closeFaqModal();
       resetFaqForm();
@@ -6588,6 +6642,8 @@
     document.getElementById('banner-form-title').textContent = 'Add Homepage Hero';
     document.getElementById('bn-id').value = '';
     document.getElementById('banner-form').reset();
+    showLangTab('bn-lang-tabs', BNR_PANES, 'en');
+    setBnBadge('bnr-bn-badge', false);
     document.getElementById('bn-link').value = '/';
     document.getElementById('bn-gradient').value = 'linear-gradient(135deg,#1E4620,#2D6B32)';
     document.getElementById('bn-sort').value = '0';
@@ -6610,7 +6666,7 @@
             ? b.image_url
               ? `<img src="${b.image_url}" alt="" style="width:72px;height:40px;object-fit:cover;border-radius:6px;border:1px solid var(--border);">`
               : '<span class="text-muted">No image</span>'
-            : `<strong>${escHtml(b.title)}</strong>`;
+            : `<strong>${escHtml(b.title)}</strong> <span class="bn-badge ${b.bn_title ? 'bn-badge--ok' : 'bn-badge--no'}">বাংলা ${b.bn_title ? '✓' : '✗'}</span>`;
         return `<tr><td>${preview}</td><td>${escHtml(b.position)}</td><td>${escHtml(b.link_url || '')}</td>
         <td><span class="badge badge-${b.is_active ? 'green' : 'gray'}">${b.is_active ? 'Active' : 'Off'}</span></td>
         <td><button type="button" class="btn btn-outline btn-xs" data-edit-bn="${b.id}">Edit</button>
@@ -6623,6 +6679,9 @@
         if (!b) return;
         document.getElementById('bn-id').value = b.id;
         document.getElementById('bn-title').value = b.title;
+        document.getElementById('bn-bn-title').value = b.bn_title || '';
+        showLangTab('bn-lang-tabs', BNR_PANES, 'en');
+        setBnBadge('bnr-bn-badge', !!b.bn_title);
         document.getElementById('bn-position').value = b.position;
         document.getElementById('bn-link').value = b.link_url || '/';
         document.getElementById('bn-gradient').value = b.bg_gradient || 'linear-gradient(135deg,#1E4620,#2D6B32)';
@@ -6711,6 +6770,16 @@
       ? await api('/banners/' + id, { method: 'PUT', body: JSON.stringify(body) })
       : await api('/banners', { method: 'POST', body: JSON.stringify(body) });
     if (res.ok) {
+      const bnTitle = document.getElementById('bn-bn-title').value.trim();
+      let bannerId = id;
+      if (!bannerId && bnTitle) {
+        const list = await api('/banners');
+        bannerId = (list.banners || []).map((x) => x.id).sort((a, b) => b - a)[0];
+      }
+      if (bannerId && (bnTitle || id)) {
+        const r = await api('/banners/' + bannerId + '/bn', { method: 'PUT', body: JSON.stringify({ title: bnTitle }) });
+        if (!r.ok && bnTitle) toast(r.error || 'Bengali title not saved', 'error');
+      }
       toast(id ? 'Banner updated' : 'Banner created');
       closeBannerModal();
       resetBannerForm();

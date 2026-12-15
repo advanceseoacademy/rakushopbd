@@ -22,6 +22,7 @@
   ];
 
   const PAGE_EDITOR_IDS = [
+    'faq-bn-answer',
     'legal-privacy-content',
     'legal-terms-content',
     'legal-return-content',
